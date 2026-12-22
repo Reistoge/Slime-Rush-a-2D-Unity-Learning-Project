@@ -11,22 +11,29 @@ public class ManualRotateCannon : Cannon
     // Start is called before the first frame update
     const float chargeMultiplier = 1.3f;
     IEnumerator rotateInit;
-    [SerializeField] float minRot, maxRot;
-    [SerializeField] bool restrict;
-    [SerializeField] float rotVel = 300f;
 
- 
+    [SerializeField]
+    float minRot,
+        maxRot;
+
+    [SerializeField]
+    bool restrict;
+
+    [SerializeField]
+    float rotVel = 300f;
 
     new void Start()
     {
         base.Start();
     }
+
     new void OnEnable()
     {
         base.OnEnable();
 
         InputManager.OnTouchCenter += chargeAndShoot;
     }
+
     new void OnDisable()
     {
         base.OnDisable();
@@ -63,11 +70,14 @@ public class ManualRotateCannon : Cannon
                         targetZ = Mathf.Abs(distToMin) < Mathf.Abs(distToMax) ? min : max;
                     }
                 }
-            
             }
-          
+
             // Directly set the angle for more responsive and predictable rotation
-            transform.eulerAngles = new Vector3(transform.eulerAngles.x, transform.rotation.eulerAngles.y, targetZ);
+            transform.eulerAngles = new Vector3(
+                transform.eulerAngles.x,
+                transform.rotation.eulerAngles.y,
+                targetZ
+            );
             insideObject.transform.SetPositionAndRotation(transform.position, transform.rotation);
 
             if (InputManager.Instance.HorizontalAxis != 0)
@@ -76,46 +86,46 @@ public class ManualRotateCannon : Cannon
             }
         }
         shootListener();
-
     }
 
     private void OnTriggerEnter2D(Collider2D col)
     {
-
         canShoot = true;
         enterInsideCannon(col);
-
-
     }
+
     private void OnTriggerExit2D(Collider2D col)
     {
         Invoke("rotateToInitialRotation", 0.5f);
     }
+
     public void rotateToInitialRotation()
     {
         if (isRotating == false)
         {
-
             rotateInit = rotateToAngle(initRot, 360);
 
             StartCoroutine(rotateInit);
         }
     }
+
     public void chargeAndShoot()
     {
-
-
         if (inBarrel)
         {
             if (canShoot)
             {
                 insideCannonAction();
-
             }
-            gameObject.GetComponent<Animator>().SetFloat("chargeSpeed", gameObject.GetComponent<Animator>().GetFloat("chargeSpeed") * chargeMultiplier);
-
+            gameObject
+                .GetComponent<Animator>()
+                .SetFloat(
+                    "chargeSpeed",
+                    gameObject.GetComponent<Animator>().GetFloat("chargeSpeed") * chargeMultiplier
+                );
         }
     }
+
     public void shootListener()
     {
         if (Input.GetKeyUp(KeyCode.Space) && inBarrel)
@@ -123,14 +133,7 @@ public class ManualRotateCannon : Cannon
             //needed for precise input
             // ActionButton.onPressActionButton = false;
 
-
             chargeAndShoot();
-
-
-
         }
-
     }
-
-
 }

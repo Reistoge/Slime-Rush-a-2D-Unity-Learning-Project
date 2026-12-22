@@ -6,7 +6,8 @@ using UnityEngine;
 /// </summary>
 public class Coin : MonoBehaviour
 {
-    [SerializeField] private int value;
+    [SerializeField]
+    private int value;
 
     private Animator anim;
     private coinsLevelHandler coinsLevelHandler;
@@ -68,8 +69,16 @@ public class Coin : MonoBehaviour
     }
 
     /// <summary>Gets or sets the value of this coin.</summary>
-    public int Value { get => value; set => this.value = value; }
+    public int Value
+    {
+        get => value;
+        set => this.value = value;
+    }
 
     /// <summary>Gets or sets the animator component.</summary>
-    public Animator Anim { get => anim; set => anim = value; }
+    public Animator Anim
+    {
+        get => anim;
+        set => anim = value;
+    }
 }

@@ -4,8 +4,11 @@ using UnityEngine;
 using ReadOnlyAttribute = Unity.Collections.ReadOnlyAttribute;
 
 // ScriptableObject template
-[CreateAssetMenu(fileName = "InstantiateBoundariesConfig", menuName = "ScriptableObjects/InstantiateBoundariesConfig", order = 1)]
-
+[CreateAssetMenu(
+    fileName = "InstantiateBoundariesConfig",
+    menuName = "ScriptableObjects/InstantiateBoundariesConfig",
+    order = 1
+)]
 /// <summary> ScriptableObject that store fixed values for the dangerZoneLevel strategies </summary>
 public class InstantiateBoundariesConfig : ScriptableObject
 {
@@ -18,7 +21,8 @@ public class InstantiateBoundariesConfig : ScriptableObject
 
     public float boundVerticalSizeOffset = -70f;
 
-    [SerializeField,ReadOnly]   float adjustedBoundVerticalSize;
+    [SerializeField, ReadOnly]
+    float adjustedBoundVerticalSize;
     public float AdjustedBoundVerticalSize
     {
         get => adjustedBoundVerticalSize;
@@ -26,30 +30,26 @@ public class InstantiateBoundariesConfig : ScriptableObject
 
     public float boundarieInstantiationSeparationRatio = 0.5f;
 
-
-
-    [SerializeField,ReadOnly] float boundarieInstantiationSeparationOffset;
+    [SerializeField, ReadOnly]
+    float boundarieInstantiationSeparationOffset;
     public float BoundarieInstantiationSeparationOffset
     {
         get => boundarieInstantiationSeparationOffset;
     }
 
-
     private void OnValidate()
     {
         adjustedBoundVerticalSize = boundarieVerticalSize + boundVerticalSizeOffset;
-        boundarieInstantiationSeparationOffset = adjustedBoundVerticalSize * boundarieInstantiationSeparationRatio;
-
+        boundarieInstantiationSeparationOffset =
+            adjustedBoundVerticalSize * boundarieInstantiationSeparationRatio;
     }
+
     private void Reset()
     {
         adjustedBoundVerticalSize = boundarieVerticalSize + boundVerticalSizeOffset;
-        boundarieInstantiationSeparationOffset = adjustedBoundVerticalSize * boundarieInstantiationSeparationRatio;
-
+        boundarieInstantiationSeparationOffset =
+            adjustedBoundVerticalSize * boundarieInstantiationSeparationRatio;
     }
-
-
-
 
     public float getBoundInitHeight(float height)
     {

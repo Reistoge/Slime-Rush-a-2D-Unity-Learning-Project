@@ -8,6 +8,7 @@ ScriptedImporter:
   assetBundleName: 
   assetBundleVariant: 
   script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
+  importerVersion: 3
   textureImporterSettings:
     alphaSource: 1
     mipMapMode: 0
@@ -42,7 +43,9 @@ ScriptedImporter:
     cubemapConvolution: 0
     seamlessCubemap: 0
     alphaIsTransparency: 1
+    spriteTessellationMethod: 0
     spriteTessellationDetail: -1
+    spriteGeometrySubdivision: 0
     textureType: 8
     textureShape: 1
     singleChannelComponent: 0
@@ -77,11 +80,14 @@ ScriptedImporter:
     defaultPivotSpace: 0
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
     spritePadding: 0
     generateModelPrefab: 1
     generateAnimationClips: 1
     addSortingGroup: 1
     addShadowCasters: 0
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
   asepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
@@ -89,20 +95,22 @@ ScriptedImporter:
     defaultPivotSpace: 0
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
     spritePadding: 0
     generateModelPrefab: 1
     generateAnimationClips: 1
     addSortingGroup: 1
     addShadowCasters: 0
-  importFileNodeState: 1
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
   platformSettingsDirtyTick: 638480939572710493
-  textureAssetName: 
   singleSpriteImportData:
   - name: 
     originalName: 
     pivot: {x: 0, y: 0}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 0
@@ -124,6 +132,7 @@ ScriptedImporter:
     pivot: {x: 0.54761904, y: -0.17021276}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -144,6 +153,7 @@ ScriptedImporter:
     pivot: {x: 0.54761904, y: -0.17021276}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -164,6 +174,7 @@ ScriptedImporter:
     pivot: {x: 0.54761904, y: -0.17021276}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -184,6 +195,7 @@ ScriptedImporter:
     pivot: {x: 0.53658533, y: -0.17021276}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -204,6 +216,7 @@ ScriptedImporter:
     pivot: {x: 0.54761904, y: -0.17021276}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -224,6 +237,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: -0.17021276}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -244,6 +258,7 @@ ScriptedImporter:
     pivot: {x: 0.4864865, y: -0.17021276}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 102
@@ -264,6 +279,7 @@ ScriptedImporter:
     pivot: {x: 0.4864865, y: -0.17021276}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 102
@@ -284,6 +300,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: -0.18181819}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 54
@@ -304,6 +321,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: -0.1904762}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -324,6 +342,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: -0.21052632}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 102
@@ -344,6 +363,7 @@ ScriptedImporter:
     pivot: {x: 0.47826087, y: -0.21052632}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 102
@@ -364,6 +384,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: -0.21052632}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 102
@@ -384,6 +405,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: -0.23684211}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 102
@@ -404,6 +426,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: -0.21052632}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 102
@@ -424,6 +447,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: -0.21052632}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 102
@@ -444,6 +468,7 @@ ScriptedImporter:
     pivot: {x: 0.5217391, y: -0.21052632}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 102
@@ -464,6 +489,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: -0.21052632}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 102
@@ -484,6 +510,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: -0.2777778}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 156
@@ -504,6 +531,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: -0.2857143}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -524,6 +552,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: -0.29545456}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 54
@@ -544,6 +573,7 @@ ScriptedImporter:
     pivot: {x: 0.4864865, y: -0.2916667}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -560,184 +590,212 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 4, y: 334}
   spriteSheetImportData: []
+  tileSetImportData: []
   asepriteLayers:
   - layerIndex: 0
-    guid: -1651367929
+    uuid:
+      value0: 2797846755
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: -1497120541
     name: Cannon Re-color Shoot
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: Cannon Re-color Shoot_Frame_0
+    - name: Frame_0
       frameIndex: 0
+      additiveSortOrder: 0
       cellRect:
         x: 9
         y: 8
         width: 42
         height: 47
       spriteId: 9e803b65d9606454a90e210a78544f3b
-    - name: Cannon Re-color Shoot_Frame_1
+    - name: Frame_1
       frameIndex: 1
+      additiveSortOrder: 0
       cellRect:
         x: 9
         y: 8
         width: 42
         height: 47
       spriteId: 79c2b2a9821e82f4f837aa61392fe3be
-    - name: Cannon Re-color Shoot_Frame_2
+    - name: Frame_2
       frameIndex: 2
+      additiveSortOrder: 0
       cellRect:
         x: 9
         y: 8
         width: 42
         height: 47
       spriteId: 4636b528a95d46948975af58d8b36afa
-    - name: Cannon Re-color Shoot_Frame_3
+    - name: Frame_3
       frameIndex: 3
+      additiveSortOrder: 0
       cellRect:
         x: 10
         y: 8
         width: 41
         height: 47
       spriteId: 33e3270711ac0a140b3ffcd79c4704f6
-    - name: Cannon Re-color Shoot_Frame_4
+    - name: Frame_4
       frameIndex: 4
+      additiveSortOrder: 0
       cellRect:
         x: 9
         y: 8
         width: 42
         height: 47
       spriteId: e71bebb9703226e4ab465a9594954f47
-    - name: Cannon Re-color Shoot_Frame_5
+    - name: Frame_5
       frameIndex: 5
+      additiveSortOrder: 0
       cellRect:
         x: 13
         y: 8
         width: 38
         height: 47
       spriteId: 5e52acb0e7736ff4f9d1a6baa92917ff
-    - name: Cannon Re-color Shoot_Frame_6
+    - name: Frame_6
       frameIndex: 6
+      additiveSortOrder: 0
       cellRect:
         x: 14
         y: 8
         width: 37
         height: 47
       spriteId: 363c753948ef1ee4ba93f545f326db8f
-    - name: Cannon Re-color Shoot_Frame_7
+    - name: Frame_7
       frameIndex: 7
+      additiveSortOrder: 0
       cellRect:
         x: 14
         y: 8
         width: 37
         height: 47
       spriteId: f25e4589a95171845a8b465f64cfbd0d
-    - name: Cannon Re-color Shoot_Frame_8
+    - name: Frame_8
       frameIndex: 8
+      additiveSortOrder: 0
       cellRect:
         x: 12
         y: 8
         width: 40
         height: 44
       spriteId: 10d1b25f120676f49b704b29240affc7
-    - name: Cannon Re-color Shoot_Frame_9
+    - name: Frame_9
       frameIndex: 9
+      additiveSortOrder: 0
       cellRect:
         x: 11
         y: 8
         width: 42
         height: 42
       spriteId: 9eb898d924fda4242b351a2cd9c2328e
-    - name: Cannon Re-color Shoot_Frame_10
+    - name: Frame_10
       frameIndex: 10
+      additiveSortOrder: 0
       cellRect:
         x: 9
         y: 8
         width: 46
         height: 38
       spriteId: fe2f9e2333d8d594687531e7b5fbef5a
-    - name: Cannon Re-color Shoot_Frame_11
+    - name: Frame_11
       frameIndex: 11
+      additiveSortOrder: 0
       cellRect:
         x: 10
         y: 8
         width: 46
         height: 38
       spriteId: 829058a9e93aee643a98a67739d9ca2b
-    - name: Cannon Re-color Shoot_Frame_12
+    - name: Frame_12
       frameIndex: 12
+      additiveSortOrder: 0
       cellRect:
         x: 9
         y: 8
         width: 46
         height: 38
       spriteId: 3326aea89253e80458723c19b175006c
-    - name: Cannon Re-color Shoot_Frame_13
+    - name: Frame_13
       frameIndex: 13
+      additiveSortOrder: 0
       cellRect:
         x: 9
         y: 9
         width: 46
         height: 38
       spriteId: 8f44a406af0e5094c92ae97e180ebadf
-    - name: Cannon Re-color Shoot_Frame_14
+    - name: Frame_14
       frameIndex: 14
+      additiveSortOrder: 0
       cellRect:
         x: 9
         y: 8
         width: 46
         height: 38
       spriteId: 33b080b9ddc6b994ba53230503d77195
-    - name: Cannon Re-color Shoot_Frame_15
+    - name: Frame_15
       frameIndex: 15
+      additiveSortOrder: 0
       cellRect:
         x: 9
         y: 8
         width: 46
         height: 38
       spriteId: 36f978a9c20b99f47ae7f23550185f8b
-    - name: Cannon Re-color Shoot_Frame_16
+    - name: Frame_16
       frameIndex: 16
+      additiveSortOrder: 0
       cellRect:
         x: 8
         y: 8
         width: 46
         height: 38
       spriteId: 393ea8f70b903754ca49c2614cba7635
-    - name: Cannon Re-color Shoot_Frame_17
+    - name: Frame_17
       frameIndex: 17
+      additiveSortOrder: 0
       cellRect:
         x: 9
         y: 8
         width: 46
         height: 38
       spriteId: 72a3c85d11493ff4aba8e1fcfb5e5dc8
-    - name: Cannon Re-color Shoot_Frame_18
+    - name: Frame_18
       frameIndex: 18
+      additiveSortOrder: 0
       cellRect:
         x: 11
         y: 10
         width: 42
         height: 36
       spriteId: 9d1aa92fcd281b5408ed82d42661920c
-    - name: Cannon Re-color Shoot_Frame_19
+    - name: Frame_19
       frameIndex: 19
+      additiveSortOrder: 0
       cellRect:
         x: 11
         y: 12
         width: 42
         height: 42
       spriteId: f45221ea920c11a47931ef2cb6ae3c02
-    - name: Cannon Re-color Shoot_Frame_20
+    - name: Frame_20
       frameIndex: 20
+      additiveSortOrder: 0
       cellRect:
         x: 12
         y: 13
         width: 40
         height: 44
       spriteId: 749b7992933d3d842958c403b07cd68d
-    - name: Cannon Re-color Shoot_Frame_21
+    - name: Frame_21
       frameIndex: 21
+      additiveSortOrder: 0
       cellRect:
         x: 14
         y: 14
@@ -745,7 +803,10 @@ ScriptedImporter:
         height: 48
       spriteId: 57f7b86f2f4e29b438c8ab7fcaf4e653
     linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
     parentIndex: -1
+  tileSets: []
   platformSettings:
   - name: DefaultTexturePlatform
     overridden: 0
@@ -807,6 +868,7 @@ ScriptedImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     androidETC2FallbackOverride: 0
+  generatePhysicsShape: 0
   secondarySpriteTextures: []
-  spritePackingTag: 
+  previousTextureSize: {x: 256, y: 512}
   canvasSize: {x: 64, y: 64}

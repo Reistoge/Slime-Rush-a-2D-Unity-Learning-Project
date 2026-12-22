@@ -7,20 +7,13 @@ using UnityEngine;
 //     void Update()
 //     {
 
-
-
 //         if ((Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)) && inBarrel)
 //         {
-
 
 //             StopCoroutine(firstBarrelRotate);
 //             shootObject();
 
-
-
-
 //         }
-
 
 //         if (inBarrel)
 //         {
@@ -31,9 +24,6 @@ using UnityEngine;
 //             //Vector3 barrel_pos = new Vector3(transform.position.x, transform.position.y + 1, transform.position.z);
 //             //Player.transform.position = barrel_pos;
 //         }
-
-
-
 
 //     }
 //     private void Start()
@@ -47,28 +37,18 @@ using UnityEngine;
 //         if (collision.gameObject.CompareTag("Player"))
 //         {
 
-
 //             enterInsideCannon(collision);
-
-
-             
-
 
 //             firstBarrelRotate = DequeueCoroutines(coroutineQueue, rotDelay, RotationVariables);
 
 //             StartCoroutine(firstBarrelRotate);
 //         }
 
-
 //     }
 //     private void OnTriggerExit2D(Collider2D collision)
 //     {
 
-
-
 //         StartCoroutine(rotateToAngle(0, 5));
-
-
 
 //     }
 //     private void OnTriggerStay2D(Collider2D collision)
@@ -82,19 +62,13 @@ using UnityEngine;
 //             // GameManager.instance.TransformUpVectorChars = components;
 //             collision.gameObject.GetComponent<Transform>().rotation = transform.rotation;
 
-
-
-
 //         }
 
-
 //         // pensar en un sistema automatizado de niveles.
-
 
 //     }
 //     public void FirstShoot()
 //     {
-
 
 //         StopCoroutine(firstBarrelRotate);
 //         insideRb.constraints = RigidbodyConstraints2D.None;
@@ -106,16 +80,7 @@ using UnityEngine;
 
 //         insideRb.GetComponent<SpriteRenderer>().enabled = true;
 
-
-
 //         print("barrel Shoot first" % Colorize.Magenta);
-         
-
-
-
-
-
-
 
 //     }
 

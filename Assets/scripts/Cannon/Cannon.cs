@@ -20,10 +20,17 @@ public class Cannon : MonoBehaviour
 
     #region Cannon State
     [Header("Cannon State")]
-    [SerializeField] protected bool canShoot = false;
-    [SerializeField] protected bool isRotating;
-    [SerializeField] public bool inBarrel;
-    [SerializeField] protected bool isCharging;
+    [SerializeField]
+    protected bool canShoot = false;
+
+    [SerializeField]
+    protected bool isRotating;
+
+    [SerializeField]
+    public bool inBarrel;
+
+    [SerializeField]
+    protected bool isCharging;
     #endregion
 
     #region Cannon Configuration
@@ -69,8 +76,11 @@ public class Cannon : MonoBehaviour
 
     #region Events
     [Header("Events")]
-    [SerializeField] protected UnityEvent onEnterCannon;
-    [SerializeField] protected UnityEvent onExitCannon;
+    [SerializeField]
+    protected UnityEvent onEnterCannon;
+
+    [SerializeField]
+    protected UnityEvent onExitCannon;
     #endregion
 
     #region Private Fields
@@ -123,12 +133,10 @@ public class Cannon : MonoBehaviour
     /// <param name="collision">The collider that entered the cannon</param>
     protected void enterInsideCannon(Collider2D collision)
     {
-
         // have an animation to the slime that says that is inside of the cannon.
         stopCannonDash();
         if (collision.CompareTag("Player"))
         {
-
             arrowAnim.SetBool("canShoot", true);
             anim.Play("onEnterEntity", -1, 0f);
             GameManager.Instance.LastUsedBarrel = this.gameObject;
@@ -149,26 +157,21 @@ public class Cannon : MonoBehaviour
             if (collision.GetComponent<Rigidbody2D>() != null)
             {
                 insideRb = collision.gameObject.GetComponent<Rigidbody2D>();
-                insideRb.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezePositionY;
+                insideRb.constraints =
+                    RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezePositionY;
                 insideRb.angularVelocity = 0;
-
             }
             if (insideObject.GetComponent<PlayerScript>() != null)
             {
-                // POR HACER: 
+                // POR HACER:
                 // esperar hasta que el barril termine de hacer la animacion de "apretarse".
                 StartCoroutine(waitForAnimation());
-
-
             }
             if (isAutoShoot)
             {
-
-                StartCoroutine(executeInSeconds(insideCannonAction,autoShootSeconds));
-
+                StartCoroutine(executeInSeconds(insideCannonAction, autoShootSeconds));
             }
         }
-
     }
 
     IEnumerator waitForAnimation()
@@ -180,14 +183,10 @@ public class Cannon : MonoBehaviour
             if (GameManager.Instance.InBarrel && inBarrel)
             {
                 insideObject.GetComponent<PlayerScript>().AnimatorHandler.enterBarrel();
-
             }
         }
-
-
-
-
     }
+
     protected void playPlayerEnterBarrel()
     {
         if (insideObject.CompareTag("Player") && GameManager.Instance.InBarrel && inBarrel)
@@ -195,11 +194,13 @@ public class Cannon : MonoBehaviour
             insideObject.GetComponent<PlayerScript>().AnimatorHandler.enterBarrel();
         }
     }
+
     IEnumerator executeInSeconds(Action func, float seconds)
     {
         yield return new WaitForSeconds(seconds);
         func?.Invoke();
     }
+
     /// <summary>
     /// Action performed when object is ready to be shot from cannon.
     /// Stops coroutines, plays animation, and triggers exit events.
@@ -215,7 +216,14 @@ public class Cannon : MonoBehaviour
         onExitCannon?.Invoke();
         canShoot = false;
 
-        if (IsFinal && transform.up.y > 0 && (SceneManager.GetActiveScene().name != "Tutorial" || SceneManager.GetActiveScene().name == "Main Game"))
+        if (
+            IsFinal
+            && transform.up.y > 0
+            && (
+                SceneManager.GetActiveScene().name != "Tutorial"
+                || SceneManager.GetActiveScene().name == "Main Game"
+            )
+        )
         {
             // Final cannon logic - can trigger level completion
         }
@@ -258,7 +266,6 @@ public class Cannon : MonoBehaviour
     /// <param name="rotSpeed">Rotation speed in degrees per second</param>
     protected IEnumerator rotateToAngle(float finalRotation, float rotSpeed)
     {
-
         isRotating = true;
 
         if (finalRotation == 180 || finalRotation == -180)
@@ -269,40 +276,34 @@ public class Cannon : MonoBehaviour
         float rot = finalRotation - currentRotation;
         if (inBarrel)
         {
-
             hideArrow();
 
             gameObject.GetComponent<CannonSoundSystem>().playRotateSfx();
-
         }
         while (transform.rotation != Quaternion.Euler(0f, 0f, finalRotation))
         {
             canShoot = false;
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Euler(0f, 0f, finalRotation), rotSpeed * Time.deltaTime);
+            transform.rotation = Quaternion.RotateTowards(
+                transform.rotation,
+                Quaternion.Euler(0f, 0f, finalRotation),
+                rotSpeed * Time.deltaTime
+            );
             gameObject.GetComponent<CannonSoundSystem>().downVolume(0.005f);
             yield return new WaitForEndOfFrame(); // Yield to the next frame
-
-
         }
 
         if (inBarrel)
         {
             showArrow();
             gameObject.GetComponent<CannonSoundSystem>().playReadySfx();
-
         }
         transform.rotation = Quaternion.Euler(0f, 0f, finalRotation);
         canShoot = true;
         isRotating = false;
-
-
-
-
     }
 
     protected IEnumerator rotateToAngle(float finalRotation, float rotSpeed, float dashSpeed)
     {
-
         isRotating = true;
         this.dashSpeed = dashSpeed;
         if (finalRotation == 180 || finalRotation == -180)
@@ -313,39 +314,38 @@ public class Cannon : MonoBehaviour
         float rot = finalRotation - currentRotation;
         if (inBarrel)
         {
-
             hideArrow();
 
             gameObject.GetComponent<CannonSoundSystem>().playRotateSfx();
-
         }
         while (transform.rotation != Quaternion.Euler(0f, 0f, finalRotation))
         {
             canShoot = false;
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Euler(0f, 0f, finalRotation), rotSpeed * Time.deltaTime);
+            transform.rotation = Quaternion.RotateTowards(
+                transform.rotation,
+                Quaternion.Euler(0f, 0f, finalRotation),
+                rotSpeed * Time.deltaTime
+            );
             gameObject.GetComponent<CannonSoundSystem>().downVolume(0.005f);
             yield return new WaitForEndOfFrame(); // Yield to the next frame
-
-
         }
 
         if (inBarrel)
         {
             showArrow();
             gameObject.GetComponent<CannonSoundSystem>().playReadySfx();
-
         }
         transform.rotation = Quaternion.Euler(0f, 0f, finalRotation);
         canShoot = true;
         isRotating = false;
-
-
-
-
     }
-    protected IEnumerator rotateToAngleInterruptible(float finalRotation, float rotSpeed, float dashSpeed)
-    {
 
+    protected IEnumerator rotateToAngleInterruptible(
+        float finalRotation,
+        float rotSpeed,
+        float dashSpeed
+    )
+    {
         isRotating = true;
         this.dashSpeed = dashSpeed;
         if (finalRotation == 180 || finalRotation == -180)
@@ -356,35 +356,30 @@ public class Cannon : MonoBehaviour
         float rot = finalRotation - currentRotation;
         if (inBarrel)
         {
-
             hideArrow();
 
             gameObject.GetComponent<CannonSoundSystem>().playRotateSfx();
-
         }
         while (transform.rotation != Quaternion.Euler(0f, 0f, finalRotation))
         {
             // canShoot = false;
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Euler(0f, 0f, finalRotation), rotSpeed * Time.deltaTime);
+            transform.rotation = Quaternion.RotateTowards(
+                transform.rotation,
+                Quaternion.Euler(0f, 0f, finalRotation),
+                rotSpeed * Time.deltaTime
+            );
             gameObject.GetComponent<CannonSoundSystem>().downVolume(0.005f);
             yield return new WaitForEndOfFrame(); // Yield to the next frame
-
-
         }
 
         if (inBarrel)
         {
             showArrow();
             gameObject.GetComponent<CannonSoundSystem>().playReadySfx();
-
         }
         transform.rotation = Quaternion.Euler(0f, 0f, finalRotation);
         canShoot = true;
         isRotating = false;
-
-
-
-
     }
 
     public IEnumerator rotateFor(GameObject Player, float time, float RotVel)
@@ -393,7 +388,11 @@ public class Cannon : MonoBehaviour
         // time: time with that velocity.
         //precise
         Quaternion initRot = Player.transform.rotation;
-        Quaternion endRot = Quaternion.Euler(initRot.eulerAngles.x, initRot.eulerAngles.y, initRot.eulerAngles.z + (RotVel * time));
+        Quaternion endRot = Quaternion.Euler(
+            initRot.eulerAngles.x,
+            initRot.eulerAngles.y,
+            initRot.eulerAngles.z + (RotVel * time)
+        );
 
         print(initRot);
         print("ConstantDrag Start");
@@ -410,20 +409,29 @@ public class Cannon : MonoBehaviour
         Player.GetComponent<Rigidbody2D>().angularVelocity = 0;
     }
 
-    public IEnumerator applyConstantVelocityToRigidbody(GameObject insideObject, float time, float velocity, Vector3 direction)
+    public IEnumerator applyConstantVelocityToRigidbody(
+        GameObject insideObject,
+        float time,
+        float velocity,
+        Vector3 direction
+    )
     {
         // time: time with that rotation.
 
         // velocity: pixels per second.
-        // direction: in which direction do you want to translate the object. 
+        // direction: in which direction do you want to translate the object.
         // endpos: final pos of the object.
         // initG: initial gravitation.
         // dashDirection: the direction and speed, it will go in that direction with that speed.
         //precise
         insideObject.transform.SetParent(null);
-        Vector3 endPos = new Vector3(transform.position.x + (velocity * time * direction.x), transform.position.y + (velocity * time * direction.y), transform.position.z);
+        Vector3 endPos = new Vector3(
+            transform.position.x + (velocity * time * direction.x),
+            transform.position.y + (velocity * time * direction.y),
+            transform.position.z
+        );
         initG = insideObject.GetComponent<Rigidbody2D>().gravityScale;
-        initD = insideObject.GetComponent<Rigidbody2D>().drag;
+        initD = insideObject.GetComponent<Rigidbody2D>().linearDamping;
         if (insideObject.GetComponent<PlayerScript>() != null)
         {
             //
@@ -432,12 +440,6 @@ public class Cannon : MonoBehaviour
             //insideObject.GetComponent<PlayerScript>().Anim.SetBool("dash", true);
             //insideObject.GetComponent<PlayerScript>().Anim.Play("dash");
             insideObject.GetComponent<PlayerScript>().IsDashing = true;
-
-
-
-
-
-
         }
         Vector3 dashDirection = direction * velocity;
         print("Constant vel start " + gameObject.name + " vel: " + dashDirection);
@@ -445,12 +447,18 @@ public class Cannon : MonoBehaviour
         // moving
 
         insideObject.GetComponent<Rigidbody2D>().gravityScale = 0;
-        insideObject.GetComponent<Rigidbody2D>().drag = 0;
-        insideObject.GetComponent<Rigidbody2D>().velocity = dashDirection;
-
+        insideObject.GetComponent<Rigidbody2D>().linearDamping = 0;
+        insideObject.GetComponent<Rigidbody2D>().linearVelocity = dashDirection;
 
         Vector2 beforeDash = insideObject.transform.position;
-        print("Constant vel start " + insideObject.gameObject.name + " vel: " + velocity + " time: " + time);
+        print(
+            "Constant vel start "
+                + insideObject.gameObject.name
+                + " vel: "
+                + velocity
+                + " time: "
+                + time
+        );
 
         float elapsed = 0f;
         while (elapsed < time)
@@ -464,31 +472,28 @@ public class Cannon : MonoBehaviour
         print("delta position " + delta + " (should be: " + (velocity * time) + ")");
 
         // print("Constant vel ends "+gameObject.name);
-        insideObject.GetComponent<Rigidbody2D>().velocity *= 1;
+        insideObject.GetComponent<Rigidbody2D>().linearVelocity *= 1;
 
-        insideObject.GetComponent<Rigidbody2D>().drag = initD;
+        insideObject.GetComponent<Rigidbody2D>().linearDamping = initD;
         insideObject.GetComponent<Rigidbody2D>().gravityScale = initG;
         if (insideObject.GetComponent<PlayerScript>() != null)
         {
-
             //insideObject.GetComponent<PlayerScript>().Anim.SetBool("dash", false);
             insideObject.GetComponent<PlayerScript>().AnimatorHandler.stopDash();
             insideObject.GetComponent<PlayerScript>().IsDashing = false;
             insideObject.GetComponent<PlayerScript>().HorizontalThreshold = 1f;
         }
 
-
         //Player.GetComponent<Rigidbody2D>().velocity = dashDirection/2;
-
-
     }
+
     public void stopCannonDash()
     {
         if (ConstantVel != null)
         {
             StopCoroutine(this.ConstantVel);
-            insideObject.GetComponent<Rigidbody2D>().velocity *= 1;
-            insideObject.GetComponent<Rigidbody2D>().drag = initD;
+            insideObject.GetComponent<Rigidbody2D>().linearVelocity *= 1;
+            insideObject.GetComponent<Rigidbody2D>().linearDamping = initD;
             insideObject.GetComponent<Rigidbody2D>().gravityScale = initG;
             if (insideObject.GetComponent<PlayerScript>() != null)
             {
@@ -496,9 +501,7 @@ public class Cannon : MonoBehaviour
                 insideObject.GetComponent<PlayerScript>().IsDashing = false;
             }
         }
-
     }
-
 
     /// <summary>
     /// Shoots the object currently inside the cannon.
@@ -528,12 +531,22 @@ public class Cannon : MonoBehaviour
             }
             else
             {
-                playerScript.dashWithThreshold(dashTime, dashSpeed, transform.up, horizontalThreshold);
+                playerScript.dashWithThreshold(
+                    dashTime,
+                    dashSpeed,
+                    transform.up,
+                    horizontalThreshold
+                );
             }
         }
         else
         {
-            ConstantVel = applyConstantVelocityToRigidbody(insideObject, dashTime, dashSpeed, transform.up);
+            ConstantVel = applyConstantVelocityToRigidbody(
+                insideObject,
+                dashTime,
+                dashSpeed,
+                transform.up
+            );
             StartCoroutine(ConstantVel);
         }
     }
@@ -581,11 +594,25 @@ public class Cannon : MonoBehaviour
         set { mainMenuBarrelTime = value; }
     }
 
+    public float DashSpeed
+    {
+        get => dashSpeed;
+        set => dashSpeed = value;
+    }
+    public float RotDelay
+    {
+        get => rotDelay;
+        set => rotDelay = value;
+    }
 
-
-    public float DashSpeed { get => dashSpeed; set => dashSpeed = value; }
-    public float RotDelay { get => rotDelay; set => rotDelay = value; }
-
-    public bool IsFinal { get => isFinal; set => isFinal = value; }
-    public bool IsFirst { get => isFirst; set => isFirst = value; }
+    public bool IsFinal
+    {
+        get => isFinal;
+        set => isFinal = value;
+    }
+    public bool IsFirst
+    {
+        get => isFirst;
+        set => isFirst = value;
+    }
 }

@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
-using System.Linq;
 using Quaternion = UnityEngine.Quaternion;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
@@ -15,7 +15,8 @@ public class WayPointMovement : MonoBehaviour
     {
         moveVariables[index].OnStartMovement?.Invoke();
         isMoving = true;
-        if(finalPos == null) yield break;
+        if (finalPos == null)
+            yield break;
         finalPos.rotation = Quaternion.Euler(0f, 0f, finalPos.rotation.z);
         Vector3 startPosition = transform.position;
         Quaternion startRotation = transform.rotation;
@@ -33,9 +34,16 @@ public class WayPointMovement : MonoBehaviour
             // Smooth out the interpolation
             float smoothT = Mathf.SmoothStep(0f, 1f, t);
 
-            transform.position = Vector3.Lerp(startPosition, new Vector2(finalPos.position.x, finalPos.position.y) , smoothT);
-            transform.rotation = Quaternion.Lerp(startRotation,
-                Quaternion.Euler(0f, 0f, finalPos.rotation.z), smoothT);
+            transform.position = Vector3.Lerp(
+                startPosition,
+                new Vector2(finalPos.position.x, finalPos.position.y),
+                smoothT
+            );
+            transform.rotation = Quaternion.Lerp(
+                startRotation,
+                Quaternion.Euler(0f, 0f, finalPos.rotation.z),
+                smoothT
+            );
 
             yield return null;
         }
@@ -66,7 +74,6 @@ public class WayPointMovement : MonoBehaviour
         index = 0;
         while (coroutineQueue.Count > 0)
         {
-
             //            print("start "+  index);
             yield return new WaitForSeconds(delay);
             yield return coroutineQueue.Dequeue();
@@ -78,60 +85,86 @@ public class WayPointMovement : MonoBehaviour
                 index = 0;
                 createQueueMove(values);
             }
-
-
         }
-
-
     }
 
     public void startMove()
     {
-
         movingCorutine = StartCoroutine(DequeueCoroutines(moveVariables));
     }
+
     public void startMove(float time)
     {
         Invoke("startMove", time);
     }
+
     public void stopMoving()
     {
         StopCoroutine(movingCorutine);
     }
 
     protected Queue<IEnumerator> coroutineQueue = new Queue<IEnumerator>();
+
     [Serializable]
     public class MoveBehaviour
     {
-        [SerializeField] public Transform wayPoint;
-        [SerializeField] public float velocity;
-        [SerializeField] public UnityEvent OnStartMovement;
-        [SerializeField] public UnityEvent OnEndMovement;
+        [SerializeField]
+        public Transform wayPoint;
 
+        [SerializeField]
+        public float velocity;
 
+        [SerializeField]
+        public UnityEvent OnStartMovement;
+
+        [SerializeField]
+        public UnityEvent OnEndMovement;
     }
 
-
-    [SerializeField] MoveBehaviour[] moveVariables;
+    [SerializeField]
+    MoveBehaviour[] moveVariables;
     int index = 0;
-    [SerializeField] bool pingPong;
-    [SerializeField] bool isMoving;
-    [SerializeField] float delay;
-    [SerializeField] bool playOnStart = true;
-    [SerializeField] GameObject wayPoints;
+
+    [SerializeField]
+    bool pingPong;
+
+    [SerializeField]
+    bool isMoving;
+
+    [SerializeField]
+    float delay;
+
+    [SerializeField]
+    bool playOnStart = true;
+
+    [SerializeField]
+    GameObject wayPoints;
     Coroutine movingCorutine;
 
-    public MoveBehaviour[] MoveVariables { get => moveVariables; set => moveVariables = value; }
-    protected bool AlwaysMove { get => pingPong; set => pingPong = value; }
-    public GameObject WayPoints { get => wayPoints; set => wayPoints = value; }
+    public MoveBehaviour[] MoveVariables
+    {
+        get => moveVariables;
+        set => moveVariables = value;
+    }
+    protected bool AlwaysMove
+    {
+        get => pingPong;
+        set => pingPong = value;
+    }
+    public GameObject WayPoints
+    {
+        get => wayPoints;
+        set => wayPoints = value;
+    }
 
     // Start is called before the first frame update
     void Start()
     {
-        if (playOnStart) startMove();
+        if (playOnStart)
+            startMove();
     }
-
 }
+
 #if UNITY_EDITOR
 [CustomEditor(typeof(WayPointMovement)), CanEditMultipleObjects]
 public class MoveEditor : Editor
@@ -149,9 +182,9 @@ public class MoveEditor : Editor
             newWaypoint.transform.SetParent(handler.WayPoints.transform);
             temp.Add(new WayPointMovement.MoveBehaviour());
             handler.MoveVariables = temp.ToArray();
-            handler.MoveVariables[handler.MoveVariables.Length - 1].wayPoint = newWaypoint.transform;
+            handler.MoveVariables[handler.MoveVariables.Length - 1].wayPoint =
+                newWaypoint.transform;
         }
     }
 }
 #endif
-

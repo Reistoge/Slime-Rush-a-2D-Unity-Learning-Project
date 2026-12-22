@@ -11,7 +11,8 @@ public class LoadSceneWithTransition : MonoBehaviour
     #region Serialized Fields
 
     [Tooltip("Default configuration for scene transition")]
-    [SerializeField] private LoadSceneWithTransitionSO loadSceneConfig;
+    [SerializeField]
+    private LoadSceneWithTransitionSO loadSceneConfig;
 
     #endregion
 

@@ -6,17 +6,11 @@ public class RotateAndFollowTarget : MonoBehaviour
 {
     public Transform target; // The target object to face and follow
     public float rotationSpeed = 5f; // Speed of rotation
-     
+
     // float offset;
-   // bool isRotating;
+    // bool isRotating;
 
-    
-
-    void Start()
-    {
-
-         
-    }
+    void Start() { }
     // IEnumerator seekTarget()
     // {
     //     if (target != null)
@@ -28,8 +22,6 @@ public class RotateAndFollowTarget : MonoBehaviour
     //         Quaternion targetRotation = Quaternion.AngleAxis(angle, Vector3.forward);
     //         float elapsed = 0;
 
-            
-             
     //         while (elapsed < 2)
     //         {
     //             transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
@@ -41,5 +33,4 @@ public class RotateAndFollowTarget : MonoBehaviour
     //         // Continuously follow the target's rotation
     //     }
     // }
- 
 }

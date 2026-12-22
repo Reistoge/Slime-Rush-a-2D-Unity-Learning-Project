@@ -7,13 +7,12 @@ using UnityEngine;
 public class GameEventsAnimHandler : MonoBehaviour
 {
     GamesEventsAudio gameAudio;
+
     void Start()
     {
         gameAudio = GetComponent<GamesEventsAudio>();
     }
-    
 
-    
     public void playCelebrationPlayer()
     {
         // this the celebration1

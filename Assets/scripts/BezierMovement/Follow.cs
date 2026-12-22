@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Follow : MonoBehaviour
 {
-[SerializeField]
+    [SerializeField]
     private Transform[] routes;
 
     private int routeToGo;
@@ -13,7 +13,8 @@ public class Follow : MonoBehaviour
 
     private Vector2 objectPosition;
 
-    [SerializeField] float speedModifier;
+    [SerializeField]
+    float speedModifier;
 
     private bool coroutineAllowed;
 
@@ -22,7 +23,7 @@ public class Follow : MonoBehaviour
     {
         routeToGo = 0;
         tParam = 0f;
-        
+
         coroutineAllowed = true;
     }
 
@@ -44,11 +45,15 @@ public class Follow : MonoBehaviour
         Vector2 p2 = routes[routeNum].GetChild(2).position;
         Vector2 p3 = routes[routeNum].GetChild(3).position;
 
-        while(tParam < 1)
+        while (tParam < 1)
         {
             tParam += Time.deltaTime * speedModifier;
 
-            objectPosition = Mathf.Pow(1 - tParam, 3) * p0 + 3 * Mathf.Pow(1 - tParam, 2) * tParam * p1 + 3 * (1 - tParam) * Mathf.Pow(tParam, 2) * p2 + Mathf.Pow(tParam, 3) * p3;
+            objectPosition =
+                Mathf.Pow(1 - tParam, 3) * p0
+                + 3 * Mathf.Pow(1 - tParam, 2) * tParam * p1
+                + 3 * (1 - tParam) * Mathf.Pow(tParam, 2) * p2
+                + Mathf.Pow(tParam, 3) * p3;
 
             transform.position = objectPosition;
             yield return new WaitForEndOfFrame();
@@ -58,12 +63,11 @@ public class Follow : MonoBehaviour
 
         routeToGo += 1;
 
-        if(routeToGo > routes.Length - 1)
+        if (routeToGo > routes.Length - 1)
         {
             routeToGo = 0;
         }
 
         coroutineAllowed = true;
-
     }
 }

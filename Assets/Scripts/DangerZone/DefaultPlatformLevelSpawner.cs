@@ -35,10 +35,15 @@ public class DefaultPlatformLevelSpawner : ILevelSpawner
         var config = DangerZoneLevelManager.instance.Config;
 
         // Calculate horizontal boundaries for each platform type
-        float minHorizontalValueClassic = -(config.HORIZONTAL_EDGE_LIMIT - config.platformClassic.width);
-        float maxHorizontalValueClassic = config.HORIZONTAL_EDGE_LIMIT - config.platformClassic.width;
+        float minHorizontalValueClassic = -(
+            config.HORIZONTAL_EDGE_LIMIT - config.platformClassic.width
+        );
+        float maxHorizontalValueClassic =
+            config.HORIZONTAL_EDGE_LIMIT - config.platformClassic.width;
 
-        float minHorizontalValueLarge = -(config.HORIZONTAL_EDGE_LIMIT - config.platformLarge.width);
+        float minHorizontalValueLarge = -(
+            config.HORIZONTAL_EDGE_LIMIT - config.platformLarge.width
+        );
         float maxHorizontalValueLarge = config.HORIZONTAL_EDGE_LIMIT - config.platformLarge.width;
 
         // Platform positioning parameters
@@ -53,32 +58,52 @@ public class DefaultPlatformLevelSpawner : ILevelSpawner
         Vector2 randomPos1 = new Vector2(randomX, pos.y - verticalOffset);
 
         Vector2 randomPos2 = new Vector2(
-            Random.Range(0, randomPos1.x + Random.Range(minRandomHorizontal, maxRandomHorizontal)) * (Random.Range(0, 2) == 0 ? -1 : 1),
-            randomPos1.y + Random.Range(minVerticalValue, maxVerticalValue));
+            Random.Range(0, randomPos1.x + Random.Range(minRandomHorizontal, maxRandomHorizontal))
+                * (Random.Range(0, 2) == 0 ? -1 : 1),
+            randomPos1.y + Random.Range(minVerticalValue, maxVerticalValue)
+        );
 
         Vector2 randomPos3 = new Vector2(
-            Random.Range(0, randomPos2.x + Random.Range(minRandomHorizontal, maxRandomHorizontal)) * (Random.Range(0, 2) == 0 ? -1 : 1),
-            randomPos2.y + Random.Range(minVerticalValue, maxVerticalValue));
+            Random.Range(0, randomPos2.x + Random.Range(minRandomHorizontal, maxRandomHorizontal))
+                * (Random.Range(0, 2) == 0 ? -1 : 1),
+            randomPos2.y + Random.Range(minVerticalValue, maxVerticalValue)
+        );
 
         Vector2 randomPos4 = new Vector2(
-            Random.Range(0, randomPos3.x + Random.Range(minRandomHorizontal, maxRandomHorizontal)) * (Random.Range(0, 2) == 0 ? -1 : 1),
-            randomPos3.y + Random.Range(minVerticalValue, maxVerticalValue));
+            Random.Range(0, randomPos3.x + Random.Range(minRandomHorizontal, maxRandomHorizontal))
+                * (Random.Range(0, 2) == 0 ? -1 : 1),
+            randomPos3.y + Random.Range(minVerticalValue, maxVerticalValue)
+        );
 
         Vector2 randomPos5 = new Vector2(
-            Random.Range(0, randomPos4.x + Random.Range(minRandomHorizontal, maxRandomHorizontal)) * (Random.Range(0, 2) == 0 ? -1 : 1),
-            randomPos4.y + Random.Range(minVerticalValue, maxVerticalValue));
+            Random.Range(0, randomPos4.x + Random.Range(minRandomHorizontal, maxRandomHorizontal))
+                * (Random.Range(0, 2) == 0 ? -1 : 1),
+            randomPos4.y + Random.Range(minVerticalValue, maxVerticalValue)
+        );
 
         // Last position is centered to ensure smooth transition to next boundary
         Vector2 randomPos6 = new Vector2(
             Random.Range(0, minRandomHorizontal) * (Random.Range(0, 2) == 0 ? -1 : 1),
-            randomPos5.y + Random.Range(minVerticalValue, maxVerticalValue)  );
+            randomPos5.y + Random.Range(minVerticalValue, maxVerticalValue)
+        );
 
-        List<Vector2> vectors = new List<Vector2> { randomPos1, randomPos2, randomPos3, randomPos4, randomPos5, randomPos6 };
+        List<Vector2> vectors = new List<Vector2>
+        {
+            randomPos1,
+            randomPos2,
+            randomPos3,
+            randomPos4,
+            randomPos5,
+            randomPos6,
+        };
         System.Random rand = new System.Random();
         List<Vector2> shuffled = vectors.OrderBy(_ => rand.Next()).ToList();
 
         // Calculate amounts properly
-        int maxPlatforms = Mathf.Min(DangerZoneLevelManager.instance.Config.maxPlatformsInBound, shuffled.Count);
+        int maxPlatforms = Mathf.Min(
+            DangerZoneLevelManager.instance.Config.maxPlatformsInBound,
+            shuffled.Count
+        );
         int classicAmount = Random.Range(1, maxPlatforms);
         int largeAmount = maxPlatforms - classicAmount;
 
@@ -90,12 +115,14 @@ public class DefaultPlatformLevelSpawner : ILevelSpawner
         {
             Vector2 clampedPos = new Vector2(
                 Mathf.Clamp(shuffled[i].x, minHorizontalValueClassic, maxHorizontalValueClassic),
-                shuffled[i].y);
+                shuffled[i].y
+            );
 
             GameObject p = GameObject.Instantiate(
                 DangerZoneLevelManager.instance.Config.platformClassic.prefab,
                 clampedPos,
-                Quaternion.identity);
+                Quaternion.identity
+            );
 
             // Add coins randomly
             if (Random.Range(0, 2) == 1)
@@ -103,7 +130,8 @@ public class DefaultPlatformLevelSpawner : ILevelSpawner
                 GameObject coin = GameObject.Instantiate(
                     DangerZoneLevelManager.instance.Config.coinsPrefabA.prefab,
                     new Vector2(p.transform.position.x, p.transform.position.y + 30),
-                    Quaternion.identity);
+                    Quaternion.identity
+                );
                 coin.transform.SetParent(platforms.transform);
             }
 
@@ -116,22 +144,37 @@ public class DefaultPlatformLevelSpawner : ILevelSpawner
             int posIndex = classicAmount + i;
             Vector2 clampedPos = new Vector2(
                 Mathf.Clamp(shuffled[posIndex].x, minHorizontalValueLarge, maxHorizontalValueLarge),
-                shuffled[posIndex].y);
+                shuffled[posIndex].y
+            );
 
             GameObject p = GameObject.Instantiate(
                 DangerZoneLevelManager.instance.Config.platformLarge.prefab,
                 clampedPos,
-                Quaternion.identity);
+                Quaternion.identity
+            );
 
             // Add multiple coins on large platforms
             if (Random.Range(0, 2) == 1)
             {
-                float coinSpacing = DangerZoneLevelManager.instance.Config.platformClassic.width * 0.9f;
+                float coinSpacing =
+                    DangerZoneLevelManager.instance.Config.platformClassic.width * 0.9f;
                 Vector2 basePos = new Vector2(p.transform.position.x, p.transform.position.y + 30);
 
-                GameObject coin1 = GameObject.Instantiate(DangerZoneLevelManager.instance.Config.coinsPrefabA.prefab, basePos + Vector2.right * coinSpacing, Quaternion.identity);
-                GameObject coin2 = GameObject.Instantiate(DangerZoneLevelManager.instance.Config.coinsPrefabA.prefab, basePos, Quaternion.identity);
-                GameObject coin3 = GameObject.Instantiate(DangerZoneLevelManager.instance.Config.coinsPrefabA.prefab, basePos + Vector2.left * coinSpacing, Quaternion.identity);
+                GameObject coin1 = GameObject.Instantiate(
+                    DangerZoneLevelManager.instance.Config.coinsPrefabA.prefab,
+                    basePos + Vector2.right * coinSpacing,
+                    Quaternion.identity
+                );
+                GameObject coin2 = GameObject.Instantiate(
+                    DangerZoneLevelManager.instance.Config.coinsPrefabA.prefab,
+                    basePos,
+                    Quaternion.identity
+                );
+                GameObject coin3 = GameObject.Instantiate(
+                    DangerZoneLevelManager.instance.Config.coinsPrefabA.prefab,
+                    basePos + Vector2.left * coinSpacing,
+                    Quaternion.identity
+                );
 
                 coin1.transform.SetParent(platforms.transform);
                 coin2.transform.SetParent(platforms.transform);

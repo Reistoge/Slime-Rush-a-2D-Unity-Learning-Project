@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.EventSystems;
-using Vector2 = UnityEngine.Vector2;
 using UnityEngine.Events;
- 
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using Vector2 = UnityEngine.Vector2;
 
 /// <summary>
 /// Centralized input management system handling keyboard, touch, and controller input.
@@ -17,65 +16,95 @@ public class InputManager : GenericSingleton<InputManager>
     #region Events
     /// <summary>Delegate for touch start events.</summary>
     public delegate void StartTouch(Vector2 position, float time);
+
     /// <summary>Event fired when a touch begins.</summary>
     public event StartTouch OnStartTouch;
 
     /// <summary>Delegate for touch end events.</summary>
     public delegate void EndTouch(Vector2 position, float time);
+
     /// <summary>Event fired when a touch ends.</summary>
     public event StartTouch OnEndTouch;
 
-    [SerializeField] private GameObject pad;
+    [SerializeField]
+    private GameObject pad;
 
     /// <summary>Static event for left side touch.</summary>
     public static Action OnTouchLeft;
+
     /// <summary>Static event for right side touch.</summary>
     public static Action OnTouchRight;
+
     /// <summary>Static event for center touch.</summary>
     public static Action OnTouchCenter;
 
-    [SerializeField] private UnityEvent OnTouchLeftEvent;
-    [SerializeField] private UnityEvent OnTouchRightEvent;
-    [SerializeField] private UnityEvent OnTouchCenterEvent;
+    [SerializeField]
+    private UnityEvent OnTouchLeftEvent;
 
-    [SerializeField] private float horizontalAxisRaw;
-    [SerializeField] private float horizontalAxis;
-    [SerializeField] private bool touchingPad;
+    [SerializeField]
+    private UnityEvent OnTouchRightEvent;
+
+    [SerializeField]
+    private UnityEvent OnTouchCenterEvent;
+
+    [SerializeField]
+    private float horizontalAxisRaw;
+
+    [SerializeField]
+    private float horizontalAxis;
+
+    [SerializeField]
+    private bool touchingPad;
     #endregion
 
     private PlayerControls playerControls;
 
-    [SerializeField] private float timeElapsed;
-    [SerializeField] private float duration;
-    [SerializeField] private int maxSpeed = 1;
-    [SerializeField] private AnimationCurve speedCurve;
-    [SerializeField] private float speed;
+    [SerializeField]
+    private float timeElapsed;
+
+    [SerializeField]
+    private float duration;
+
+    [SerializeField]
+    private int maxSpeed = 1;
+
+    [SerializeField]
+    private AnimationCurve speedCurve;
+
+    [SerializeField]
+    private float speed;
 
     /// <summary>Gets or sets the raw horizontal input (-1, 0, or 1).</summary>
-    public float HorizontalAxisRaw { get => horizontalAxisRaw; set => horizontalAxisRaw = value; }
+    public float HorizontalAxisRaw
+    {
+        get => horizontalAxisRaw;
+        set => horizontalAxisRaw = value;
+    }
 
     /// <summary>Gets or sets the smoothed horizontal input with acceleration.</summary>
-    public float HorizontalAxis { get => horizontalAxis; set => horizontalAxis = value; }
+    public float HorizontalAxis
+    {
+        get => horizontalAxis;
+        set => horizontalAxis = value;
+    }
 
     new void Awake()
     {
         base.Awake();
         playerControls = new PlayerControls();
-
-
     }
+
     private void OnEnable()
     {
-        if (playerControls != null) playerControls.Enable();
-
+        if (playerControls != null)
+            playerControls.Enable();
     }
 
     private void OnDisable()
     {
-        if (playerControls != null) playerControls.Disable();
-
+        if (playerControls != null)
+            playerControls.Disable();
     }
-
 
     private void Start()
     {
@@ -94,7 +123,6 @@ public class InputManager : GenericSingleton<InputManager>
     /// </summary>
     private void getHorizontalInput()
     {
-       
         if (horizontalAxisRaw != 0)
         {
             timeElapsed += Time.deltaTime;
@@ -127,8 +155,8 @@ public class InputManager : GenericSingleton<InputManager>
     /// <param name="ctx">Input action callback context</param>
     private void StartTouchPrimary(InputAction.CallbackContext ctx)
     {
-        
-        if (Camera.main == null) return;
+        if (Camera.main == null)
+            return;
 
         Vector2 touchPosition = playerControls.Touch.PrimaryPosition.ReadValue<Vector2>();
 
@@ -140,18 +168,21 @@ public class InputManager : GenericSingleton<InputManager>
             if (touchingPad)
             {
                 CheckScreenSection(touchPosition);
-                
+
                 return;
             }
         }
         if (OnStartTouch != null)
         {
-            
-            OnStartTouch(Utils.ScreenToWorld(Camera.main, playerControls.Touch.PrimaryPosition.ReadValue<Vector2>()), (float)ctx.startTime);
+            OnStartTouch(
+                Utils.ScreenToWorld(
+                    Camera.main,
+                    playerControls.Touch.PrimaryPosition.ReadValue<Vector2>()
+                ),
+                (float)ctx.startTime
+            );
         }
         // CheckScreenSection(touchPosition);
-
- 
     }
 
     /// <summary>
@@ -160,7 +191,8 @@ public class InputManager : GenericSingleton<InputManager>
     /// <param name="ctx">Input action callback context</param>
     private void EndTouchPrimary(InputAction.CallbackContext ctx)
     {
-        if (Camera.main == null) return;
+        if (Camera.main == null)
+            return;
 
         if (checkIfPadTouched())
         {
@@ -184,7 +216,10 @@ public class InputManager : GenericSingleton<InputManager>
     {
         if (Camera.main)
         {
-            return Utils.ScreenToWorld(Camera.main, playerControls.Touch.PrimaryPosition.ReadValue<Vector2>());
+            return Utils.ScreenToWorld(
+                Camera.main,
+                playerControls.Touch.PrimaryPosition.ReadValue<Vector2>()
+            );
         }
         return Vector2.zero;
     }
@@ -224,8 +259,13 @@ public class InputManager : GenericSingleton<InputManager>
     /// <returns>True if over UI, false otherwise</returns>
     private bool IsPointerOverUIObject()
     {
-        PointerEventData eventDataCurrentPosition = new PointerEventData(UnityEngine.EventSystems.EventSystem.current);
-        eventDataCurrentPosition.position = new Vector2(Input.mousePosition.x, Input.mousePosition.y);
+        PointerEventData eventDataCurrentPosition = new PointerEventData(
+            UnityEngine.EventSystems.EventSystem.current
+        );
+        eventDataCurrentPosition.position = new Vector2(
+            Input.mousePosition.x,
+            Input.mousePosition.y
+        );
         List<RaycastResult> results = new List<RaycastResult>();
         UnityEngine.EventSystems.EventSystem.current.RaycastAll(eventDataCurrentPosition, results);
 
@@ -238,8 +278,13 @@ public class InputManager : GenericSingleton<InputManager>
     /// <returns>True if pad was touched, false otherwise</returns>
     private bool checkIfPadTouched()
     {
-        PointerEventData eventDataCurrentPosition = new PointerEventData(UnityEngine.EventSystems.EventSystem.current);
-        eventDataCurrentPosition.position = new Vector2(Input.mousePosition.x, Input.mousePosition.y);
+        PointerEventData eventDataCurrentPosition = new PointerEventData(
+            UnityEngine.EventSystems.EventSystem.current
+        );
+        eventDataCurrentPosition.position = new Vector2(
+            Input.mousePosition.x,
+            Input.mousePosition.y
+        );
         List<RaycastResult> results = new List<RaycastResult>();
 
         UnityEngine.EventSystems.EventSystem.current.RaycastAll(eventDataCurrentPosition, results);

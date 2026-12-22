@@ -1,6 +1,6 @@
-using UnityEngine;
 using System.Collections;
 using Unity.VisualScripting;
+using UnityEngine;
 
 public class Trampoline : MonoBehaviour
 {
@@ -17,16 +17,20 @@ public class Trampoline : MonoBehaviour
     {
         originalScale = trampolineTransform.localScale;
     }
-    void OnCollisionExit2D( Collision2D col){
-        if (col.gameObject.CompareTag("Player")){
-            inPlatform=false;
+
+    void OnCollisionExit2D(Collision2D col)
+    {
+        if (col.gameObject.CompareTag("Player"))
+        {
+            inPlatform = false;
         }
     }
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            inPlatform=true;
+            inPlatform = true;
             Rigidbody2D rb = collision.gameObject.GetComponent<Rigidbody2D>();
             if (rb != null)
             {
@@ -35,35 +39,37 @@ public class Trampoline : MonoBehaviour
         }
     }
 
-
     IEnumerator trampolineBehaviour(Rigidbody2D rb)
     {
-
         // Deform the trampoline
         if (isDeforming == false)
         {
             isDeforming = true;
             StartCoroutine(deformTrampoline());
             yield return new WaitUntil(() => isDeforming == false);
-            if(inPlatform){
-                rb.velocity = new Vector2(rb.velocity.x, bounceForce);
-
+            if (inPlatform)
+            {
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, bounceForce);
             }
-
         }
-
-
     }
-    
-   
+
     private IEnumerator deformTrampoline()
     {
         float elapsedTime = 0f;
-        Vector3 targetScale = new Vector3(originalScale.x, originalScale.y - deformationAmount, originalScale.z);
+        Vector3 targetScale = new Vector3(
+            originalScale.x,
+            originalScale.y - deformationAmount,
+            originalScale.z
+        );
 
         while (elapsedTime < deformationDuration)
         {
-            trampolineTransform.localScale = Vector3.Lerp(originalScale, targetScale, elapsedTime / deformationDuration);
+            trampolineTransform.localScale = Vector3.Lerp(
+                originalScale,
+                targetScale,
+                elapsedTime / deformationDuration
+            );
             elapsedTime += Time.deltaTime;
             yield return null;
         }
@@ -76,7 +82,11 @@ public class Trampoline : MonoBehaviour
         elapsedTime = 0f;
         while (elapsedTime < deformationDuration)
         {
-            trampolineTransform.localScale = Vector3.Lerp(targetScale, originalScale, elapsedTime / deformationDuration);
+            trampolineTransform.localScale = Vector3.Lerp(
+                targetScale,
+                originalScale,
+                elapsedTime / deformationDuration
+            );
             elapsedTime += Time.deltaTime;
             yield return null;
         }

@@ -10,16 +10,20 @@ public class CircularMotionMovement : MonoBehaviour
     #region Serialized Fields
 
     [Tooltip("Radius of the circular motion in units")]
-    [SerializeField] private float radius = 2f;
+    [SerializeField]
+    private float radius = 2f;
 
     [Tooltip("Time in seconds to complete one full rotation (higher = slower)")]
-    [SerializeField] private float period = 2f;
+    [SerializeField]
+    private float period = 2f;
 
     [Tooltip("Current angle of rotation in radians")]
-    [SerializeField] private float angle;
+    [SerializeField]
+    private float angle;
 
     [Tooltip("Initial angle when the object starts moving")]
-    [SerializeField] private float initAngle;
+    [SerializeField]
+    private float initAngle;
 
     #endregion
 
@@ -33,16 +37,32 @@ public class CircularMotionMovement : MonoBehaviour
     #region Properties
 
     /// <summary>Gets or sets the period of rotation</summary>
-    public float Period { get => period; set => period = value; }
+    public float Period
+    {
+        get => period;
+        set => period = value;
+    }
 
     /// <summary>Gets or sets the radius of the circular motion</summary>
-    public float Radius { get => radius; set => radius = value; }
+    public float Radius
+    {
+        get => radius;
+        set => radius = value;
+    }
 
     /// <summary>Gets or sets the current angle</summary>
-    public float Angle { get => angle; set => angle = value; }
+    public float Angle
+    {
+        get => angle;
+        set => angle = value;
+    }
 
     /// <summary>Gets or sets the initial angle</summary>
-    public float InitAngle { get => initAngle; set => initAngle = value; }
+    public float InitAngle
+    {
+        get => initAngle;
+        set => initAngle = value;
+    }
 
     #endregion
 

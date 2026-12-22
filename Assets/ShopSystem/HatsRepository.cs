@@ -8,6 +8,6 @@ public class HatsRepository : ScriptableObject
     public HatConfig[] hats;
     public int loadedHatIndex;
     public int selectedHatIndex;
-    
-    
+
+
 }

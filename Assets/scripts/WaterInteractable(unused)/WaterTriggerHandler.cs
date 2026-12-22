@@ -14,7 +14,7 @@ public class WaterTriggerHandler : MonoBehaviour
     //     edgeColl = GetComponent<EdgeCollider2D>();
     //     water = GetComponent<InteractableWater>();
     // }
-    
+
     // void OnTriggerEnter2D(Collider2D collision)
     // {
     //     if ((waterMask.value & (1 << collision.gameObject.layer)) > 0  )
@@ -29,10 +29,6 @@ public class WaterTriggerHandler : MonoBehaviour
     //             Bounds hitObjectBounds = collision.bounds;
 
     //             Vector3 spawnPos = Vector3.zero;
-         
-                
-
-
 
     //             if (collision.transform.position.y >= edgeColl.points[1].y + edgeColl.offset.y + localPos.y)
     //             {
@@ -62,6 +58,4 @@ public class WaterTriggerHandler : MonoBehaviour
     //         }
     //     }
     // }
-
-
 }

@@ -8,14 +8,16 @@ using UnityEngine;
 /// </summary>
 public static class EventSystem
 {
-    private static readonly Dictionary<Type, Delegate> eventDictionary = new Dictionary<Type, Delegate>();
+    private static readonly Dictionary<Type, Delegate> eventDictionary =
+        new Dictionary<Type, Delegate>();
 
     /// <summary>
     /// Subscribe to an event of type T.
     /// </summary>
     /// <typeparam name="T">The event type to subscribe to</typeparam>
     /// <param name="listener">The callback to invoke when the event is raised</param>
-    public static void Subscribe<T>(Action<T> listener) where T : struct
+    public static void Subscribe<T>(Action<T> listener)
+        where T : struct
     {
         Type eventType = typeof(T);
 
@@ -34,7 +36,8 @@ public static class EventSystem
     /// </summary>
     /// <typeparam name="T">The event type to subscribe to</typeparam>
     /// <param name="listener">The callback to invoke when the event is raised</param>
-    public static void Subscribe<T>(Action listener) where T : struct
+    public static void Subscribe<T>(Action listener)
+        where T : struct
     {
         Type eventType = typeof(T);
 
@@ -53,7 +56,8 @@ public static class EventSystem
     /// </summary>
     /// <typeparam name="T">The event type to unsubscribe from</typeparam>
     /// <param name="listener">The callback to remove</param>
-    public static void Unsubscribe<T>(Action<T> listener) where T : struct
+    public static void Unsubscribe<T>(Action<T> listener)
+        where T : struct
     {
         Type eventType = typeof(T);
 
@@ -76,7 +80,8 @@ public static class EventSystem
     /// </summary>
     /// <typeparam name="T">The event type to unsubscribe from</typeparam>
     /// <param name="listener">The callback to remove</param>
-    public static void Unsubscribe<T>(Action listener) where T : struct
+    public static void Unsubscribe<T>(Action listener)
+        where T : struct
     {
         Type eventType = typeof(T);
 
@@ -99,7 +104,8 @@ public static class EventSystem
     /// </summary>
     /// <typeparam name="T">The event type to raise</typeparam>
     /// <param name="eventData">The data to pass to subscribers</param>
-    public static void Raise<T>(T eventData) where T : struct
+    public static void Raise<T>(T eventData)
+        where T : struct
     {
         Type eventType = typeof(T);
 
@@ -116,7 +122,8 @@ public static class EventSystem
     /// Raise an event of type T with no data.
     /// </summary>
     /// <typeparam name="T">The event type to raise</typeparam>
-    public static void Raise<T>() where T : struct
+    public static void Raise<T>()
+        where T : struct
     {
         Type eventType = typeof(T);
 
@@ -141,7 +148,8 @@ public static class EventSystem
     /// Clear subscriptions for a specific event type.
     /// </summary>
     /// <typeparam name="T">The event type to clear</typeparam>
-    public static void Clear<T>() where T : struct
+    public static void Clear<T>()
+        where T : struct
     {
         Type eventType = typeof(T);
         if (eventDictionary.ContainsKey(eventType))

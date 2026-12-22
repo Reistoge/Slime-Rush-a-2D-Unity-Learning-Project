@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Globalization;
 using System.Numerics;
 using Unity.Mathematics;
+using Unity.Scripting.LifecycleManagement;
 using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
@@ -13,7 +14,9 @@ using Quaternion = UnityEngine.Quaternion;
 using Random = UnityEngine.Random;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
-public class PlayerScript : MonoBehaviour, IDamageable
+
+[AutoStaticsCleanup]
+public partial class PlayerScript : MonoBehaviour, IDamageable
 {
     // how can i check if the player is touched ?
 
@@ -30,93 +33,166 @@ public class PlayerScript : MonoBehaviour, IDamageable
     #endregion
 
     #region Components
-    [SerializeField] Rigidbody2D rb;
-    [SerializeField] SpriteRenderer sr;
-    [SerializeField] PlayerAnimationHandler animatorHandler;
+    [SerializeField]
+    Rigidbody2D rb;
+
+    [SerializeField]
+    SpriteRenderer sr;
+
+    [SerializeField]
+    PlayerAnimationHandler animatorHandler;
     PlayerSO playerConfig;
-    [SerializeField] KnockbackFeedBack knockbackFeedBack;
+
+    [SerializeField]
+    KnockbackFeedBack knockbackFeedBack;
 
     #endregion
 
     #region Player State
-    [SerializeField] private bool isGrounded; // runtime
-    [SerializeField] private bool isDashing; // runtime
-    [SerializeField] private bool isFalling; // runtime
-    [SerializeField] public bool onJumpCut; // runtime
+    [SerializeField]
+    private bool isGrounded; // runtime
+
+    [SerializeField]
+    private bool isDashing; // runtime
+
+    [SerializeField]
+    private bool isFalling; // runtime
+
+    [SerializeField]
+    public bool onJumpCut; // runtime
     bool playerIsDead; // runtime
-
-
     #endregion
 
-    #region Player Movement 
+    #region Player Movement
 
     [Header("Player Movement ")]
     // Movement Settings
-    [SerializeField] float groundspeed;
-    [SerializeField] float inAirSpeed;
+    [SerializeField]
+    float groundspeed;
 
-    [SerializeField] float horizontalThreshold; // runtime
-    [SerializeField] private float speed; // runtime
+    [SerializeField]
+    float inAirSpeed;
 
-    [Range(0, 1000f), SerializeField] private float maxHorizontalVelocity;
-    [Range(0, 10000f), SerializeField] private float maxUpVelocity;
-    [Range(0, 10000f), SerializeField] private float maxDownVelocity;
-    [SerializeField] PhysicsMaterial2D bounceMat;
-    [SerializeField] Collider2D currentGround;
-    [SerializeField] Collision2D currentGroundCollision;
+    [SerializeField]
+    float horizontalThreshold; // runtime
+
+    [SerializeField]
+    private float speed; // runtime
+
+    [Range(0, 1000f), SerializeField]
+    private float maxHorizontalVelocity;
+
+    [Range(0, 10000f), SerializeField]
+    private float maxUpVelocity;
+
+    [Range(0, 10000f), SerializeField]
+    private float maxDownVelocity;
+
+    [SerializeField]
+    PhysicsMaterial2D bounceMat;
+
+    [SerializeField]
+    Collider2D currentGround;
+
+    [SerializeField]
+    Collision2D currentGroundCollision;
 
     float pressTime;
     #endregion
 
     #region Player stats
-    [SerializeField] int maxHp;
-    [SerializeField] int hp; // runtime
-    [SerializeField] int playerDamage;
-    [SerializeField] bool canTakeDamage; // runtime
-    [SerializeField] int coins;
-    [SerializeField] float playerScore;
-    [SerializeField] float canTakeDamageResetTime = 2f;
+    [SerializeField]
+    int maxHp;
+
+    [SerializeField]
+    int hp; // runtime
+
+    [SerializeField]
+    int playerDamage;
+
+    [SerializeField]
+    bool canTakeDamage; // runtime
+
+    [SerializeField]
+    int coins;
+
+    [SerializeField]
+    float playerScore;
+
+    [SerializeField]
+    float canTakeDamageResetTime = 2f;
 
     #endregion
 
     #region Physics Settings
-    [SerializeField] float angularVelocity; // runtime, this variable is used to assigned the value to the actual rigidbody.
-    [SerializeField] float tempAng; // runtime, used to modify and not lose the values of angFalling and angJumpVelocity
-    [SerializeField] float angularFallingVelocity;
-    [SerializeField] float angularJumpVelocity;
-    [SerializeField] float initialGravity;
-    [SerializeField] float initialLinearDrag;
-    [SerializeField] bool handleVelocities = true;
-    [SerializeField] bool detectFall = true;
+    [SerializeField]
+    float angularVelocity; // runtime, this variable is used to assigned the value to the actual rigidbody.
+
+    [SerializeField]
+    float tempAng; // runtime, used to modify and not lose the values of angFalling and angJumpVelocity
+
+    [SerializeField]
+    float angularFallingVelocity;
+
+    [SerializeField]
+    float angularJumpVelocity;
+
+    [SerializeField]
+    float initialGravity;
+
+    [SerializeField]
+    float initialLinearDrag;
+
+    [SerializeField]
+    bool handleVelocities = true;
+
+    [SerializeField]
+    bool detectFall = true;
 
     [Header("Dash Settings")]
-    [SerializeField] float maxDashCounter;
-    [SerializeField] float dashCounter = 0; // runtime
-    [SerializeField] float dashEndVel = .3f;
-    [SerializeField] float dashForce;
-    [SerializeField] float dashTime;
+    [SerializeField]
+    float maxDashCounter;
+
+    [SerializeField]
+    float dashCounter = 0; // runtime
+
+    [SerializeField]
+    float dashEndVel = .3f;
+
+    [SerializeField]
+    float dashForce;
+
+    [SerializeField]
+    float dashTime;
     private Vector2 dashDirection; // runtime
 
     [Header("Jump Settings")]
     const float PC_JUMP_SCALE = 0.4f;
-    [SerializeField] float jumpForce = 7; // for android = 7, for pc is 4;
-    [SerializeField] float minJumpForce = 10f;
-    [SerializeField] float maxJumpForce = 30f;
-    [SerializeField] Vector2 jumpThreshold; // for android screen
-    [SerializeField] float horizontalJumpDirectionThreshold; // for pc
-    [SerializeField] float rawJumpForce; // runtime;
 
+    [SerializeField]
+    float jumpForce = 7; // for android = 7, for pc is 4;
 
+    [SerializeField]
+    float minJumpForce = 10f;
 
+    [SerializeField]
+    float maxJumpForce = 30f;
 
+    [SerializeField]
+    Vector2 jumpThreshold; // for android screen
 
+    [SerializeField]
+    float horizontalJumpDirectionThreshold; // for pc
+
+    [SerializeField]
+    float rawJumpForce; // runtime;
     #endregion
 
     #region Current State
     [SerializeField]
     private Vector2 currentVel;
-    [SerializeField]
 
+    [SerializeField]
     #endregion
 
     #region Coroutine
@@ -137,21 +213,19 @@ public class PlayerScript : MonoBehaviour, IDamageable
 
         GameManager.Instance.instantiateAppearEffect(this.transform, 0);
 
-
         // initialize playerConfig
     }
+
     void OnDisable()
     {
         SwipeDetection.OnSwipeLine -= swipeJump;
         SwipeDetection.OnSwipeLine -= swipeDash;
         SwipeDetection.OnSwipeStart -= chargeJump;
         SwipeDetection.OnSwipeEnd -= releaseJumpAnimHandler;
-
     }
+
     void Start()
     {
-
-
         // maxHp = GameManager.instance.PlayerPurchasedHearts;
 
         //dashCounter = 1;
@@ -163,29 +237,23 @@ public class PlayerScript : MonoBehaviour, IDamageable
             Camera.main.GetComponent<FollowCamera>().PlayerReference = this.gameObject;
         }
         GameManager.Instance.CanMove = true;
-        initialLinearDrag = GetComponent<Rigidbody2D>().drag;
+        initialLinearDrag = GetComponent<Rigidbody2D>().linearDamping;
         initializePlayerConfig();
 
         OnPlayerInstantiated?.Invoke(this);
-
-
-
     }
+
     void Update()
     {
         // checkear rotacion para sombreado
         // GameManager.instance.PlayerScore = (transform.position.y);
 
-
-
         // checkPlayerOutOfBounds();
-
-
-
     }
+
     void FixedUpdate()
     {
-        currentVel = Rb.velocity;
+        currentVel = Rb.linearVelocity;
         if (canMove())
         {
             moveLogic();
@@ -196,7 +264,6 @@ public class PlayerScript : MonoBehaviour, IDamageable
             if (isDashing == false && isFalling)
             {
                 checkMaxVelocityOnVerticalAxis();
-
             }
         }
     }
@@ -204,23 +271,21 @@ public class PlayerScript : MonoBehaviour, IDamageable
     #region CollisionDetection
     private void OnTriggerEnter2D(Collider2D collision)
     {
-
         HandleCoinCollision(collision);
         HandleDamageableCollision(collision);
         //HandleGroundCollision(collision);
     }
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
-
         HandleDamageableCollision(collision);
         HandleBounceWallCollision(collision);
         HandleGroundCollision(collision);
     }
+
     private void OnTriggerExit2D(Collider2D collision)
     {
-
         //HandleGroundExitCollision(collision);
-
     }
 
     private void OnCollisionExit2D(Collision2D collision)
@@ -229,10 +294,12 @@ public class PlayerScript : MonoBehaviour, IDamageable
         //HandleStickySpikeBoxExitCollision(collision);
     }
 
-
     private void HandleCoinCollision(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("coin") && !collision.gameObject.CompareTag("playerDetector"))
+        if (
+            collision.gameObject.CompareTag("coin")
+            && !collision.gameObject.CompareTag("playerDetector")
+        )
         {
             Coin coin = collision.gameObject.GetComponent<Coin>();
             int value = coin.Value;
@@ -240,10 +307,9 @@ public class PlayerScript : MonoBehaviour, IDamageable
             playerGetCoin(value); // Call the playerGetCoin method to update the player's coins
         }
     }
+
     public void playerGetCoin(int value)
     {
-
-
         OnPlayerGetCoin?.Invoke(value); // Trigger event with coin value
     }
 
@@ -253,7 +319,6 @@ public class PlayerScript : MonoBehaviour, IDamageable
         IDamageable damageableObject = collision.gameObject.GetComponent<IDamageable>();
         if (damageableObject != null)
         {
-
             if (isDashing)
             {
                 HandleDashingCollision(damageableObject, collision);
@@ -265,18 +330,16 @@ public class PlayerScript : MonoBehaviour, IDamageable
         }
     }
 
-
     private void HandleDashingCollision(IDamageable damageableObject, Collider2D collision)
     {
         GameManager.Instance.stopCannonDash();
         damageableObject.takeDamage(playerDamage);
-
     }
+
     void HandleSquishCollision(Collider2D col)
     {
         Vector2 collisionPoint = col.ClosestPoint(transform.position);
         Vector2 dif = (collisionPoint - (Vector2)transform.position).normalized;
-
 
         if (dif.y > 0)
         {
@@ -285,13 +348,9 @@ public class PlayerScript : MonoBehaviour, IDamageable
         else if (dif.y < 0)
         {
             animatorHandler.squish(PlayerAnimationHandler.SquishType.down);
-
-
         }
-
-
-
     }
+
     void HandleSquishCollision(Collision2D col)
     {
         Vector2 collisionPoint = col.contacts[0].point;
@@ -304,33 +363,24 @@ public class PlayerScript : MonoBehaviour, IDamageable
         else if (dif.y < 0)
         {
             animatorHandler.squish(PlayerAnimationHandler.SquishType.down);
-
-
         }
-
-
-
     }
 
     private void HandleNonDashingCollision(Collider2D collision)
     {
         if (collision.gameObject.GetComponent<SpikeBox>() != null)
         {
-
             // collision.gameObject.GetComponent<StickySpikeBox>().boxTouched2(this.gameObject);
         }
     }
 
-
     private void resetRotationAndFreeze()
     {
-
         transform.rotation = Quaternion.Euler(transform.rotation.x, transform.rotation.y, 0);
         rb.freezeRotation = true;
         if (canTakeDamage == true)
         {
             knockbackFeedBack.stopFeedBack();
-
         }
         animatorHandler.stopHurtAnimation();
         animatorHandler.stopDash();
@@ -338,10 +388,9 @@ public class PlayerScript : MonoBehaviour, IDamageable
         if (canTakeDamage == true)
         {
             animatorHandler.playIdle();
-
         }
-
     }
+
     public void resetPlayerTransform(Vector3 position, Quaternion rotation)
     {
         // Stop any ongoing dash or movement coroutines
@@ -350,10 +399,10 @@ public class PlayerScript : MonoBehaviour, IDamageable
         // Reset Rigidbody2D physics
         if (rb != null)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             rb.angularVelocity = 0f;
             rb.gravityScale = initialGravity;
-            rb.drag = initialLinearDrag;
+            rb.linearDamping = initialLinearDrag;
             rb.sharedMaterial = null;
             rb.freezeRotation = false;
         }
@@ -378,11 +427,10 @@ public class PlayerScript : MonoBehaviour, IDamageable
         // currentGroundCollision = null;
         horizontalThreshold = 1f;
     }
+
     public void lerpPosition(Vector3 targetPosition, Quaternion finalRot, float duration)
     {
-
         StartCoroutine(LerpPositionCoroutine(targetPosition, finalRot, duration));
-
     }
 
     protected IEnumerator LerpPositionCoroutine(Vector3 finalPos, Quaternion finalRot, float speed)
@@ -394,7 +442,7 @@ public class PlayerScript : MonoBehaviour, IDamageable
         // Temporarily disable physics so gravity doesn't pull the player down
         bool prevKinematic = rb.isKinematic;
         rb.isKinematic = true;
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
 
         Quaternion startRotation = transform.rotation;
         float elapsedTime = 0f;
@@ -412,21 +460,20 @@ public class PlayerScript : MonoBehaviour, IDamageable
             float smoothT = Mathf.SmoothStep(0f, 1f, t);
 
             transform.position = Vector3.Lerp(startPosition, finalPos, smoothT);
-            transform.rotation = Quaternion.Lerp(startRotation,
-                Quaternion.Euler(0f, 0f, finalRot.z), smoothT);
+            transform.rotation = Quaternion.Lerp(
+                startRotation,
+                Quaternion.Euler(0f, 0f, finalRot.z),
+                smoothT
+            );
 
             yield return null;
         }
-
 
         // Ensure we reach the exact final position
         rb.isKinematic = prevKinematic;
         transform.position = finalPos;
         transform.rotation = Quaternion.Euler(0f, 0f, finalRot.z);
-
-
     }
-
 
     private void HandleDamageableCollision(Collision2D collision)
     {
@@ -435,7 +482,6 @@ public class PlayerScript : MonoBehaviour, IDamageable
         {
             if (isDashing)
             {
-
                 damageableObject.takeDamage(playerDamage);
             }
         }
@@ -453,9 +499,14 @@ public class PlayerScript : MonoBehaviour, IDamageable
     private void HandleGroundCollision(Collision2D collision)
     {
         HandleSquishCollision(collision);
-        if ((collision.gameObject.CompareTag("ground") || collision.gameObject.CompareTag("moveableGround")) && currentGround == null)
+        if (
+            (
+                collision.gameObject.CompareTag("ground")
+                || collision.gameObject.CompareTag("moveableGround")
+            )
+            && currentGround == null
+        )
         {
-
             IsGrounded = true;
             if (lerpRotation != null)
             {
@@ -468,9 +519,7 @@ public class PlayerScript : MonoBehaviour, IDamageable
             }
             // if the player is above the ground play the animation to touch the ground
 
-
             resetRotationAndFreeze();
-
 
             currentGround = collision.collider;
             DashCounter = MaxDashCounter;
@@ -478,15 +527,18 @@ public class PlayerScript : MonoBehaviour, IDamageable
             {
                 transform.SetParent(collision.transform);
             }
-
         }
     }
 
-
-
     private void HandleGroundExitCollision(Collision2D collision)
     {
-        if ((collision.gameObject.CompareTag("ground") || collision.gameObject.CompareTag("moveableGround")) && currentGround == collision.collider)
+        if (
+            (
+                collision.gameObject.CompareTag("ground")
+                || collision.gameObject.CompareTag("moveableGround")
+            )
+            && currentGround == collision.collider
+        )
         {
             //print("b");
 
@@ -498,9 +550,6 @@ public class PlayerScript : MonoBehaviour, IDamageable
             {
                 transform.SetParent(null);
             }
-
-
-
         }
     }
 
@@ -514,35 +563,34 @@ public class PlayerScript : MonoBehaviour, IDamageable
             return true;
         }
         return false;
-
     }
+
     private void checkMaxVelocityOnHorizontalAxis()
     {
-
-        if (Rb.velocity.x >= maxHorizontalVelocity)
+        if (Rb.linearVelocity.x >= maxHorizontalVelocity)
         {
             //print("reach max velocity in X axis"%Colorize.Red);
-            Rb.velocity = new Vector2(maxHorizontalVelocity, Rb.velocity.y);
+            Rb.linearVelocity = new Vector2(maxHorizontalVelocity, Rb.linearVelocity.y);
         }
-        if (Rb.velocity.x <= -maxHorizontalVelocity)
+        if (Rb.linearVelocity.x <= -maxHorizontalVelocity)
         {
             //print("reach max velocity in -X axis" % Colorize.Blue);
-            Rb.velocity = new Vector2(-maxHorizontalVelocity, Rb.velocity.y);
+            Rb.linearVelocity = new Vector2(-maxHorizontalVelocity, Rb.linearVelocity.y);
         }
     }
 
     private void checkMaxVelocityOnVerticalAxis()
     {
         // y axis
-        if (Rb.velocity.y >= maxUpVelocity)
+        if (Rb.linearVelocity.y >= maxUpVelocity)
         {
             //print("reach max velocity in Y axis" % Colorize.Purple);
-            Rb.velocity = new Vector2(Rb.velocity.x, maxUpVelocity);
+            Rb.linearVelocity = new Vector2(Rb.linearVelocity.x, maxUpVelocity);
         }
-        if (Rb.velocity.y <= -maxDownVelocity)
+        if (Rb.linearVelocity.y <= -maxDownVelocity)
         {
             //print("reach max velocity in -Y axis" % Colorize.Magenta);
-            Rb.velocity = new Vector2(Rb.velocity.x, -maxDownVelocity);
+            Rb.linearVelocity = new Vector2(Rb.linearVelocity.x, -maxDownVelocity);
         }
     }
 
@@ -554,7 +602,6 @@ public class PlayerScript : MonoBehaviour, IDamageable
         // Check if the player is allowed to move
         float verticalAxis = Input.GetAxis("Vertical");
 
-
         // // for pc
         // float horizontalAxis = getHorizontalInput();
         // GameManager.instance.MovXButtons = horizontalAxis;
@@ -564,11 +611,9 @@ public class PlayerScript : MonoBehaviour, IDamageable
         // horizontalAxis = GameManager.instance.MovXButtons;
         // // for mobile
 
-
         // if (horizontalAxis == 0)
         // {
         //     horizontalAxis = getHorizontalInput();
-
 
         // }
         // Handle jumping
@@ -578,8 +623,6 @@ public class PlayerScript : MonoBehaviour, IDamageable
             pressTime = Time.time;
             print("1: " + pressTime);
             animatorHandler.playChargeIn();
-
-
         }
         if (Input.GetKeyUp(KeyCode.Space) && IsGrounded == true && !isDashing)
         {
@@ -592,20 +635,21 @@ public class PlayerScript : MonoBehaviour, IDamageable
             {
                 float elapsed = (1 + Time.time - pressTime);
 
-
-
-                jump(jumpForce * PC_JUMP_SCALE * Math.Clamp(elapsed, 1f, 1.5f), InputManager.Instance.HorizontalAxis / horizontalJumpDirectionThreshold, 1);
+                jump(
+                    jumpForce * PC_JUMP_SCALE * Math.Clamp(elapsed, 1f, 1.5f),
+                    InputManager.Instance.HorizontalAxis / horizontalJumpDirectionThreshold,
+                    1
+                );
                 pressTime = 0;
-
             }
-
-
         }
-        else if (Input.GetKeyUp(KeyCode.Space) && IsGrounded == false && isDashing == false && DashCounter > 0)
+        else if (
+            Input.GetKeyUp(KeyCode.Space)
+            && IsGrounded == false
+            && isDashing == false
+            && DashCounter > 0
+        )
         {
-
-
-
             Vector2 dir = new Vector2(InputManager.Instance.HorizontalAxisRaw, verticalAxis * 1.5f);
             dir = dir.normalized;
             if (dir.x == 0 && dir.y == 0)
@@ -623,32 +667,30 @@ public class PlayerScript : MonoBehaviour, IDamageable
         {
             speed = inAirSpeed;
             // Determine if the player is falling and update angular direction accordingly
-            bool isFalling = rb.velocity.y < -5f;
+            bool isFalling = rb.linearVelocity.y < -5f;
             if (detectFall)
             {
                 fallHandler(isFalling);
-
             }
-
-
-
         }
         if (IsGrounded && GameManager.Instance.CanMove == true)
         {
             animatorHandler.playWalkAnimation(InputManager.Instance.HorizontalAxisRaw);
             speed = groundspeed;
             isFalling = false;
-
-
         }
         // Update the player's velocity based on their movement direction and speed
         if (GameManager.Instance.CanMove == true)
         {
-            Vector2 newVel = new Vector2(Rb.velocity.x + ((InputManager.Instance.HorizontalAxisRaw * horizontalThreshold) * speed) * Time.fixedDeltaTime, Rb.velocity.y);
-            Rb.velocity = newVel;
+            Vector2 newVel = new Vector2(
+                Rb.linearVelocity.x
+                    + ((InputManager.Instance.HorizontalAxisRaw * horizontalThreshold) * speed)
+                        * Time.fixedDeltaTime,
+                Rb.linearVelocity.y
+            );
+            Rb.linearVelocity = newVel;
             if (IsGrounded == false)
             {
-
                 if (transform.up.y <= 0)
                 {
                     rb.angularVelocity = angularVelocity * InputManager.Instance.HorizontalAxisRaw;
@@ -658,9 +700,7 @@ public class PlayerScript : MonoBehaviour, IDamageable
                     rb.angularVelocity = angularVelocity * -InputManager.Instance.HorizontalAxisRaw;
                 }
             }
-
         }
-
     }
 
     public void takeDamage(int damage) // this function damages the player
@@ -681,52 +721,57 @@ public class PlayerScript : MonoBehaviour, IDamageable
         OnPlayerIsDamaged(damage);
         animatorHandler.playHurt(canTakeDamageResetTime);
 
-
         if (hp <= 0)
         {
-
             die();
         }
         else
         {
             GameManager.Instance.shakeCamera(shakeType.lite);
-
         }
     }
+
     public void jump(float force)
     {
-
         if (IsGrounded && GameManager.Instance.InBarrel == false)
         {
-
             animatorHandler.playJump();
 
-            rb.AddForce(new Vector2(InputManager.Instance.HorizontalAxisRaw, 1) * force * rb.mass * rb.gravityScale, ForceMode2D.Impulse);
+            rb.AddForce(
+                new Vector2(InputManager.Instance.HorizontalAxisRaw, 1)
+                    * force
+                    * rb.mass
+                    * rb.gravityScale,
+                ForceMode2D.Impulse
+            );
             IsGrounded = false;
-
         }
     }
+
     public void jump(float force, float Xdirection, float Ydirection)
     {
-
         if (IsGrounded && GameManager.Instance.InBarrel == false)
         {
             //GetComponent<AudioSource>().Play();
             animatorHandler.playJump();
 
-            rb.AddForce(new Vector2(Xdirection, Ydirection) * force * rb.mass * rb.gravityScale, ForceMode2D.Impulse);
+            rb.AddForce(
+                new Vector2(Xdirection, Ydirection) * force * rb.mass * rb.gravityScale,
+                ForceMode2D.Impulse
+            );
             //IsGrounded = false;
         }
     }
 
     public void swipeJump(Vector2 startPos, Vector2 endPos)
     {
-
-        if (IsGrounded && GameManager.Instance.InBarrel == false && GameManager.Instance.CanMove == true)
+        if (
+            IsGrounded
+            && GameManager.Instance.InBarrel == false
+            && GameManager.Instance.CanMove == true
+        )
         {
-
             transform.SetParent(null);
-
 
             isFalling = false;
             animatorHandler.playJump();
@@ -738,9 +783,19 @@ public class PlayerScript : MonoBehaviour, IDamageable
             Vector3 rotatedVector = (rotation * originalVector).normalized;
 
             // Vector2 directionVector = new Vector2(rotatedVector.x * originalVector.magnitude / jumpThreshold.x, rotatedVector.y * originalVector.magnitude / jumpThreshold.y) * Camera.main.aspect;
-            float clampX = Mathf.Clamp(originalVector.magnitude / JumpThreshold.x, MinJumpForce, MaxJumpForce);
-            float clampY = Mathf.Clamp(originalVector.magnitude / JumpThreshold.y, MinJumpForce, MaxJumpForce);
-            Vector2 directionVector = new Vector2(rotatedVector.x * clampX, rotatedVector.y * clampY) * Camera.main.aspect;
+            float clampX = Mathf.Clamp(
+                originalVector.magnitude / JumpThreshold.x,
+                MinJumpForce,
+                MaxJumpForce
+            );
+            float clampY = Mathf.Clamp(
+                originalVector.magnitude / JumpThreshold.y,
+                MinJumpForce,
+                MaxJumpForce
+            );
+            Vector2 directionVector =
+                new Vector2(rotatedVector.x * clampX, rotatedVector.y * clampY)
+                * Camera.main.aspect;
             float angle = Mathf.Atan2(directionVector.y, directionVector.x);
 
             // add a threshold fot the x axis
@@ -762,15 +817,18 @@ public class PlayerScript : MonoBehaviour, IDamageable
             transform.eulerAngles = new Vector3(0, 0, (angle * Mathf.Rad2Deg) - 90);
             // StartCoroutine(LerpRotation(0.3f, (angle * Mathf.Rad2Deg) - 90));
             //             print(Vector2.Angle(startPos, endPos));
-
         }
     }
+
     public void swipeDash(Vector2 startPos, Vector2 endPos)
     {
-
-        if (IsGrounded == false && DashCounter > 0 && GameManager.Instance.InBarrel == false && GameManager.Instance.CanMove == true)
+        if (
+            IsGrounded == false
+            && DashCounter > 0
+            && GameManager.Instance.InBarrel == false
+            && GameManager.Instance.CanMove == true
+        )
         {
-
             DashCounter--;
             Vector3 originalVector = endPos - startPos; // A vector pointing along the x-axis
             // Define a quaternion (e.g., a 90-degree rotation around the y-axis)
@@ -785,93 +843,107 @@ public class PlayerScript : MonoBehaviour, IDamageable
             dash(directionVector.normalized);
         }
     }
+
     public void chargeJump()
     {
-        if (GameManager.Instance.InBarrel == false && IsGrounded && GameManager.Instance.CanMove == true)
+        if (
+            GameManager.Instance.InBarrel == false
+            && IsGrounded
+            && GameManager.Instance.CanMove == true
+        )
         {
             // Record the time when the jump button was pressed
             GameManager.Instance.CanMove = false;
             animatorHandler.playChargeIn();
-
-
         }
     }
+
     public void releaseJumpAnimHandler()
     {
         if (GameManager.Instance.InBarrel == false)
         {
             animatorHandler.playChargeOut();
-
         }
     }
+
     public void resetDashCounter()
     {
         dashCounter = maxDashCounter;
-
     }
+
     public void dash(float time, float velocity, Vector3 direction)
     {
         // used by the dasher
         if (isDashing == false)
         {
             stopDash();
-
         }
 
         if (isDashing == false && GameManager.Instance.InBarrel == false)
         {
-
             isDashing = true;
             onPlayerDash?.Invoke();
-            DashCoroutine = applyConstantVelocityToRigidbody(this.gameObject, time, velocity, direction);
+            DashCoroutine = applyConstantVelocityToRigidbody(
+                this.gameObject,
+                time,
+                velocity,
+                direction
+            );
             StartCoroutine(DashCoroutine);
         }
     }
+
     public void dashWithThreshold(float time, float velocity, Vector3 direction, float threshold)
     {
         if (isDashing == true)
         {
             stopDash();
-
         }
 
         if (isDashing == false && GameManager.Instance.InBarrel == false)
         {
-
             // animatorHandler.playDash();
             isDashing = true;
             onPlayerDash?.Invoke();
-            DashCoroutine = applyConstantVelocityToRigidbodyWithThreshold(this.gameObject, time, velocity, direction, threshold);
+            DashCoroutine = applyConstantVelocityToRigidbodyWithThreshold(
+                this.gameObject,
+                time,
+                velocity,
+                direction,
+                threshold
+            );
             StartCoroutine(DashCoroutine);
         }
     }
 
     public void dash(Vector2 direction)
     {
-
         if (isDashing == true)
         {
             stopDash();
-
         }
         if (isDashing == false && GameManager.Instance.InBarrel == false)
         {
-
             //animatorHandler.playDash();
             isDashing = true;
             onPlayerDash?.Invoke();
-            DashCoroutine = applyConstantVelocityToRigidbody(this.gameObject, dashTime, dashForce, direction);
+            DashCoroutine = applyConstantVelocityToRigidbody(
+                this.gameObject,
+                dashTime,
+                dashForce,
+                direction
+            );
             StartCoroutine(DashCoroutine);
         }
     }
+
     public void stopDash()
     {
         if (DashCoroutine != null)
         {
-
             StopCoroutine(DashCoroutine);
-            GetComponent<Rigidbody2D>().velocity *= 1;
-            GetComponent<Rigidbody2D>().drag = initialLinearDrag;
+            GetComponent<Rigidbody2D>().linearVelocity *= 1;
+            GetComponent<Rigidbody2D>().linearDamping = initialLinearDrag;
             GetComponent<Rigidbody2D>().gravityScale = initialGravity;
             GetComponent<Rigidbody2D>().sharedMaterial = null;
             horizontalThreshold = 1;
@@ -882,12 +954,11 @@ public class PlayerScript : MonoBehaviour, IDamageable
         // Anim.SetBool("dash", false);
         // handler.stopDash();
     }
+
     public void fallHandler(bool state)
     {
-
         if (isFalling != state)
         {
-
             isFalling = state;
 
             if (state == true)
@@ -901,14 +972,11 @@ public class PlayerScript : MonoBehaviour, IDamageable
                         lerpRotation = LerpRotation(0.5f, 180);
                         StartCoroutine(lerpRotation);
                     }
-
                 }
                 animatorHandler.playFall();
-
             }
             else
             {
-
                 // animatorHandler.playIdle();
                 //StartCoroutine(LerpRotation(0.1f, 0));
 
@@ -919,7 +987,6 @@ public class PlayerScript : MonoBehaviour, IDamageable
 
     IEnumerator LerpRotation(float duration, float targetAngle)
     {
-
         float elapsed = 0;
         float startAngle = transform.eulerAngles.z;
         tempAng = angularFallingVelocity;
@@ -927,18 +994,25 @@ public class PlayerScript : MonoBehaviour, IDamageable
         // print(tempAng);
         while (elapsed < duration)
         {
-
             float t = elapsed / duration;
             t = t * t * (3f - 2f * t); // smoothstep
             float newAngle = Mathf.Lerp(startAngle, targetAngle, t);
-            transform.eulerAngles = new Vector3(transform.eulerAngles.x, transform.eulerAngles.y, newAngle);
+            transform.eulerAngles = new Vector3(
+                transform.eulerAngles.x,
+                transform.eulerAngles.y,
+                newAngle
+            );
             elapsed += Time.deltaTime;
             yield return null;
         }
-        transform.eulerAngles = new Vector3(transform.eulerAngles.x, transform.eulerAngles.y, targetAngle);
+        transform.eulerAngles = new Vector3(
+            transform.eulerAngles.x,
+            transform.eulerAngles.y,
+            targetAngle
+        );
         angularFallingVelocity = tempAng;
-
     }
+
     public IEnumerator applyConstantVelocityToRigidbody(
         GameObject Player,
         float time,
@@ -974,8 +1048,8 @@ public class PlayerScript : MonoBehaviour, IDamageable
         // moving
         Player.GetComponent<Rigidbody2D>().sharedMaterial = bounceMat;
         Player.GetComponent<Rigidbody2D>().gravityScale = 0;
-        Player.GetComponent<Rigidbody2D>().drag = 0;
-        Player.GetComponent<Rigidbody2D>().velocity = dash;
+        Player.GetComponent<Rigidbody2D>().linearDamping = 0;
+        Player.GetComponent<Rigidbody2D>().linearVelocity = dash;
 
         // Player.GetComponent<PlayerScript>().Anim.SetBool("dash", true);
         // animatorHandler.playDash();
@@ -998,8 +1072,8 @@ public class PlayerScript : MonoBehaviour, IDamageable
         //Player.GetComponent<PlayerScript>().Anim.SetBool("dash", false);
         // HANDLER.STOPDASH();
         Player.GetComponent<Rigidbody2D>().sharedMaterial = null;
-        Player.GetComponent<Rigidbody2D>().velocity *= dashEndVel;
-        Player.GetComponent<Rigidbody2D>().drag = initialLinearDrag;
+        Player.GetComponent<Rigidbody2D>().linearVelocity *= dashEndVel;
+        Player.GetComponent<Rigidbody2D>().linearDamping = initialLinearDrag;
         Player.GetComponent<Rigidbody2D>().gravityScale = initialGravity;
 
         IsDashing = false;
@@ -1007,11 +1081,13 @@ public class PlayerScript : MonoBehaviour, IDamageable
 
         //Player.GetComponent<Rigidbody2D>().velocity = dashDirection/2;
     }
+
     public IEnumerator applyConstantVelocityToRigidbodyWithThreshold(
         GameObject Player,
         float time,
         float velocity,
-        Vector3 direction, float threshold
+        Vector3 direction,
+        float threshold
     )
     {
         // time: time with that rotation.
@@ -1043,8 +1119,8 @@ public class PlayerScript : MonoBehaviour, IDamageable
 
         Player.GetComponent<Rigidbody2D>().sharedMaterial = bounceMat;
         Player.GetComponent<Rigidbody2D>().gravityScale = 0;
-        Player.GetComponent<Rigidbody2D>().drag = 0;
-        Player.GetComponent<Rigidbody2D>().velocity = dash;
+        Player.GetComponent<Rigidbody2D>().linearDamping = 0;
+        Player.GetComponent<Rigidbody2D>().linearVelocity = dash;
         // Player.GetComponent<PlayerScript>().Anim.SetBool("dash", true);
         // animatorHandler.playDash();
         // HANDLER.DASH();
@@ -1067,8 +1143,8 @@ public class PlayerScript : MonoBehaviour, IDamageable
         animatorHandler.stopDash();
         //Player.GetComponent<PlayerScript>().Anim.SetBool("dash", false);
         // HANDLER.STOPDASH();
-        Player.GetComponent<Rigidbody2D>().velocity *= dashEndVel;
-        Player.GetComponent<Rigidbody2D>().drag = initialLinearDrag;
+        Player.GetComponent<Rigidbody2D>().linearVelocity *= dashEndVel;
+        Player.GetComponent<Rigidbody2D>().linearDamping = initialLinearDrag;
         Player.GetComponent<Rigidbody2D>().gravityScale = initialGravity;
         Player.GetComponent<Rigidbody2D>().sharedMaterial = null;
         IsDashing = false;
@@ -1079,14 +1155,12 @@ public class PlayerScript : MonoBehaviour, IDamageable
 
     public void die()
     {
-
         OnPlayerDied?.Invoke();
         playerIsDead = true;
         storeValuesWhenDie();
         animatorHandler.playDie();
-
-
     }
+
     public void storeValuesWhenDie()
     {
         // store values in the player config
@@ -1101,11 +1175,8 @@ public class PlayerScript : MonoBehaviour, IDamageable
         playerConfig.playerDamage = playerDamage;
         playerConfig.handleVelocities = handleVelocities;
         GameManager.Instance.resetPlayerRuntimeData();
-
-
-
-
     }
+
     IEnumerator dieRoutine()
     {
         rb.isKinematic = true;
@@ -1124,17 +1195,15 @@ public class PlayerScript : MonoBehaviour, IDamageable
         // load points anim and ui
 
         // ask for return main menu
-
-
     }
 
     public void switchHandleVel()
     {
         handleVelocities = !handleVelocities;
     }
+
     public void initializePlayerConfig()
     {
-
         PlayerSO scriptableObject = GameManager.Instance.PlayerConfig;
 
         // Player State
@@ -1147,7 +1216,6 @@ public class PlayerScript : MonoBehaviour, IDamageable
         maxHorizontalVelocity = scriptableObject.maxHorizontalVelocity;
         maxUpVelocity = scriptableObject.maxUpVelocity;
         maxDownVelocity = scriptableObject.maxDownVelocity;
-        
 
         // Player Health
 
@@ -1173,11 +1241,7 @@ public class PlayerScript : MonoBehaviour, IDamageable
         rb.mass = scriptableObject.mass;
         rb.gravityScale = scriptableObject.gravity;
         initialGravity = rb.gravityScale;
-        rb.drag = scriptableObject.linearDrag;
-
-
-
-
+        rb.linearDamping = scriptableObject.linearDrag;
     }
 
     public void heal(int healAmount)
@@ -1217,7 +1281,6 @@ public class PlayerScript : MonoBehaviour, IDamageable
         }
     }
 
-
     #endregion
 
     #region Modifiers and Getters
@@ -1255,7 +1318,6 @@ public class PlayerScript : MonoBehaviour, IDamageable
         set => rb = value;
     }
 
-
     public PlayerAnimationHandler AnimatorHandler
     {
         get => animatorHandler;
@@ -1263,27 +1325,94 @@ public class PlayerScript : MonoBehaviour, IDamageable
     }
 
     private float dashCoroutineSpeed;
-    public Vector3 DashDirection { get => dashDirection; set => dashDirection = value; }
+    public Vector3 DashDirection
+    {
+        get => dashDirection;
+        set => dashDirection = value;
+    }
 
     private float dashCoroutineTime;
 
-
-    public IEnumerator DashCoroutine { get => dashCoroutine; set => dashCoroutine = value; }
-    public float DashCoroutineSpeed { get => dashCoroutineSpeed; set => dashCoroutineSpeed = value; }
-    public float DashCoroutineTime { get => dashCoroutineTime; set => dashCoroutineTime = value; }
-    public float DashCounter { get => dashCounter; set => dashCounter = value; }
-    public float MaxDashCounter { get => maxDashCounter; set => maxDashCounter = value; }
-    public bool HandleVelocities { get => handleVelocities; set => handleVelocities = value; }
-    public bool CanTakeDamage { get => canTakeDamage; set => canTakeDamage = value; }
-    public float HorizontalThreshold { get => horizontalThreshold; set => horizontalThreshold = value; }
-    public float PlayerScore { get => playerScore; set => playerScore = value; }
-    public bool DetectFall { get => detectFall; set => detectFall = value; }
-    public Vector2 JumpThreshold { get => jumpThreshold; set => jumpThreshold = value; }
-    public float MinJumpForce { get => minJumpForce; set => minJumpForce = value; }
-    public float MaxJumpForce { get => maxJumpForce; set => maxJumpForce = value; }
-    public bool IsGrounded { get => isGrounded; set => isGrounded = value; }
-    public PlayerSO PlayerConfig { get => playerConfig; set => playerConfig = value; }
-    public int Coins { get => coins; set => coins = value; }
+    public IEnumerator DashCoroutine
+    {
+        get => dashCoroutine;
+        set => dashCoroutine = value;
+    }
+    public float DashCoroutineSpeed
+    {
+        get => dashCoroutineSpeed;
+        set => dashCoroutineSpeed = value;
+    }
+    public float DashCoroutineTime
+    {
+        get => dashCoroutineTime;
+        set => dashCoroutineTime = value;
+    }
+    public float DashCounter
+    {
+        get => dashCounter;
+        set => dashCounter = value;
+    }
+    public float MaxDashCounter
+    {
+        get => maxDashCounter;
+        set => maxDashCounter = value;
+    }
+    public bool HandleVelocities
+    {
+        get => handleVelocities;
+        set => handleVelocities = value;
+    }
+    public bool CanTakeDamage
+    {
+        get => canTakeDamage;
+        set => canTakeDamage = value;
+    }
+    public float HorizontalThreshold
+    {
+        get => horizontalThreshold;
+        set => horizontalThreshold = value;
+    }
+    public float PlayerScore
+    {
+        get => playerScore;
+        set => playerScore = value;
+    }
+    public bool DetectFall
+    {
+        get => detectFall;
+        set => detectFall = value;
+    }
+    public Vector2 JumpThreshold
+    {
+        get => jumpThreshold;
+        set => jumpThreshold = value;
+    }
+    public float MinJumpForce
+    {
+        get => minJumpForce;
+        set => minJumpForce = value;
+    }
+    public float MaxJumpForce
+    {
+        get => maxJumpForce;
+        set => maxJumpForce = value;
+    }
+    public bool IsGrounded
+    {
+        get => isGrounded;
+        set => isGrounded = value;
+    }
+    public PlayerSO PlayerConfig
+    {
+        get => playerConfig;
+        set => playerConfig = value;
+    }
+    public int Coins
+    {
+        get => coins;
+        set => coins = value;
+    }
     #endregion
     // dos formas de verificar las colisiones entre objetos, puede ser mediante oncollisionenter que detecta cada vez que colisionan dos objetos con sus rb
     //Therefore, it is recommended to cache the

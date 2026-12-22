@@ -2,10 +2,17 @@ using UnityEngine;
 
 public class Ghost : MonoBehaviour
 {
-    [SerializeField] SpriteRenderer spriteRenderer;
-    [SerializeField] Color initialColor;
-    [SerializeField] Color c;
-    [SerializeField] private float fadeSpeed = 2f;
+    [SerializeField]
+    SpriteRenderer spriteRenderer;
+
+    [SerializeField]
+    Color initialColor;
+
+    [SerializeField]
+    Color c;
+
+    [SerializeField]
+    private float fadeSpeed = 2f;
 
     void Start()
     {
@@ -17,7 +24,7 @@ public class Ghost : MonoBehaviour
     {
         // initialColor.a = 1f; // Reset transparency when reused
         // spriteRenderer.color=initialColor;
-       
+
         c = initialColor;
     }
 

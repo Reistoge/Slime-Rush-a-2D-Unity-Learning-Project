@@ -8,8 +8,6 @@ namespace LegacyEvents
     /// </summary>
     public static class GameEvents
     {
-
-        
         /// <summary>Event triggered when the main game scene loads.</summary>
         public static Action onMainGameSceneLoaded;
 
@@ -34,8 +32,6 @@ namespace LegacyEvents
         /// <summary>Event triggered when game resumes from pause.</summary>
         public static Action onResume;
 
-
-
         /// <summary>Nested class for portal based events </summary>
         public static class Portals
         {
@@ -48,9 +44,7 @@ namespace LegacyEvents
                 onPlayerEnterInPortal?.Invoke();
                 onPlayerEnterInGameShopPortal?.Invoke();
             }
-
         }
-
 
         /// <summary>Triggers the resume button click event.</summary>
         public static void triggerOnClickResume()
@@ -94,5 +88,4 @@ namespace LegacyEvents
             onGameIsRestarted?.Invoke();
         }
     }
-
 }

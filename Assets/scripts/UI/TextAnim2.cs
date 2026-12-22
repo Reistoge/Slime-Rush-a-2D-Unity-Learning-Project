@@ -6,9 +6,8 @@ using UnityEngine;
 // {
 //     [SerializeField] GameObject firstBarrelReference;
 //     [SerializeField] TextMeshProUGUI text;
-    
-//     // Start is called before the first frame update
 
+//     // Start is called before the first frame update
 
 //     private void OnEnable()
 //     {
@@ -41,7 +40,6 @@ using UnityEngine;
 //         if ((Input.GetKeyDown(KeyCode.Space)))
 //         {
 
-
 //             if (firstBarrelReference != null)
 //             {
 //                 // firstBarrelReference.GetComponent<FirstCannon>().FirstShoot();
@@ -72,7 +70,6 @@ using UnityEngine;
 //             firstBarrelReference.GetComponent<FirstCannon>().FirstShoot();
 //             Destroy(gameObject);
 //         }
-
 
 //     }
 //     void startCounter()

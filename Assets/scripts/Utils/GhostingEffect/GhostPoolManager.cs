@@ -4,8 +4,11 @@ using UnityEngine;
 public class GhostPoolManager : MonoBehaviour
 {
     [Header("Object Pool Settings")]
-    [SerializeField] private GameObject ghostPrefab;
-    [SerializeField] private int poolSize = 20;
+    [SerializeField]
+    private GameObject ghostPrefab;
+
+    [SerializeField]
+    private int poolSize = 20;
 
     private Queue<GameObject> ghostPool;
 
@@ -30,7 +33,7 @@ public class GhostPoolManager : MonoBehaviour
         if (ghostPool.Count > 0)
         {
             GameObject ghost = ghostPool.Dequeue();
-            
+
             ghost.SetActive(true);
             return ghost;
         }

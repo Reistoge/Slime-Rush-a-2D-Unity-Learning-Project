@@ -8,6 +8,7 @@ public class TextAnimation : MonoBehaviour
     public string[] messages; // Array of messages to display
     public float delay; // Delay between messages in seconds
     bool skip;
+
     [SerializeField]
     private int index; // Index of the current message
     private float timer; // Timer for the delay
@@ -18,14 +19,14 @@ public class TextAnimation : MonoBehaviour
     {
         // Cannon.OnEnterFirstBarrel += activate;
     }
+
     private void OnDisable()
     {
         // Cannon.OnEnterFirstBarrel -= activate;
     }
+
     void Start()
     {
-
-
         index = 0; // Start with the first message
         timer = delay; // Set the timer to the delay
         text.text = messages[index]; // Display the first message
@@ -33,20 +34,13 @@ public class TextAnimation : MonoBehaviour
 
     void Update()
     {
-
-
         if (Input.GetKeyUp(KeyCode.Space))
         {
-
             Destroy(gameObject);
-
         }
         // if scale is lower
         if (activate_bool)
         {
-
-
-
             //at the first time when it 4 it changes because the 1 changes to fast at the start so basically it works !!
             // note: if i want to start from 3 the first in the string should be a 4
 
@@ -61,9 +55,8 @@ public class TextAnimation : MonoBehaviour
                     index = index - 1;
 
                     Destroy(gameObject);
-
                 }
-                // change the text from the object 
+                // change the text from the object
                 text.text = messages[index];
 
                 // we execute this when switch is again true
@@ -76,10 +69,6 @@ public class TextAnimation : MonoBehaviour
                 Switch = true;
             }
         }
-
-
-
-
     }
 
     void activate()
@@ -87,8 +76,5 @@ public class TextAnimation : MonoBehaviour
         gameObject.GetComponent<Animator>().enabled = true;
         gameObject.GetComponent<TextMeshPro>().enabled = true;
         activate_bool = true;
-
-
-
     }
 }

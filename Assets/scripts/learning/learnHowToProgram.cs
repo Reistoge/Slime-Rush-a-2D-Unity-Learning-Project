@@ -2,19 +2,12 @@ using UnityEngine;
 
 public class learnHowToProgram : MonoBehaviour
 {
-
-
-
-
-
-
     //variables for "if conditions" section
     public int HP;
     public int coins;
 
     void Start()
     {
-
         // iterations: help us to repeat code.
         int iterations = 10;
         // start; condition(if is true continue, if is false the statement stop); steps
@@ -30,13 +23,7 @@ public class learnHowToProgram : MonoBehaviour
         {
             Debug.Log("the value of i2 is" + " " + i2);
             i2++;
-
-
         }
-
-
-
-
 
         // if conditions
         switch (coins)
@@ -50,37 +37,22 @@ public class learnHowToProgram : MonoBehaviour
             case >= 20:
                 Debug.Log("you have 20 or more coins");
                 break;
-
         }
 
         if (HP < 50)
         {
             Debug.Log("You have less than 50 HP ");
-
         }
         if (HP >= 50)
         {
             Debug.Log("You have 50 or more points of HP ");
-
         }
         if (HP == 0)
         {
             Debug.Log("You ded bro ");
-
         }
-
     }
-
-
-
 
     // Update is called once per frame
-    void Update()
-    {
-
-
-
-
-    }
+    void Update() { }
 }
-

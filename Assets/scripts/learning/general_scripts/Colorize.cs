@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class Colorize
 {
-
     // Color Example
 
     public static Colorize Red = new Colorize(Color.red);
@@ -31,6 +30,7 @@ public class Colorize
     {
         _prefix = $"<color=#{ColorUtility.ToHtmlStringRGB(color)}>";
     }
+
     // Use Hex Color
     private Colorize(string hexColor)
     {
@@ -41,6 +41,4 @@ public class Colorize
     {
         return color._prefix + text + Suffix;
     }
-
-
 }

@@ -4,16 +4,26 @@ using UnityEngine;
 public class GhostManager : MonoBehaviour
 {
     [Header("Ghost Settings")]
-    [SerializeField] private GhostPoolManager ghostPoolManager; // Reference to the Ghost Pool Manager
-    [SerializeField] private float spawnInterval;
-    [SerializeField] private float ghostLifetime;
+    [SerializeField]
+    private GhostPoolManager ghostPoolManager; // Reference to the Ghost Pool Manager
+
+    [SerializeField]
+    private float spawnInterval;
+
+    [SerializeField]
+    private float ghostLifetime;
     private Color ghostColor;
-    [SerializeField] SpriteRenderer spriteRenderer;
+
+    [SerializeField]
+    SpriteRenderer spriteRenderer;
 
     private Coroutine ghostRoutine;
-    void Start(){
-        if(ghostPoolManager == null){
-         ghostPoolManager= GameManager.Instance.GhostPoolManager;
+
+    void Start()
+    {
+        if (ghostPoolManager == null)
+        {
+            ghostPoolManager = GameManager.Instance.GhostPoolManager;
         }
     }
 
@@ -27,7 +37,6 @@ public class GhostManager : MonoBehaviour
     {
         if (ghostRoutine != null)
         {
-            
             StopCoroutine(ghostRoutine);
             ghostRoutine = null;
         }
@@ -47,7 +56,6 @@ public class GhostManager : MonoBehaviour
         GameObject ghost = ghostPoolManager.GetGhost();
         ghost.transform.position = transform.position;
         ghost.transform.rotation = transform.rotation;
-         
 
         // Set up the ghost's sprite and color
         SpriteRenderer originalSprite = spriteRenderer;

@@ -9,27 +9,57 @@ using Random = UnityEngine.Random;
 
 public class Boundaries : MonoBehaviour
 {
+    [SerializeField]
+    float amount;
 
-    [SerializeField] float amount;
-    [SerializeField] float speed;
-    [SerializeField] bool shake;
-    [SerializeField] float magnitude;
-    [SerializeField] bool moving;
-    [SerializeField] GameObject wallLeft;
-    [SerializeField] GameObject wallRight;
-    [SerializeField] LayerMask excludeLayers;
-    [SerializeField] UnityEvent onMoveWallsEnd;
-    [SerializeField] UnityEvent onPassThroughMiddle;
-    [SerializeField] UnityEvent onExitThroughMiddle;
+    [SerializeField]
+    float speed;
+
+    [SerializeField]
+    bool shake;
+
+    [SerializeField]
+    float magnitude;
+
+    [SerializeField]
+    bool moving;
+
+    [SerializeField]
+    GameObject wallLeft;
+
+    [SerializeField]
+    GameObject wallRight;
+
+    [SerializeField]
+    LayerMask excludeLayers;
+
+    [SerializeField]
+    UnityEvent onMoveWallsEnd;
+
+    [SerializeField]
+    UnityEvent onPassThroughMiddle;
+
+    [SerializeField]
+    UnityEvent onExitThroughMiddle;
     Coroutine moveWallsLeft;
     Coroutine moveWallsRight;
+
     void OnDisable()
     {
         onPassThroughMiddle.RemoveAllListeners();
         onMoveWallsEnd.RemoveAllListeners();
     }
-    public UnityEvent OnPassThroughMiddle { get => onPassThroughMiddle; set => onPassThroughMiddle = value; }
-    public UnityEvent OnExitThroughMiddle { get => onExitThroughMiddle; set => onExitThroughMiddle = value; }
+
+    public UnityEvent OnPassThroughMiddle
+    {
+        get => onPassThroughMiddle;
+        set => onPassThroughMiddle = value;
+    }
+    public UnityEvent OnExitThroughMiddle
+    {
+        get => onExitThroughMiddle;
+        set => onExitThroughMiddle = value;
+    }
 
     public void moveWalls()
     {
@@ -40,14 +70,15 @@ public class Boundaries : MonoBehaviour
             wallRight.GetComponent<Collider2D>().excludeLayers = excludeLayers;
             moveWallsLeft = StartCoroutine(moveWall(wallLeft, amount, speed));
             StartCoroutine(moveWall(wallRight, -amount, speed));
-
         }
     }
+
     void OnTriggerEnter2D(Collider2D col)
     {
         OnPassThroughMiddle?.Invoke();
         // print("asdasd");
     }
+
     void OnTriggerExit2D(Collider2D collision)
     {
         OnExitThroughMiddle?.Invoke();
@@ -58,8 +89,11 @@ public class Boundaries : MonoBehaviour
         // wall.transform.GetChild(0).gameObject.SetActive(true);
         moving = true;
         Vector3 startPos = wall.transform.position;
-        Vector3 endPos = new Vector3(wall.transform.position.x + amount, startPos.y, wall.transform.position.z);
-
+        Vector3 endPos = new Vector3(
+            wall.transform.position.x + amount,
+            startPos.y,
+            wall.transform.position.z
+        );
 
         float duration = Mathf.Abs(amount / speed); // Ensure positive duration
         float elapsed = 0.0f;
@@ -87,10 +121,5 @@ public class Boundaries : MonoBehaviour
         moving = false;
         moveWallsLeft = null;
         onMoveWallsEnd?.Invoke();
-
     }
-  
-
-
-
 }

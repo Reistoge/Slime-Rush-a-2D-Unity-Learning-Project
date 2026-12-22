@@ -9,57 +9,62 @@ using UnityEngine.Events;
 
 public class coinsLevelHandler : MonoBehaviour
 {
-
     // this class basically checks the coins inside.
 
-    [SerializeField] UnityEvent onCoinsCollectedInScreen;
-    [SerializeField] float spawnCoinInterval = .2f;
-    [SerializeField] CoinsBehaviour behaviour;
-    [SerializeField] Coroutine coroutineBehaviour;
+    [SerializeField]
+    UnityEvent onCoinsCollectedInScreen;
 
+    [SerializeField]
+    float spawnCoinInterval = .2f;
 
+    [SerializeField]
+    CoinsBehaviour behaviour;
 
-    [SerializeField] int activeCoins;
-    [SerializeField] GameObject coinPrefab;
+    [SerializeField]
+    Coroutine coroutineBehaviour;
 
-    public GameObject CoinPrefab { get => coinPrefab; set => coinPrefab = value; }
+    [SerializeField]
+    int activeCoins;
+
+    [SerializeField]
+    GameObject coinPrefab;
+
+    public GameObject CoinPrefab
+    {
+        get => coinPrefab;
+        set => coinPrefab = value;
+    }
 
     void Start()
     {
-
         setupCoins();
         processBehaviour();
-
-
     }
 
     public void checkAllCoinsCollected()
     {
-
         if (this.activeCoins == 0)
         {
-
             onCoinsCollectedInScreen?.Invoke();
-
-
         }
-
     }
+
     public void coinCollected()
     {
         activeCoins--;
         checkAllCoinsCollected();
     }
+
     public void setupCoins()
     {
         activeCoins = transform.childCount;
         foreach (Transform coin in transform)
         {
-
             coin.gameObject.SetActive(false);
             //yield return new WaitUntil(() => coin.gameObject.activeInHierarchy==false);
         }
     }
+
     public void processBehaviour()
     {
         switch (behaviour)
@@ -70,8 +75,6 @@ public class coinsLevelHandler : MonoBehaviour
             case CoinsBehaviour.waitForCoinTake:
                 coroutineBehaviour = StartCoroutine(Behaviour2());
                 break;
-
-
         }
     }
 
@@ -85,6 +88,7 @@ public class coinsLevelHandler : MonoBehaviour
             yield return new WaitUntil(() => coin.gameObject.activeInHierarchy == false);
         }
     }
+
     IEnumerator Behaviour1()
     {
         setupCoins();
@@ -94,16 +98,14 @@ public class coinsLevelHandler : MonoBehaviour
             yield return new WaitForSeconds(spawnCoinInterval);
         }
     }
+
     public enum CoinsBehaviour
     {
         withInterval,
         waitForCoinTake,
-
-
-
     }
-
 }
+
 #if UNITY_EDITOR
 [CustomEditor(typeof(coinsLevelHandler))]
 public class CoinsLevelHandlerEditor : Editor

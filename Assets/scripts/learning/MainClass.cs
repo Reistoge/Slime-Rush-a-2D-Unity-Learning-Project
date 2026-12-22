@@ -1,12 +1,10 @@
 // Start is called before the first frame update
 public class EnemyClass
 {
-
     int health;
     int strength;
     string name_data;
     string weapon;
-
 
     public EnemyClass()
     {
@@ -15,6 +13,7 @@ public class EnemyClass
         strength = 1;
         name_data = string.Empty;
     }
+
     public EnemyClass(string name, int health, int strength, string weapon)
     {
         //"this" refers to the main variable and the variable that we assign is the parameter.
@@ -27,7 +26,6 @@ public class EnemyClass
         //Debug.Log("the strength is " + strength);
         //Debug.Log("the enemy " + name + " have a " + weapon);
     }
-
 
     // we want to acces to a attribute of a class, to do this we have to create accesibility modifiers, to acces to private variables.
     //two forms to acces of data encapsulation:
@@ -62,47 +60,47 @@ public class EnemyClass
         get { return strength; }
         set { strength = value; }
     }
+
     // the second case you make the health attribute of the class Enemy accesible by the functions getHealth and setHealth
     public int getHealth()
     {
         return health;
     }
+
     public void setHealth(int value)
     {
         value = health;
-
     }
 
     public string getName()
     {
         return name_data;
     }
+
     public void setName(string value)
     {
         value = name_data;
-
     }
 
     public int getStrength()
     {
         return strength;
     }
+
     public void setStrength(int value)
     {
         value = strength;
-
     }
 
     public string getWeapon()
     {
         return weapon;
     }
+
     public void setWeapon(string value)
     {
         value = weapon;
-
     }
-
 
     // methods of a class, they are functions of the classes
     public void attack(string TargetName)
@@ -110,17 +108,10 @@ public class EnemyClass
         //Debug.Log("The Enemy " + name_data+ " is attacking with a "+Weapon+" to "+TargetName);
     }
 
-
     // override functions: a function that can  be changed in a inherited class
 
     public virtual void talk()
     {
-
         //Debug.Log("blah blah blah blah, ENEMY: " + name_data+ " is talking");
     }
-
-
-
 }
-
-

@@ -12,7 +12,7 @@ public class UIPause : MonoBehaviour
     // [SerializeField] string pauseAnim = "OnPause";
     // void Start()
     // {
-  
+
     //     PauseController.OnPause += playPauseAnim;
     //     PauseController.OnResume += playResumeAnim;
     // }
@@ -35,8 +35,4 @@ public class UIPause : MonoBehaviour
     //     print("hi");
     //     anim.Play(pauseAnim, -1, offset);
     // }
-
-
-
-
 }

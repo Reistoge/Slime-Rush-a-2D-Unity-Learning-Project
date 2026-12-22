@@ -64,7 +64,7 @@ public enum EnemyMovementPattern
     Patrol,
     Chase,
     Circular,
-    Flying
+    Flying,
 }
 
 /// <summary>
@@ -75,5 +75,5 @@ public enum EnemyDetectionType
     Trigger,
     Collision,
     Raycast,
-    Distance
+    Distance,
 }

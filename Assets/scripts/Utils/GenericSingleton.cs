@@ -2,7 +2,8 @@ using UnityEngine;
 
 // <> denotes this is a generic class
 [DefaultExecutionOrder(-10)]
-public class GenericSingleton<T> : MonoBehaviour where T : Component
+public class GenericSingleton<T> : MonoBehaviour
+    where T : Component
 {
     // create a private reference to T instance
     private static T instance;
@@ -41,7 +42,6 @@ public class GenericSingleton<T> : MonoBehaviour where T : Component
         else
         {
             Destroy(this.gameObject);
-
         }
     }
 }

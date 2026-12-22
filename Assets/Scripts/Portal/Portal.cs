@@ -12,9 +12,14 @@ public class Portal : MonoBehaviour
 {
     private Coroutine portalCoroutine;
 
-    [SerializeField] private Transform portalCenter;
-    [SerializeField] private float centerObjectDuration;
-    [SerializeField] private ColliderTriggerEvent colTrigger;
+    [SerializeField]
+    private Transform portalCenter;
+
+    [SerializeField]
+    private float centerObjectDuration;
+
+    [SerializeField]
+    private ColliderTriggerEvent colTrigger;
 
     private List<Action> actionsAfterCentering = new List<Action>();
     private List<Action> actionsBeforeCentering = new List<Action>();
@@ -22,16 +27,37 @@ public class Portal : MonoBehaviour
     private List<Action<Transform>> actionsAfterCenteringTarget = new List<Action<Transform>>();
 
     /// <summary>Actions to execute after an object is centered (no parameters).</summary>
-    public List<Action> ActionsAfterCentering { get => actionsAfterCentering; set => actionsAfterCentering = value; }
+    public List<Action> ActionsAfterCentering
+    {
+        get => actionsAfterCentering;
+        set => actionsAfterCentering = value;
+    }
+
     /// <summary>Actions to execute before an object is centered (no paramaters) </summary>
-    public List<Action> ActionsBeforeCentering { get => actionsBeforeCentering; set => actionsBeforeCentering = value; }
+    public List<Action> ActionsBeforeCentering
+    {
+        get => actionsBeforeCentering;
+        set => actionsBeforeCentering = value;
+    }
 
     /// <summary>Actions to execute before centering begins (receives target transform).</summary>
-    public List<Action<Transform>> ActionsBeforeCenteringTarget { get => actionsBeforeCenteringTarget; set => actionsBeforeCenteringTarget = value; }
+    public List<Action<Transform>> ActionsBeforeCenteringTarget
+    {
+        get => actionsBeforeCenteringTarget;
+        set => actionsBeforeCenteringTarget = value;
+    }
 
     /// <summary>Actions to execute after centering completes (receives target transform).</summary>
-    public List<Action<Transform>> ActionsAfterCenteringTarget { get => actionsAfterCenteringTarget; set => actionsAfterCenteringTarget = value; }
-    public float CenterObjectDuration { get => centerObjectDuration; set => centerObjectDuration = value; }
+    public List<Action<Transform>> ActionsAfterCenteringTarget
+    {
+        get => actionsAfterCenteringTarget;
+        set => actionsAfterCenteringTarget = value;
+    }
+    public float CenterObjectDuration
+    {
+        get => centerObjectDuration;
+        set => centerObjectDuration = value;
+    }
 
     private void Start()
     {
@@ -41,10 +67,15 @@ public class Portal : MonoBehaviour
     /// <summary>
     /// Centers an object that enters the portal.
     /// </summary>
-
     public void centerObject(Collider2D collision)
     {
-        portalCoroutine = StartCoroutine(lerpPositionAndRotation(collision.gameObject.transform, portalCenter, centerObjectDuration));
+        portalCoroutine = StartCoroutine(
+            lerpPositionAndRotation(
+                collision.gameObject.transform,
+                portalCenter,
+                centerObjectDuration
+            )
+        );
     }
 
     /// <summary>
@@ -52,7 +83,6 @@ public class Portal : MonoBehaviour
     /// </summary>
     private IEnumerator lerpPositionAndRotation(Transform target, Transform center, float duration)
     {
-
         actionsBeforeCentering?.ForEach((a) => a?.Invoke());
         actionsBeforeCenteringTarget?.ForEach((Action<Transform> a) => a?.Invoke(target));
         float timeElapsed = 0;
@@ -76,6 +106,5 @@ public class Portal : MonoBehaviour
 
         actionsAfterCentering?.ForEach((Action a) => a?.Invoke());
         actionsAfterCenteringTarget?.ForEach((Action<Transform> a) => a?.Invoke(target));
-
     }
 }

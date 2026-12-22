@@ -25,38 +25,27 @@ public class TargetShootCannon : Cannon
     {
         if (inBarrel)
         {
-
             insideObject.transform.rotation = transform.rotation;
             insideObject.transform.position = transform.position;
             // transform.eulerAngles = new Vector3(transform.eulerAngles.x, transform.rotation.y, transform.eulerAngles.z + 1 * 100 * Time.deltaTime * -GameManager.instance.MovXButtons);
-
         }
         // shootListener();
-
     }
 
     private void OnTriggerEnter2D(Collider2D col)
     {
-
         if (col.CompareTag("Player"))
         {
             canShoot = true;
             enterInsideCannon(col);
             StartCoroutine(seekAndShoot());
         }
-
-
-
-
-
-
-
     }
+
     private void OnTriggerExit2D(Collider2D col)
     {
         rotateToInitialRotation();
     }
-
 
     IEnumerator seekAndShoot()
     {
@@ -70,7 +59,6 @@ public class TargetShootCannon : Cannon
             arrowAnim.SetBool("canShoot", true);
             soundSystem.stop();
             insideCannonAction(2);
-
         }
         else
         {
@@ -79,10 +67,8 @@ public class TargetShootCannon : Cannon
             soundSystem.stop();
             insideCannonAction(2);
         }
-
-
-
     }
+
     public void rotateToInitialRotation()
     {
         if (isRotating == false)
@@ -92,7 +78,6 @@ public class TargetShootCannon : Cannon
             StartCoroutine(rotateInit);
         }
     }
-
 
     IEnumerator seekTarget()
     {
@@ -105,10 +90,13 @@ public class TargetShootCannon : Cannon
             Quaternion targetRotation = Quaternion.AngleAxis(angle, Vector3.forward);
             float elapsed = 0;
 
-
             while (elapsed < 2)
             {
-                transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
+                transform.rotation = Quaternion.Lerp(
+                    transform.rotation,
+                    targetRotation,
+                    Time.deltaTime * rotationSpeed
+                );
                 elapsed += Time.deltaTime * rotationSpeed;
                 yield return new WaitForEndOfFrame();
             }
@@ -119,19 +107,20 @@ public class TargetShootCannon : Cannon
         print("no target");
     }
 
-
-
     public void chargeAndShoot()
     {
-
-
         if (canShoot && inBarrel)
         {
-
             insideCannonAction();
-            gameObject.GetComponent<Animator>().SetFloat("chargeSpeed", gameObject.GetComponent<Animator>().GetFloat("chargeSpeed") * chargeMultiplier);
+            gameObject
+                .GetComponent<Animator>()
+                .SetFloat(
+                    "chargeSpeed",
+                    gameObject.GetComponent<Animator>().GetFloat("chargeSpeed") * chargeMultiplier
+                );
         }
     }
+
     public void shootListener()
     {
         if (Input.GetKeyUp(KeyCode.Space) && inBarrel)
@@ -139,14 +128,7 @@ public class TargetShootCannon : Cannon
             //needed for precise input
             // ActionButton.onPressActionButton = false;
 
-
             chargeAndShoot();
-
-
-
         }
-
     }
-
-
 }

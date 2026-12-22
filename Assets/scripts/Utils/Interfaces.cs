@@ -71,9 +71,7 @@ public interface IStickable
 /// Interface for objects that can rotate.
 /// Marker interface for rotatable objects.
 /// </summary>
-public interface IRotable
-{
-}
+public interface IRotable { }
 
 /// <summary>
 /// Interface for objects that can break and be repaired.
@@ -121,4 +119,3 @@ public interface IPurchasable
     /// </summary>
     void purchase();
 }
-

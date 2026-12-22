@@ -4,7 +4,9 @@ using UnityEngine.SceneManagement;
 public class HomeButton : MonoBehaviour
 {
     // Start is called before the first frame update
-    [SerializeField] LoadSceneWithTransition loadScene;
+    [SerializeField]
+    LoadSceneWithTransition loadScene;
+
     public void goHome()
     {
         // print("hi");
@@ -15,9 +17,5 @@ public class HomeButton : MonoBehaviour
         }
         GameManager.Instance.destroyRuntimeData();
         loadScene.LoadSceneTransition();
-
-
     }
-
-
 }

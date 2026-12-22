@@ -1,8 +1,3 @@
 using UnityEngine;
 
-
-
-public class MyEvents : MonoBehaviour
-{
-
-}
+public class MyEvents : MonoBehaviour { }

@@ -12,20 +12,27 @@ public class DissolvePlatform : MonoBehaviour
     #region Serialized Fields
 
     [Tooltip("Handles the visual dissolve animations")]
-    [SerializeField] private DissolvePlatformAnimHandler anim;
+    [SerializeField]
+    private DissolvePlatformAnimHandler anim;
 
     [Tooltip("The collider to enable/disable with dissolve state")]
-    [SerializeField] private Collider2D col;
+    [SerializeField]
+    private Collider2D col;
 
     [Tooltip("True: platform starts invisible\nFalse: platform starts solid")]
-    [SerializeField] private bool startDissolved = false;
+    [SerializeField]
+    private bool startDissolved = false;
 
     #endregion
 
     #region Properties
 
     /// <summary>Gets or sets whether the platform starts in dissolved state</summary>
-    public bool StartDissolved { get => startDissolved; set => startDissolved = value; }
+    public bool StartDissolved
+    {
+        get => startDissolved;
+        set => startDissolved = value;
+    }
 
     #endregion
 

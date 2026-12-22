@@ -2,9 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+
 [RequireComponent(typeof(Collider2D))]
-
-
 public class BreakAndRepair : MonoBehaviour
 {
     // it's used to create a simple mechanic of breaking and repairing objects in the game.
@@ -13,24 +12,40 @@ public class BreakAndRepair : MonoBehaviour
     // better solution is to use the animator with the animation in pixel art
     // (start the animation while breaking it and in the end trigger the other function to break)
 
-
     const string aboveEntity = "OnEntityAbove";
-    [SerializeField] float dissapearTime;
-    [SerializeField] float breakTimer;
 
-    [SerializeField] Collider2D breakableCollider;
-    [SerializeField] Animator anim;
-    [SerializeField] SpriteRenderer sr;
-    [SerializeField] bool isDefault;
+    [SerializeField]
+    float dissapearTime;
+
+    [SerializeField]
+    float breakTimer;
+
+    [SerializeField]
+    Collider2D breakableCollider;
+
+    [SerializeField]
+    Animator anim;
+
+    [SerializeField]
+    SpriteRenderer sr;
+
+    [SerializeField]
+    bool isDefault;
     Vector2 startPos;
-
-
 
     bool isBroken;
     bool isBreaking; // for the coroutines.
 
-    public bool IsBroken { get => isBroken; set => isBroken = value; }
-    public bool IsBreaking { get => isBreaking; set => isBreaking = value; }
+    public bool IsBroken
+    {
+        get => isBroken;
+        set => isBroken = value;
+    }
+    public bool IsBreaking
+    {
+        get => isBreaking;
+        set => isBreaking = value;
+    }
 
     void Start()
     {
@@ -41,6 +56,7 @@ public class BreakAndRepair : MonoBehaviour
         //breakAnimation = searchClip("break");
         // repairAnimation = searchClip("repair");
     }
+
     // void OnTriggerEnter2D(Collider2D col)
     // {
     //     if (isDefault)
@@ -69,7 +85,6 @@ public class BreakAndRepair : MonoBehaviour
     //     }
     //     return null;
 
-
     // }
 
     void Update()
@@ -80,7 +95,6 @@ public class BreakAndRepair : MonoBehaviour
         {
             breakTimer += Time.deltaTime;
             // Increment emission intensity while the object is broken
-            
 
             if (breakTimer >= dissapearTime)
             {
@@ -89,28 +103,26 @@ public class BreakAndRepair : MonoBehaviour
             }
         }
     }
-    
 
     public void breakObject()
     {
-        if(isDefault){
+        if (isDefault)
+        {
             StartCoroutine(DisappearObject());
         }
-  
-
     }
 
-    public void reappearObject(){
-
+    public void reappearObject()
+    {
         if (IsBreaking == false)
         {
-            if(isDefault){
-
+            if (isDefault)
+            {
                 StartCoroutine(ReappearObject());
             }
-
         }
     }
+
     public void playEntityAboveAnim()
     {
         anim.Play(aboveEntity, -1, 0f);
@@ -118,7 +130,6 @@ public class BreakAndRepair : MonoBehaviour
 
     IEnumerator ReappearObject()
     {
-
         sr.enabled = true;
         float duration = 0.5f;
         float timer = 0f;
@@ -131,7 +142,6 @@ public class BreakAndRepair : MonoBehaviour
             t = t * t; // optional: add a curve to the interpolation (e.g., quadratic ease-out)
             transform.localScale = Vector3.Lerp(initialScale, targetScale, t);
             yield return new WaitForEndOfFrame();
-
         }
 
         if (GetComponent<PlatformEffector2D>() == null)
@@ -146,7 +156,6 @@ public class BreakAndRepair : MonoBehaviour
 
         IsBroken = false;
         transform.localScale = targetScale;
-
     }
 
     IEnumerator DisappearObject()
@@ -183,8 +192,5 @@ public class BreakAndRepair : MonoBehaviour
         sr.enabled = false;
 
         // this that is neccesary by state.
-
     }
-
-
 }

@@ -2,6 +2,7 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+
 [RequireComponent(typeof(Button))]
 public abstract class ControllerButton : MonoBehaviour, IPointerUpHandler, IPointerDownHandler
 {
@@ -19,26 +20,18 @@ public abstract class ControllerButton : MonoBehaviour, IPointerUpHandler, IPoin
                 targetCollider = GameObject.FindWithTag("Player").GetComponent<Collider2D>();
             }
         }
-
-
     }
+
     protected void Update()
     {
         if (Input.GetMouseButton(0))
         {
             if (targetCollider != null)
             {
-
-
-
                 checkMouseTouchPlayer();
-
             }
-
         }
-
     }
-
 
     protected bool checkMouseTouchPlayer()
     {
@@ -48,13 +41,17 @@ public abstract class ControllerButton : MonoBehaviour, IPointerUpHandler, IPoin
         {
             print(" you clicked the player ");
 
-
-            targetCollider.gameObject.transform.rotation = Quaternion.Euler(targetCollider.gameObject.transform.rotation.x, targetCollider.gameObject.transform.rotation.y, 0);
+            targetCollider.gameObject.transform.rotation = Quaternion.Euler(
+                targetCollider.gameObject.transform.rotation.x,
+                targetCollider.gameObject.transform.rotation.y,
+                0
+            );
             // Code to execute when the mouse touches the collider
             return true;
         }
         return false;
     }
+
     protected bool CheckMouseNearPlayerXPosition()
     {
         // Get the mouse position in world coordinates
@@ -76,6 +73,7 @@ public abstract class ControllerButton : MonoBehaviour, IPointerUpHandler, IPoin
 
         return false;
     }
+
     protected void followSlider()
     {
         float followSpeed = 2f;
@@ -86,11 +84,10 @@ public abstract class ControllerButton : MonoBehaviour, IPointerUpHandler, IPoin
         float xDifference = mousePosition.x - transform.position.x;
 
         // Move the object towards the mouse position along the X-axis
-        targetCollider.gameObject.transform.position += Vector3.right * xDifference * followSpeed * Time.deltaTime;
+        targetCollider.gameObject.transform.position +=
+            Vector3.right * xDifference * followSpeed * Time.deltaTime;
     }
 
     public abstract void OnPointerUp(PointerEventData eventData);
     public abstract void OnPointerDown(PointerEventData eventData);
-
-
 }

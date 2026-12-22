@@ -7,8 +7,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "DZC", menuName = "ScriptableObjects/DangerZoneConfig", order = 1)]
 public class DangerZoneConfig : ScriptableObject
 {
-
-
     public Platform platformClassic;
     public Platform platformLarge;
     public Platform platformDissolve;
@@ -28,16 +26,11 @@ public class DangerZoneConfig : ScriptableObject
 
     public InstantiateBoundariesConfig instantiateBoundariesConfig;
 
-
-
     public int maxPlatformsInBound = 6;
 
     public float waitTimeToStartLevel = 2f;
     public float HORIZONTAL_EDGE_LIMIT = 180f;
     public float PLAYER_JUMP = 120f;
-
-
-
 
     [Serializable]
     public class Boundaries
@@ -51,6 +44,7 @@ public class DangerZoneConfig : ScriptableObject
         public float spawnRate;
         public GameObject prefab;
     }
+
     [Serializable]
     public class Platform
     {
@@ -58,9 +52,11 @@ public class DangerZoneConfig : ScriptableObject
         public float width;
         public float height;
         public float spawnRate;
-        [Range(0, 1)] public float horizontalRandomness;
 
+        [Range(0, 1)]
+        public float horizontalRandomness;
     }
+
     [Serializable]
     public class Floor
     {
@@ -68,25 +64,22 @@ public class DangerZoneConfig : ScriptableObject
         public float width;
         public float height;
         public float spawnRate;
-        [Range(0, 1)] public float horizontalRandomness;
 
+        [Range(0, 1)]
+        public float horizontalRandomness;
     }
+
     [Serializable]
     public class Coin
     {
         public GameObject prefab;
         public float spawnRate;
     }
+
     [Serializable]
     public class Cannon
     {
         public GameObject prefab;
         public float spawnRate;
-
     }
-
-
- 
-
-
 }

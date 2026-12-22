@@ -4,7 +4,11 @@ using UnityEngine;
 /// Central configuration for game-wide settings.
 /// Contains all adjustable parameters for game balance and difficulty.
 /// </summary>
-[CreateAssetMenu(fileName = "GameSettings", menuName = "ScriptableObjects/Game Settings", order = 0)]
+[CreateAssetMenu(
+    fileName = "GameSettings",
+    menuName = "ScriptableObjects/Game Settings",
+    order = 0
+)]
 public class GameSettingsSO : ScriptableObject
 {
     [Header("Game Balance")]

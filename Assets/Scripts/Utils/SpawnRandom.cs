@@ -5,22 +5,31 @@ using UnityEngine;
 public class SpawnRandom : MonoBehaviour
 {
     // Start is called before the first frame update
-    
-    [SerializeField] private GameObject[] prefabsToSpawn;
-    [SerializeField] private Transform[] spawnPoints;
-    [SerializeField] private float spawnInterval = 2f;
-    [SerializeField] private float spawnDelay = 0f;
-    [SerializeField] private int maxSpawnCount = 5;
+
+    [SerializeField]
+    private GameObject[] prefabsToSpawn;
+
+    [SerializeField]
+    private Transform[] spawnPoints;
+
+    [SerializeField]
+    private float spawnInterval = 2f;
+
+    [SerializeField]
+    private float spawnDelay = 0f;
+
+    [SerializeField]
+    private int maxSpawnCount = 5;
     private int currentSpawnCount = 0;
-    private void Start()
-    {
-       
-    }
+
+    private void Start() { }
+
     public void StartSpawning()
     {
         currentSpawnCount = 0; // Reset the spawn count
         StartCoroutine(SpawnRandomObjects());
     }
+
     private IEnumerator SpawnRandomObjects()
     {
         yield return new WaitForSeconds(spawnDelay);
@@ -39,5 +48,4 @@ public class SpawnRandom : MonoBehaviour
             yield return new WaitForSeconds(spawnInterval);
         }
     }
- 
 }

@@ -17,18 +17,29 @@ public class ManualDirectionCannon : Cannon
     [System.Serializable]
     public class RotationBehaviour
     {
-        [SerializeField] public float Angles;
-        [SerializeField] public float Velocity;
-        [SerializeField] public float dashForce;
+        [SerializeField]
+        public float Angles;
+
+        [SerializeField]
+        public float Velocity;
+
+        [SerializeField]
+        public float dashForce;
     }
 
+    [SerializeField]
+    private RotationBehaviour[] rotationVariables;
 
-    [SerializeField] private RotationBehaviour[] rotationVariables;
-    [SerializeField] protected bool alwaysRotate;
+    [SerializeField]
+    protected bool alwaysRotate;
     IEnumerator RotateCannon;
     int indexRot;
 
-    public RotationBehaviour[] RotationVariables { get => rotationVariables; set => rotationVariables = value; }
+    public RotationBehaviour[] RotationVariables
+    {
+        get => rotationVariables;
+        set => rotationVariables = value;
+    }
 
     new void OnEnable()
     {
@@ -37,6 +48,7 @@ public class ManualDirectionCannon : Cannon
         InputManager.OnTouchRight += nextRotation;
         InputManager.OnTouchCenter += chargeAndShoot;
     }
+
     new void OnDisable()
     {
         base.OnDisable();
@@ -44,6 +56,7 @@ public class ManualDirectionCannon : Cannon
         InputManager.OnTouchRight -= nextRotation;
         InputManager.OnTouchCenter -= chargeAndShoot;
     }
+
     new void Start()
     {
         base.Start();
@@ -54,30 +67,27 @@ public class ManualDirectionCannon : Cannon
         if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
         {
             rotateCannon(1);
-
         }
 
         if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
         {
-
             rotateCannon(-1);
         }
-
     }
+
     public void nextRotation()
     {
         if (inBarrel)
         {
             rotateCannon(1);
-
         }
     }
+
     public void previousRotation()
     {
         if (inBarrel)
         {
             rotateCannon(-1);
-
         }
     }
 
@@ -102,12 +112,8 @@ public class ManualDirectionCannon : Cannon
         {
             transform.rotation = Quaternion.Euler(0, 0, RotationVariables[indexRot].Angles);
             insideObject.transform.rotation = transform.rotation;
-            
         }
         playPlayerEnterBarrel();
-
-
-
 
         // if (indexRot + v < rotationVariables.Length && indexRot + v >= 0)
         // {
@@ -118,32 +124,31 @@ public class ManualDirectionCannon : Cannon
 
         //     // StartCoroutine(RotateCannon);
         // }
-
     }
+
     public void changeRotation(string message)
     {
-
-
-
         string[] values = message.Split(',');
         int index = int.Parse(values[0]);
         float angle = float.Parse(values[1]);
         float velocity = float.Parse(values[2]);
         float dashForce = float.Parse(values[3]);
-        if (index >= RotationVariables.Length) return;
+        if (index >= RotationVariables.Length)
+            return;
         RotationVariables[index] = new RotationBehaviour();
         RotationVariables[index].Angles = angle;
         RotationVariables[index].Velocity = velocity;
         RotationVariables[index].dashForce = dashForce;
-
     }
+
     public void addRotation(string message)
     {
         string[] values = message.Split(',');
         float angle = float.Parse(values[0]);
         float velocity = float.Parse(values[1]);
         float dashForce = float.Parse(values[2]);
-        if (RotationVariables.Length >= 10) return;
+        if (RotationVariables.Length >= 10)
+            return;
         if (RotationVariables.Length == 0)
         {
             RotationVariables = new RotationBehaviour[1];
@@ -153,7 +158,9 @@ public class ManualDirectionCannon : Cannon
             RotationVariables[0].dashForce = dashForce;
             return;
         }
-        RotationBehaviour[] newRotationVariables = new RotationBehaviour[RotationVariables.Length + 1];
+        RotationBehaviour[] newRotationVariables = new RotationBehaviour[
+            RotationVariables.Length + 1
+        ];
         for (int i = 0; i < RotationVariables.Length; i++)
         {
             newRotationVariables[i] = RotationVariables[i];
@@ -164,6 +171,7 @@ public class ManualDirectionCannon : Cannon
         newRotationVariables[RotationVariables.Length].dashForce = dashForce;
         RotationVariables = newRotationVariables;
     }
+
     public void removeRotation(string message)
     {
         if (message.ToLower() == "all")
@@ -173,7 +181,9 @@ public class ManualDirectionCannon : Cannon
         }
 
         int index = int.Parse(message);
-        RotationBehaviour[] newRotationVariables = new RotationBehaviour[RotationVariables.Length - 1];
+        RotationBehaviour[] newRotationVariables = new RotationBehaviour[
+            RotationVariables.Length - 1
+        ];
         for (int i = 0; i < RotationVariables.Length; i++)
         {
             if (i < index)
@@ -188,37 +198,33 @@ public class ManualDirectionCannon : Cannon
         RotationVariables = newRotationVariables;
     }
 
-
     // Update is called once per frame
     void Update()
     {
         if (inBarrel && isCharging == false)
         {
-
             getHorizontalInput();
-
         }
         shootListener();
-
     }
 
     private void OnTriggerEnter2D(Collider2D col)
     {
-
         canShoot = true;
 
         enterInsideCannon(col);
-        if (col.CompareTag("Player")) GameManager.Instance.CanMove = false;
-
-
+        if (col.CompareTag("Player"))
+            GameManager.Instance.CanMove = false;
     }
 
     private void OnTriggerExit2D(Collider2D col)
     {
         // Invoke("rotateToInitialRotation", 0.5f);
 
-        if (col.CompareTag("Player")) GameManager.Instance.CanMove = true;
+        if (col.CompareTag("Player"))
+            GameManager.Instance.CanMove = true;
     }
+
     // public void rotateToInitialRotation()
     // {
     //     if (isRotating == false)
@@ -231,19 +237,21 @@ public class ManualDirectionCannon : Cannon
     // }
     public void chargeAndShoot()
     {
-
-
         if (inBarrel)
         {
             if (canShoot)
             {
                 insideCannonAction();
-
             }
-            gameObject.GetComponent<Animator>().SetFloat("chargeSpeed", gameObject.GetComponent<Animator>().GetFloat("chargeSpeed") * chargeMultiplier);
-            
+            gameObject
+                .GetComponent<Animator>()
+                .SetFloat(
+                    "chargeSpeed",
+                    gameObject.GetComponent<Animator>().GetFloat("chargeSpeed") * chargeMultiplier
+                );
         }
     }
+
     public void playChangeRotation()
     {
         arrowAnim.Play("showArrow", -1, 0f);
@@ -257,26 +265,22 @@ public class ManualDirectionCannon : Cannon
             //needed for precise input
             // ActionButton.onPressActionButton = false;
 
-
             chargeAndShoot();
-
-
-
         }
-
     }
 }
+
 #if UNITY_EDITOR
 [CustomEditor(typeof(ManualDirectionCannon)), CanEditMultipleObjects]
 public class MDCannonEditor : Editor
 {
-
     ManualDirectionCannon handler;
+
     private void OnEnable()
     {
         handler = (ManualDirectionCannon)target;
-
     }
+
     // public override void OnInspectorGUI()
     // {
     //     DrawDefaultInspector();
@@ -296,9 +300,12 @@ public class MDCannonEditor : Editor
     public override VisualElement CreateInspectorGUI()
     {
         VisualElement root = new VisualElement();
-        
-    
-        Button addRot = new Button(() => handler.addRotation("" + handler.transform.rotation.eulerAngles.z + "," + 360f + "," + 100f))
+
+        Button addRot = new Button(() =>
+            handler.addRotation(
+                "" + handler.transform.rotation.eulerAngles.z + "," + 360f + "," + 100f
+            )
+        )
         {
             text = "Add Rotation",
             style =
@@ -307,20 +314,14 @@ public class MDCannonEditor : Editor
                 color = Color.white,
                 fontSize = 14,
                 unityTextAlign = TextAnchor.MiddleCenter,
-                height = 30
-            }
-
-
+                height = 30,
+            },
         };
         root.Add(addRot);
         root.Add(new VisualElement { style = { height = 10 } });
         InspectorElement.FillDefaultInspector(root, serializedObject, this);
-       
 
         return root;
     }
- 
-
- 
 }
 #endif

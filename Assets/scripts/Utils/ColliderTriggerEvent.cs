@@ -4,11 +4,22 @@ using UnityEngine.Events;
 
 public class ColliderTriggerEvent : MonoBehaviour
 {
-    [SerializeField] private UnityEvent eventTrigger;
-    [SerializeField] UnityEvent<Collider2D> evenTriggerCollider;
+    [SerializeField]
+    private UnityEvent eventTrigger;
 
-    public UnityEvent<Collider2D> EvenTriggerCollider { get => evenTriggerCollider; set => evenTriggerCollider = value; }
-    public UnityEvent EventTrigger { get => eventTrigger; set => eventTrigger = value; }
+    [SerializeField]
+    UnityEvent<Collider2D> evenTriggerCollider;
+
+    public UnityEvent<Collider2D> EvenTriggerCollider
+    {
+        get => evenTriggerCollider;
+        set => evenTriggerCollider = value;
+    }
+    public UnityEvent EventTrigger
+    {
+        get => eventTrigger;
+        set => eventTrigger = value;
+    }
 
     // [SerializeField] CommonActionStrategy actionStrategy; // Assign in Inspector
     // [SerializeField] private DestroyAction destroyAction; // Assign in Inspector

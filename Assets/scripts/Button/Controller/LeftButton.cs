@@ -4,7 +4,6 @@ using UnityEngine.UI;
 
 public class LeftButton : ControllerButton
 {
-
     // Start is called before the first frame update
 
     // Update is called once per frame
@@ -25,10 +24,7 @@ public class LeftButton : ControllerButton
         //     mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         //     GameManager.instance.PlayerInScene.transform.position = new Vector3(mousePos.x, GameManager.instance.PlayerInScene.transform.position.y, GameManager.instance.PlayerInScene.transform.position.z);
         // }
-        
-
     }
-
 
     public override void OnPointerUp(PointerEventData eventData)
     {
@@ -54,11 +50,7 @@ public class LeftButton : ControllerButton
 
         // }
 
-
         // logic 1
         //GameManager.instance.MovXButtons = -1;
-
     }
-
-
 }

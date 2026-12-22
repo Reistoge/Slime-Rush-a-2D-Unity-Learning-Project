@@ -4,7 +4,11 @@ using UnityEngine;
 /// ScriptableObject for configuring cannon launch properties.
 /// Allows level designers to create different cannon behaviors without code.
 /// </summary>
-[CreateAssetMenu(fileName = "CannonConfig", menuName = "ScriptableObjects/Cannon Config", order = 3)]
+[CreateAssetMenu(
+    fileName = "CannonConfig",
+    menuName = "ScriptableObjects/Cannon Config",
+    order = 3
+)]
 public class CannonConfigSO : ScriptableObject
 {
     [Header("Launch Settings")]

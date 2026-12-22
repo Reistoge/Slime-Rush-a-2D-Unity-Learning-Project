@@ -12,40 +12,64 @@ using Vector2 = UnityEngine.Vector2;
 /// Manages the dynamic "danger zone" level that spawns platforms, coins, and portals as the player ascends.
 /// This manager handles the procedural generation of level segments and coordinates camera movement with lava rising.
 /// </summary>
-/// 
-/// 
+///
+///
 public class DangerZoneLevelManager : MonoBehaviour
 {
     #region Serialized Fields
 
     [Header("Danger Zone References")]
     [Tooltip("Container for all boundary GameObjects")]
-    [SerializeField] private GameObject dangerZoneBoundaries;
-    [SerializeField] private GameObject dangerZonePrefab;
+    [SerializeField]
+    private GameObject dangerZoneBoundaries;
+
+    [SerializeField]
+    private GameObject dangerZonePrefab;
+
     [Tooltip("Rising lava that forces the player upward")]
-    [SerializeField] private GameObject lava;
+    [SerializeField]
+    private GameObject lava;
+
     [Tooltip("Camera used during the danger zone sequence")]
-    [SerializeField] private GameObject dangerZoneCamera;
+    [SerializeField]
+    private GameObject dangerZoneCamera;
+
     [Tooltip("Reference point for the floor level")]
-    [SerializeField] private GameObject floorHeight;
+    [SerializeField]
+    private GameObject floorHeight;
+
     [Tooltip("Reference point for the ceiling level")]
-    [SerializeField] private GameObject topHeight;
+    [SerializeField]
+    private GameObject topHeight;
 
     [Header("Level Configuration")]
-    [SerializeField] private DangerZoneConfig config;
-    [SerializeField] private GameObject platformPrefab;
-    [SerializeField] private GameObject coinsPrefab;
-    [SerializeField] private GameObject cannonsPrefab;
-    
+    [SerializeField]
+    private DangerZoneConfig config;
+
+    [SerializeField]
+    private GameObject platformPrefab;
+
+    [SerializeField]
+    private GameObject coinsPrefab;
+
+    [SerializeField]
+    private GameObject cannonsPrefab;
+
     [Header("Timing & Camera")]
     [Tooltip("Delay before starting the danger zone sequence")]
-    [SerializeField] private float waitTimeToStartLevel = 2f;
-    [SerializeField] private FollowCamera camera;
+    [SerializeField]
+    private float waitTimeToStartLevel = 2f;
+
+    [SerializeField]
+    private FollowCamera camera;
 
     [Header("Level Generation")]
     [Tooltip("Portal prefab for shop transitions")]
-    [SerializeField] private GameObject shopPortalPrefab;
-    [SerializeField] private List<LevelEntitiesStrategySO> easyLevelStrategiesSO;
+    [SerializeField]
+    private GameObject shopPortalPrefab;
+
+    [SerializeField]
+    private List<LevelEntitiesStrategySO> easyLevelStrategiesSO;
 
     InstantiateBoundariesConfig _dangerZoneLevelConfig;
     #endregion
@@ -62,7 +86,8 @@ public class DangerZoneLevelManager : MonoBehaviour
     private List<ILevelSpawner> normalLevelsStrategies = new List<ILevelSpawner>();
 
     /// <summary>Counter for tracking level progression</summary>
-    [SerializeField] private int levelCount = 1;
+    [SerializeField]
+    private int levelCount = 1;
 
     #endregion
 
@@ -76,12 +101,18 @@ public class DangerZoneLevelManager : MonoBehaviour
     #region Properties
 
     /// <summary>Gets or sets the danger zone configuration</summary>
-    public DangerZoneConfig Config { get => config; set => config = value; }
-
-
+    public DangerZoneConfig Config
+    {
+        get => config;
+        set => config = value;
+    }
 
     List<ILevelSpawner> easylList = new List<ILevelSpawner> { new LargePlatformLevelSpawner() };
-    List<ILevelSpawner> normalList = new List<ILevelSpawner> { new DefaultPlatformLevelSpawner(), new DissolvePlatformLevelSpawner() };
+    List<ILevelSpawner> normalList = new List<ILevelSpawner>
+    {
+        new DefaultPlatformLevelSpawner(),
+        new DissolvePlatformLevelSpawner(),
+    };
 
     #region Unity Lifecycle
 
@@ -111,7 +142,6 @@ public class DangerZoneLevelManager : MonoBehaviour
             camera.stopRise();
         };
 
-
         LegacyEvents.GameEvents.onGameIsRestarted += StopAllCoroutines;
         LegacyEvents.GameEvents.onGameIsRestarted += StopCameraFollow;
     }
@@ -121,12 +151,9 @@ public class DangerZoneLevelManager : MonoBehaviour
     /// </summary>
     void OnDisable()
     {
-
         LegacyEvents.GameEvents.Portals.onPlayerEnterInGameShopPortal -= () =>
         {
-
             camera.stopRise();
-
         };
         LegacyEvents.GameEvents.onGameIsRestarted -= StopAllCoroutines;
         LegacyEvents.GameEvents.onGameIsRestarted -= StopCameraFollow;
@@ -207,12 +234,10 @@ public class DangerZoneLevelManager : MonoBehaviour
             case DangerZoneType.newPlatforms:
                 instantiateBoundaries(floorHeight.transform.position.y);
 
-
-
-
                 break;
         }
     }
+
     List<ILevelSpawner> ChooseSpawnerStrat(float level)
     {
         // Create container GameObjects for organization
@@ -229,13 +254,9 @@ public class DangerZoneLevelManager : MonoBehaviour
 
             default:
                 return null;
-
         }
-
     }
 
-
-    
     void instantiateBoundaries(float height)
     {
         var stratLevelSpawner = ChooseSpawnerStrat(levelCount);
@@ -247,25 +268,38 @@ public class DangerZoneLevelManager : MonoBehaviour
         float heightOffset = config.instantiateBoundariesConfig.heightOffset;
 
         float boundVerticalSizeOffset = config.instantiateBoundariesConfig.boundVerticalSizeOffset;
-        float adjustedBoundVerticalSize = config.instantiateBoundariesConfig.AdjustedBoundVerticalSize;
-        
+        float adjustedBoundVerticalSize = config
+            .instantiateBoundariesConfig
+            .AdjustedBoundVerticalSize;
+
         float boundInitHeight = config.instantiateBoundariesConfig.getBoundInitHeight(height);
-   
 
         // Instantiate three boundary segments vertically
-        GameObject bound1 = Instantiate(Config.boundarie.prefab, new Vector2(xNext, boundInitHeight), Quaternion.identity);
+        GameObject bound1 = Instantiate(
+            Config.boundarie.prefab,
+            new Vector2(xNext, boundInitHeight),
+            Quaternion.identity
+        );
         bound1.transform.name = "bound" + ((levelCount * 3) - 2);
         bound1.transform.SetParent(dangerZoneBoundaries.transform);
         stratLevelSpawner[Random.Range(0, stratLevelSpawner.Count)].instantiateEntities(bound1);
         boundaries.Add(bound1);
 
-        GameObject bound2 = Instantiate(Config.boundarie.prefab, new Vector2(xNext, boundInitHeight + adjustedBoundVerticalSize), Quaternion.identity);
+        GameObject bound2 = Instantiate(
+            Config.boundarie.prefab,
+            new Vector2(xNext, boundInitHeight + adjustedBoundVerticalSize),
+            Quaternion.identity
+        );
         bound2.transform.name = "bound" + ((levelCount * 3) - 1);
         bound2.transform.SetParent(dangerZoneBoundaries.transform);
         stratLevelSpawner[Random.Range(0, stratLevelSpawner.Count)].instantiateEntities(bound2);
         boundaries.Add(bound2);
 
-        GameObject bound3 = Instantiate(Config.boundarie.prefab, new Vector2(xNext, boundInitHeight + 2 * adjustedBoundVerticalSize), Quaternion.identity);
+        GameObject bound3 = Instantiate(
+            Config.boundarie.prefab,
+            new Vector2(xNext, boundInitHeight + 2 * adjustedBoundVerticalSize),
+            Quaternion.identity
+        );
         bound3.transform.name = "bound" + ((levelCount * 3));
         bound3.transform.SetParent(dangerZoneBoundaries.transform);
         stratLevelSpawner[Random.Range(0, stratLevelSpawner.Count)].instantiateEntities(bound3);
@@ -283,15 +317,19 @@ public class DangerZoneLevelManager : MonoBehaviour
         passThroughAction = () =>
         {
             boundariesComponent.OnPassThroughMiddle.RemoveListener(passThroughAction);
-            boundariesComponent.OnExitThroughMiddle.RemoveListener(removeInstantiateBoundariesListener);
-            instantiateBoundaries(bound3.transform.position.y + adjustedBoundVerticalSize / 2 );
+            boundariesComponent.OnExitThroughMiddle.RemoveListener(
+                removeInstantiateBoundariesListener
+            );
+            instantiateBoundaries(bound3.transform.position.y + adjustedBoundVerticalSize / 2);
         };
 
         // Clean up listeners when player exits the boundary
         removeInstantiateBoundariesListener = () =>
         {
             boundariesComponent.OnPassThroughMiddle.RemoveListener(passThroughAction);
-            boundariesComponent.OnExitThroughMiddle.RemoveListener(removeInstantiateBoundariesListener);
+            boundariesComponent.OnExitThroughMiddle.RemoveListener(
+                removeInstantiateBoundariesListener
+            );
         };
 
         boundariesComponent.OnPassThroughMiddle.AddListener(passThroughAction);
@@ -340,7 +378,7 @@ public class DangerZoneLevelManager : MonoBehaviour
         // Configuration for portal positioning
         const float minX = -180f;
         const float maxX = 180f;
-        const float minDist = 90f;  // Minimum distance from platform
+        const float minDist = 90f; // Minimum distance from platform
         const float maxDist = 140f; // Maximum distance from platform
         const float portalYOffset = 45f; // Height above platform
 
@@ -397,7 +435,11 @@ public class DangerZoneLevelManager : MonoBehaviour
         Vector2 portalPosition = new Vector2(candidate, randomPlatform.position.y + portalYOffset);
         Debug.Log($"Shop portal spawned at X: {candidate}");
 
-        GameObject portal = Instantiate(config.shopPortal.prefab, portalPosition, Quaternion.identity);
+        GameObject portal = Instantiate(
+            config.shopPortal.prefab,
+            portalPosition,
+            Quaternion.identity
+        );
         portal.SetActive(true);
         portal.transform.SetParent(bound.transform);
     }
@@ -429,12 +471,10 @@ public class DangerZoneLevelManager : MonoBehaviour
             bottom.velocity = 30;
             bottom.wayPoint = camera.Bottom;
 
-
-            lava.GetComponentInChildren<WayPointMovement>().MoveVariables = new List<WayPointMovement.MoveBehaviour> {center, bottom}.ToArray();
- 
+            lava.GetComponentInChildren<WayPointMovement>().MoveVariables =
+                new List<WayPointMovement.MoveBehaviour> { center, bottom }.ToArray();
         }
     }
-
 
     #endregion
 
@@ -452,7 +492,7 @@ public class DangerZoneLevelManager : MonoBehaviour
         cannons,
 
         /// <summary>New procedural platform generation with boundaries</summary>
-        newPlatforms
+        newPlatforms,
     }
 
     #endregion

@@ -26,10 +26,17 @@ public class KnockbackFeedBack : MonoBehaviour
 
     Coroutine resetCoroutine;
 
-    public UnityEvent OnBegin, OnDone;
-    [SerializeField] KnockbackFeedBackVariables knockbackConfig;
+    public UnityEvent OnBegin,
+        OnDone;
 
-    public float Delay { get => knockbackConfig.delay; set => knockbackConfig.delay = value; }
+    [SerializeField]
+    KnockbackFeedBackVariables knockbackConfig;
+
+    public float Delay
+    {
+        get => knockbackConfig.delay;
+        set => knockbackConfig.delay = value;
+    }
 
     void Start()
     {
@@ -37,17 +44,15 @@ public class KnockbackFeedBack : MonoBehaviour
         if (rb)
         {
             initGravity = rb.gravityScale;
-
         }
         thisFeedback = this;
-
     }
-
 
     public void triggerFeedback(Vector2 sender, Vector2 feedBackDirection)
     {
-        // PROBLEM: THE DIRECTION CLAMP IS NOT CONSIDERING THE SPIKE ROTATION, 
-        if (rb == null) return;
+        // PROBLEM: THE DIRECTION CLAMP IS NOT CONSIDERING THE SPIKE ROTATION,
+        if (rb == null)
+            return;
         StopAllCoroutines();
         OnBegin?.Invoke();
 
@@ -68,64 +73,71 @@ public class KnockbackFeedBack : MonoBehaviour
 
         horizontalForce = knockbackConfig.minHorizontalForce * Mathf.Sign(direction.x); // Add bias based on player position
 
-        float verticalForce = Mathf.Clamp(feedBackDirection.y * knockbackConfig.verticalStrength, -knockbackConfig.maxVerticalForce, knockbackConfig.maxVerticalForce);
+        float verticalForce = Mathf.Clamp(
+            feedBackDirection.y * knockbackConfig.verticalStrength,
+            -knockbackConfig.maxVerticalForce,
+            knockbackConfig.maxVerticalForce
+        );
 
         Vector2 forceVector = new Vector2(horizontalForce, verticalForce);
 
-        rb.velocity = Vector2.zero; // Reset velocity
+        rb.linearVelocity = Vector2.zero; // Reset velocity
         rb.AddForce(forceVector, ForceMode2D.Impulse);
         print("force vector: " + forceVector);
 
         resetCoroutine = StartCoroutine(ResetBody());
     }
- 
-    public void triggerFeedbackWithReference(Vector2 sender, Vector2 feedBackDirection, KnockbackFeedBack feedBack)
+
+    public void triggerFeedbackWithReference(
+        Vector2 sender,
+        Vector2 feedBackDirection,
+        KnockbackFeedBack feedBack
+    )
     {
         StopAllCoroutines();
         OnBegin?.Invoke();
         feedBack.OnBegin?.Invoke();
-
 
         // Adjust horizontal and vertical forces
         float horizontalForce = feedBack.knockbackConfig.horizontalStrength;
 
         // Ensure a minimum horizontal force when spike is mostly vertical
 
-        float verticalForce = Mathf.Clamp(feedBackDirection.y * feedBack.knockbackConfig.verticalStrength, -feedBack.knockbackConfig.maxVerticalForce, feedBack.knockbackConfig.maxVerticalForce);
+        float verticalForce = Mathf.Clamp(
+            feedBackDirection.y * feedBack.knockbackConfig.verticalStrength,
+            -feedBack.knockbackConfig.maxVerticalForce,
+            feedBack.knockbackConfig.maxVerticalForce
+        );
 
         Vector2 forceVector = new Vector2(horizontalForce, verticalForce);
 
-        rb.velocity = Vector2.zero; // Reset velocity
+        rb.linearVelocity = Vector2.zero; // Reset velocity
         rb.gravityScale = feedBack.knockbackConfig.gravityMultiplier;
         rb.AddForce(forceVector, ForceMode2D.Impulse);
         print("force vector: " + forceVector);
         resetCoroutine = StartCoroutine(ResetBody(feedBack));
     }
 
-
-
-
     IEnumerator ResetBody()
     {
         yield return new WaitForSeconds(knockbackConfig.delay);
 
-
         rb.gravityScale = initGravity;
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         OnDone?.Invoke();
     }
-
 
     IEnumerator ResetBody(KnockbackFeedBack feedBack)
     {
         yield return new WaitForSeconds(feedBack.knockbackConfig.delay);
 
         rb.gravityScale = initGravity;
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
 
         OnDone?.Invoke();
         feedBack.OnDone?.Invoke();
     }
+
     public void stopFeedBack()
     {
         if (resetCoroutine != null)
@@ -133,9 +145,6 @@ public class KnockbackFeedBack : MonoBehaviour
             StopAllCoroutines();
             rb.gravityScale = initGravity;
             OnDone?.Invoke();
-
         }
-
-
     }
 }

@@ -1,4 +1,3 @@
-
 using System.Collections;
 using System.Numerics;
 using JetBrains.Annotations;
@@ -10,31 +9,29 @@ using Vector3 = UnityEngine.Vector3;
 
 public class Utils : MonoBehaviour
 {
-
     public static Vector3 ScreenToWorld(Camera camera, Vector3 position)
     {
-        if (camera == null) return Vector3.zero;
+        if (camera == null)
+            return Vector3.zero;
         position.z = camera.nearClipPlane;
         return camera.ScreenToWorldPoint(position);
-
     }
+
     public static Vector3 RotateVector(float angle, Vector3 axis, Vector3 vector)
     {
         Quaternion rotation = Quaternion.AngleAxis(angle, axis);
         return rotation * vector;
     }
+
     public static void stopObject(GameObject g)
     {
         if (g.CompareTag("Player"))
         {
             PlayerScript p = g.GetComponent<PlayerScript>();
             p.stopDash();
-
         }
-        g.GetComponent<Rigidbody2D>().velocity = Vector3.zero;
-
+        g.GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
     }
-
 
     public static float getCurrentAnimationClipDuration(Animator anim)
     {
@@ -45,6 +42,7 @@ public class Utils : MonoBehaviour
         }
         return 0f;
     }
+
     public static float getAnimationClipDuration(Animator animator, string clipName)
     {
         if (animator == null || string.IsNullOrEmpty(clipName))
@@ -57,6 +55,7 @@ public class Utils : MonoBehaviour
         }
         return 0f;
     }
+
     public static float getAnimationClipDuration(Animator animator, int hash)
     {
         if (animator == null)
@@ -70,12 +69,10 @@ public class Utils : MonoBehaviour
         return 0f;
     }
 
-
     public static bool isVisible(Collider2D objCollider)
     {
         var cam = Camera.main;
         var planes = GeometryUtility.CalculateFrustumPlanes(cam);
-         
 
         if (GeometryUtility.TestPlanesAABB(planes, objCollider.bounds))
         {
@@ -84,11 +81,8 @@ public class Utils : MonoBehaviour
         else
         {
             return false;
-         }
-
+        }
     }
-
-
 
     public static int GetActiveChildCount(Transform t)
     {
@@ -98,17 +92,10 @@ public class Utils : MonoBehaviour
             if (t.GetChild(i).gameObject.activeInHierarchy)
             {
                 count++;
-
             }
         }
 
         //print(t.name+": "+count);
         return count;
     }
-
-
-
-
-
 }
-

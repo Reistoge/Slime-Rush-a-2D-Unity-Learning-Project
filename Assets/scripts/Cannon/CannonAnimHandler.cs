@@ -49,9 +49,6 @@ using UnityEngine;
 //             }
 //         }
 
-
-
-
 //     }
 //     public void hideObject()
 //     {

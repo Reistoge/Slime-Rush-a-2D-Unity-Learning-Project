@@ -4,14 +4,16 @@ using UnityEngine;
 
 public class SpikesAnimHandler : MonoBehaviour
 {
-    [SerializeField] Spikes spike;
-    
+    [SerializeField]
+    Spikes spike;
 
-
-    public void desactivateCollider(){
+    public void desactivateCollider()
+    {
         spike.desactivateCollider();
     }
-    public void activateCollider(){
+
+    public void activateCollider()
+    {
         spike.activateCollider();
     }
 }

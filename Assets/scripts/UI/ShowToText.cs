@@ -1,11 +1,9 @@
-
 using TMPro;
 using UnityEngine;
 
 public class ShowToText : MonoBehaviour
 {
     private TextMeshProUGUI text;
-
 
     // Start is called before the first frame update
 

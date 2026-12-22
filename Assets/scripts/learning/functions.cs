@@ -2,10 +2,9 @@ using UnityEngine;
 
 public class functions : MonoBehaviour
 {
-
     void Start()
     {
-        // you can debug.log this functions because it return something, this means that converts into something or into a value, 
+        // you can debug.log this functions because it return something, this means that converts into something or into a value,
         // if the function just execute code will not convert into something it will just do things
         calculateTwoNumbers();
         Debug.Log(compareThreeNumbers(3, 5, 2));
@@ -38,19 +37,15 @@ public class functions : MonoBehaviour
 
             // if you execute this function the code will execute but also the function will return the value of d-f*e
             // when it returns something, the function execute the code and returns something it converts into the thing that you wanna return.
-
-
-
         }
 
         bool compareThreeNumbers(float a, float b, float c)
         {
-            // function with parameters, this functions need variables after 
+            // function with parameters, this functions need variables after
             //  be executed this variables will be used inside of the function, you can put whatever variable you want
             // also the function with parameters can return anything (if you dont put void )
 
-
-            // i want a function that compare any three numbers and give/return me a true or false boolean  
+            // i want a function that compare any three numbers and give/return me a true or false boolean
             if (a + b < c)
             {
                 Debug.Log("GAME OVER");
@@ -60,15 +55,9 @@ public class functions : MonoBehaviour
             {
                 return false;
             }
-
-
         }
-
     }
 
     // Update is called once per frame
-    void Update()
-    {
-
-    }
+    void Update() { }
 }

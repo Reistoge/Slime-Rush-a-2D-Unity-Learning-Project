@@ -4,11 +4,16 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
-[CreateAssetMenu(fileName = "KnockbackFeedBackVariables", menuName = "ScriptableObjects/KnockbackFeedBackSO", order = 1)]
+[CreateAssetMenu(
+    fileName = "KnockbackFeedBackVariables",
+    menuName = "ScriptableObjects/KnockbackFeedBackSO",
+    order = 1
+)]
 public class KnockbackFeedBackVariables : ScriptableObject
 {
-    
-    public UnityEvent OnBegin, OnDone;
+    public UnityEvent OnBegin,
+        OnDone;
+
     [Header("Feedback Settings")]
     public float horizontalStrength = 10f;
     public float verticalStrength = 10f;

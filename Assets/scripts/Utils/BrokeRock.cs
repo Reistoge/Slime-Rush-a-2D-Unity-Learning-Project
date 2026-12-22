@@ -8,24 +8,32 @@ using UnityEngine.SceneManagement;
 
 public class BrokeRockScript : MonoBehaviour
 {
-    [SerializeField] BrokeRockFX rockEffects;
-    [SerializeField] ParticleSystem ps1;
-    [SerializeField] ParticleSystem ps2;
-    [SerializeField] ParticleSystem ps3;
-    [SerializeField] UnityEvent OnRockBroken;
-    [SerializeField] bool dashRequierement = true;
-    [SerializeField] bool requiereFinalCannon = true;
+    [SerializeField]
+    BrokeRockFX rockEffects;
 
+    [SerializeField]
+    ParticleSystem ps1;
 
+    [SerializeField]
+    ParticleSystem ps2;
 
+    [SerializeField]
+    ParticleSystem ps3;
+
+    [SerializeField]
+    UnityEvent OnRockBroken;
+
+    [SerializeField]
+    bool dashRequierement = true;
+
+    [SerializeField]
+    bool requiereFinalCannon = true;
 
     void Start()
     {
         //ps1.gameObject.SetActive(true);
         // ps2.gameObject.SetActive(true);
-
     }
-
 
     void OnTriggerEnter2D(Collider2D col)
     {
@@ -38,19 +46,20 @@ public class BrokeRockScript : MonoBehaviour
             }
             else if (requiereFinalCannon)
             {
-                if (col.GetComponent<PlayerScript>().IsDashing && GameManager.Instance.LastUsedBarrel && GameManager.Instance.LastUsedBarrel.GetComponent<Cannon>().IsFinal)
+                if (
+                    col.GetComponent<PlayerScript>().IsDashing
+                    && GameManager.Instance.LastUsedBarrel
+                    && GameManager.Instance.LastUsedBarrel.GetComponent<Cannon>().IsFinal
+                )
                 {
-
                     // Time.timeScale = 0.4f;
                     //ps1.gameObject.SetActive(false);
                     // ps2.gameObject.SetActive(false);
                     rockEffects.playDestroyAnim();
                     ps3.Play();
 
-                    if (SceneManager.GetActiveScene().name == "Tutorial") GameManager.Instance.loadSceneWithTransition("Menu,1");
-
-
-
+                    if (SceneManager.GetActiveScene().name == "Tutorial")
+                        GameManager.Instance.loadSceneWithTransition("Menu,1");
                 }
                 else
                 {
@@ -61,17 +70,6 @@ public class BrokeRockScript : MonoBehaviour
             {
                 Utils.stopObject(col.gameObject);
             }
-
-
-
         }
-
-
-
-
     }
-
-
-
-
 }

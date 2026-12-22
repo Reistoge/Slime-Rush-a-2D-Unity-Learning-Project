@@ -6,7 +6,8 @@ using UnityEngine;
 /// </summary>
 public class UIGameOver : MonoBehaviour
 {
-    [SerializeField] private GameObject gameOver;
+    [SerializeField]
+    private GameObject gameOver;
 
     private void OnEnable()
     {

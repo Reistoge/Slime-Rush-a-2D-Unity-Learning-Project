@@ -3,17 +3,24 @@ using UnityEngine;
 public class HeartContainer : MonoBehaviour
 {
     [Header("Heart Settings")]
-    [SerializeField] private GameObject heartPrefab;
-    [SerializeField] private GameObject blueHeartPrefab;
-    [SerializeField] private Transform heartInitialPosition;
-    [SerializeField] private float separationBetweenHearts = 32f;
+    [SerializeField]
+    private GameObject heartPrefab;
+
+    [SerializeField]
+    private GameObject blueHeartPrefab;
+
+    [SerializeField]
+    private Transform heartInitialPosition;
+
+    [SerializeField]
+    private float separationBetweenHearts = 32f;
 
     [Header("State")]
-    [SerializeField] private int totalHearts;
-    [SerializeField] private int brokenHearts;
+    [SerializeField]
+    private int totalHearts;
 
-
-
+    [SerializeField]
+    private int brokenHearts;
 
     private void OnEnable()
     {
@@ -43,10 +50,12 @@ public class HeartContainer : MonoBehaviour
 
     private void AddHeart(int amount)
     {
-        if (amount <= 0) return;
+        if (amount <= 0)
+            return;
 
         PlayerScript player = GameManager.Instance.PlayerInScene?.GetComponent<PlayerScript>();
-        if (player == null) return;
+        if (player == null)
+            return;
 
         // First, fix one broken heart if player has missing health
         bool hasFixedHeart = false;
@@ -63,7 +72,6 @@ public class HeartContainer : MonoBehaviour
             CreateBlueHeart(shouldBeBroken); // Create a new heart
             GameManager.Instance.getRuntimeData().playerHp++;
             GameManager.Instance.getRuntimeData().blueHearts++;
-
         }
     }
 
@@ -86,20 +94,28 @@ public class HeartContainer : MonoBehaviour
         Vector3 position = CalculateHeartPosition(); // Childs * separationBetweenHearts
         GameObject newHeart = Instantiate(heartPrefab, position, Quaternion.identity, transform);
         newHeart.name = "Heart "; // Name the heart for easier debugging
-        SetHeartState(newHeart.GetComponent<Animator>(), isBroken); // set the animator's bools to the broken state -> broke heart = true and fix heart = false 
+        SetHeartState(newHeart.GetComponent<Animator>(), isBroken); // set the animator's bools to the broken state -> broke heart = true and fix heart = false
 
-        if (isBroken) brokenHearts++;
+        if (isBroken)
+            brokenHearts++;
         totalHearts++;
         //GameManager.Instance.getRuntimeData().redHearts++;
     }
+
     private void CreateBlueHeart(bool isBroken)
     {
         Vector3 position = CalculateHeartPosition(); // Childs * separationBetweenHearts
-        GameObject newHeart = Instantiate(blueHeartPrefab, position, Quaternion.identity, transform);
+        GameObject newHeart = Instantiate(
+            blueHeartPrefab,
+            position,
+            Quaternion.identity,
+            transform
+        );
         newHeart.name = "BlueHeart "; // Name the heart for easier debugging
-        SetHeartState(newHeart.GetComponent<Animator>(), isBroken); // set the animator's bools to the broken state -> broke heart = true and fix heart = false 
+        SetHeartState(newHeart.GetComponent<Animator>(), isBroken); // set the animator's bools to the broken state -> broke heart = true and fix heart = false
 
-        if (isBroken) brokenHearts++;
+        if (isBroken)
+            brokenHearts++;
         totalHearts++;
         //GameManager.Instance.getRuntimeData().blueHearts++;
     }
@@ -114,7 +130,8 @@ public class HeartContainer : MonoBehaviour
 
     private void SetHeartState(Animator heartAnimator, bool isBroken)
     {
-        if (heartAnimator == null) return;
+        if (heartAnimator == null)
+            return;
 
         heartAnimator.SetBool("brokeHeart", isBroken);
         heartAnimator.SetBool("fixHeart", !isBroken);
@@ -122,15 +139,18 @@ public class HeartContainer : MonoBehaviour
 
     private void FixHearts(int amount)
     {
-        if (amount <= 0 || brokenHearts == 0) return;
+        if (amount <= 0 || brokenHearts == 0)
+            return;
 
         PlayerScript player = GameManager.Instance.PlayerInScene?.GetComponent<PlayerScript>();
-        if (player == null) return;
+        if (player == null)
+            return;
 
         int healedCount = 0;
         foreach (Transform child in transform)
         {
-            if (healedCount >= amount || healedCount >= brokenHearts) break;
+            if (healedCount >= amount || healedCount >= brokenHearts)
+                break;
 
             Animator heartAnimator = child.GetComponent<Animator>();
             if (heartAnimator != null && heartAnimator.GetBool("brokeHeart"))
@@ -138,18 +158,19 @@ public class HeartContainer : MonoBehaviour
                 SetHeartState(heartAnimator, false);
                 healedCount++;
                 brokenHearts--;
-
             }
         }
     }
 
     private void BreakHearts(int damage)
     {
-        if (damage <= 0) return;
+        if (damage <= 0)
+            return;
 
         for (int i = totalHearts - 1; i >= 0 && damage > 0; i--)
         {
-            if (i >= transform.childCount) continue;
+            if (i >= transform.childCount)
+                continue;
 
             Animator heartAnimator = transform.GetChild(i).GetComponent<Animator>();
             if (heartAnimator != null && !heartAnimator.GetBool("brokeHeart"))
@@ -157,7 +178,6 @@ public class HeartContainer : MonoBehaviour
                 SetHeartState(heartAnimator, true);
                 damage--;
                 brokenHearts++;
-
             }
         }
 
@@ -192,7 +212,8 @@ public class HeartContainer : MonoBehaviour
     private void LoadHeartsVertical()
     {
         PlayerScript player = GetPlayerReference();
-        if (player == null) return;
+        if (player == null)
+            return;
 
         int currentHp = GameManager.Instance.getRuntimeData().playerHp;
         int redHearts = GameManager.Instance.PlayerConfig.maxHp;
@@ -207,8 +228,6 @@ public class HeartContainer : MonoBehaviour
         }
         // print("Total Hearts: " + allHearts + ", Red Hearts: " + redHearts + ", Blue Hearts: " + blueHearts);
         // print("Current HP: " + currentHp + ", Blue Hearts Broken: " + blueHeartsBroken);
-
-
 
         // int heartCount = GameManager.Instance.getRuntimeData().playerMaxHp;
         // int hp = GameManager.Instance.getRuntimeData().playerHp;
@@ -227,10 +246,8 @@ public class HeartContainer : MonoBehaviour
         }
         for (int i = 0; i < blueHearts; i++)
         {
-            CreateBlueHeart(i >= (blueHearts-blueHeartsBroken)); // Create blue hearts for missing health
+            CreateBlueHeart(i >= (blueHearts - blueHeartsBroken)); // Create blue hearts for missing health
         }
-
-
     }
 
     private PlayerScript GetPlayerReference()

@@ -44,9 +44,9 @@ public class BuyItem : MonoBehaviour
         }
         else
         {
-             buyButton.interactable = true;
+            buyButton.interactable = true;
         }
-        
+
     }
     public void buyLoadedItem() // assign in the editor
     {

@@ -4,18 +4,13 @@ using UnityEngine;
 
 public class GamesEventsAudio : SoundSystem
 {
-     new void  OnEnable(){
-
+    new void OnEnable()
+    {
         base.OnEnable();
     }
 
-
-
-    void Update(){
-
+    void Update()
+    {
         // (function affected by multiple/unexpected Update calls).
-
     }
-
-
 }

@@ -6,14 +6,12 @@ public class GetIndexName : MonoBehaviour
 
     public void GetIndex()
     {
-        int clickObject = int.Parse(UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.name);
+        int clickObject = int.Parse(
+            UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.name
+        );
         // clickObject = int.Parse(clickObject); cant do this because clickobject is
         //
 
         GameManager.Instance.Char_Index = clickObject;
-
-
-
-
     }
 }

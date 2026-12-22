@@ -7,41 +7,50 @@ public class BreakablePlatformAnimHandler : MonoBehaviour
     // Start is called before the first frame update
     BreakablePlatform platform;
     Animator anim;
+
     void Start()
     {
         platform = GetComponentInParent<BreakablePlatform>();
-        anim= GetComponent<Animator>();
-
+        anim = GetComponent<Animator>();
     }
+
     public void isBroken()
     {
-        
         platform.setIsBroken(true);
     }
-    public void isRepaired(){
+
+    public void isRepaired()
+    {
         platform.setIsBroken(false);
     }
-     public void deactivatePlatformComponents(){
 
+    public void deactivatePlatformComponents()
+    {
         platform.deactivatePlatformComponents();
-     }
-     public void activatePlatformComponents(){
+    }
+
+    public void activatePlatformComponents()
+    {
         platform.activatePlatformComponents();
-     }
-     public void playIdle(){
-        GetComponent<Animator>().Play("Idle",-1,0);
-     }
-    public void playEntityAbove(){
+    }
+
+    public void playIdle()
+    {
+        GetComponent<Animator>().Play("Idle", -1, 0);
+    }
+
+    public void playEntityAbove()
+    {
         anim.Play("OnEntityAbove", -1, 0);
     }
-    public void playRepair (){
+
+    public void playRepair()
+    {
         anim.Play("RepairPlatformBreakeable", -1, 0f);
     }
-    public void playDestroyPlatform(){
+
+    public void playDestroyPlatform()
+    {
         anim.Play("DestroyPlatform", -1, 0);
     }
-
-
-
-
 }

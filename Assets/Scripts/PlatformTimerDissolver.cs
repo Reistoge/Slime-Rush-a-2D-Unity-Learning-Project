@@ -6,17 +6,25 @@ using UnityEngine;
 
 public class PlatformTimerDissolver : MonoBehaviour
 {
-    [SerializeField] DissolvePlatform dissolvePlatform;
-    [SerializeField] PlatformDissolverConfig config;
+    [SerializeField]
+    DissolvePlatform dissolvePlatform;
+
+    [SerializeField]
+    PlatformDissolverConfig config;
 
     Coroutine coroutine;
-    [SerializeField] float timeInvisible = 1;
-    [SerializeField] float timeVisible = 1;
- 
-    [Tooltip("true: the platform starts the dissolve behaviour when is instantiated \nfalse: the platform does not dissolves when is instantiated")] [SerializeField] bool onStart = true;
 
-   
-    
+    [SerializeField]
+    float timeInvisible = 1;
+
+    [SerializeField]
+    float timeVisible = 1;
+
+    [Tooltip(
+        "true: the platform starts the dissolve behaviour when is instantiated \nfalse: the platform does not dissolves when is instantiated"
+    )]
+    [SerializeField]
+    bool onStart = true;
 
     void OnEnable()
     {
@@ -24,13 +32,10 @@ public class PlatformTimerDissolver : MonoBehaviour
         // timeUnDissolved = config.timeUnDissolved;
         // onStart = config.onStart;
         // dissolvePlatform.dissolve();
-
-
-
     }
+
     IEnumerator Start()
     {
-
         if (onStart)
         {
             if (dissolvePlatform.StartDissolved)
@@ -43,9 +48,9 @@ public class PlatformTimerDissolver : MonoBehaviour
             startDissolvingBehaviour();
         }
     }
+
     IEnumerator dissolveCoroutine()
     {
-
         while (true)
         {
             if (config == null || dissolvePlatform == null)
@@ -63,26 +68,16 @@ public class PlatformTimerDissolver : MonoBehaviour
             dissolvePlatform.unDissolve();
             yield return new WaitForSeconds(dissolvePlatform.getUnDissolveAnimTime());
         }
-
-
     }
+
     public void startDissolvingBehaviour()
     {
         coroutine = StartCoroutine(dissolveCoroutine());
-
-
-
     }
+
     public void stopDissolve()
     {
         StopCoroutine(coroutine);
         dissolvePlatform.unDissolve();
-
-
     }
-
-
-
-
-
 }

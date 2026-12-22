@@ -10,8 +10,8 @@ public class Squish : MonoBehaviour
     {
         public Vector2 finalScale;
         public float duration;
-
     }
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.O))
@@ -20,13 +20,18 @@ public class Squish : MonoBehaviour
             squish();
         }
     }
-    [SerializeField] GameObject objectToSquish;
-    [SerializeField] ScaleLerp[] scalesToLerp;
-    [SerializeField] Coroutine squishCoroutine;
-     
 
+    [SerializeField]
+    GameObject objectToSquish;
+
+    [SerializeField]
+    ScaleLerp[] scalesToLerp;
+
+    [SerializeField]
+    Coroutine squishCoroutine;
 
     Queue<IEnumerator> coroutineQueue = new Queue<IEnumerator>();
+
     void createQueueLerpScale(ScaleLerp[] values)
     {
         IEnumerator coroutine = null;
@@ -36,9 +41,9 @@ public class Squish : MonoBehaviour
             coroutineQueue.Enqueue(coroutine);
         }
     }
+
     IEnumerator DequeCoroutines()
     {
-               
         if (objectToSquish.GetComponent<Animator>())
         {
             objectToSquish.GetComponent<Animator>().enabled = false;
@@ -48,39 +53,38 @@ public class Squish : MonoBehaviour
         while (coroutineQueue.Count > 0)
         {
             yield return coroutineQueue.Dequeue();
-
-
         }
         if (objectToSquish.GetComponent<Animator>())
         {
             objectToSquish.GetComponent<Animator>().enabled = true;
         }
-        
-        
-        squishCoroutine = null;
 
+        squishCoroutine = null;
     }
+
     public void squish()
     {
-
-        if (squishCoroutine == null) squishCoroutine = StartCoroutine(DequeCoroutines());
-
-
-    } 
-
+        if (squishCoroutine == null)
+            squishCoroutine = StartCoroutine(DequeCoroutines());
+    }
 
     private IEnumerator LerpScaleByAmount(Vector2 scaleIncrease, float lerpDuration)
     {
         // Store the starting scale and calculate the target scale
         Vector3 startScale = objectToSquish.transform.localScale;
-        Vector3 targetScale = startScale + new Vector3(scaleIncrease.x, scaleIncrease.y, startScale.z);
+        Vector3 targetScale =
+            startScale + new Vector3(scaleIncrease.x, scaleIncrease.y, startScale.z);
 
         // Lerp over time
         float elapsedTime = 0f;
 
         while (elapsedTime < lerpDuration)
         {
-            objectToSquish.transform.localScale = Vector3.Lerp(startScale, targetScale, elapsedTime / lerpDuration);
+            objectToSquish.transform.localScale = Vector3.Lerp(
+                startScale,
+                targetScale,
+                elapsedTime / lerpDuration
+            );
 
             elapsedTime += Time.deltaTime;
             yield return null; // Wait for the next frame
@@ -90,5 +94,4 @@ public class Squish : MonoBehaviour
         objectToSquish.transform.localScale = targetScale;
         // bubbleRepairRoutine = null;
     }
-
 }

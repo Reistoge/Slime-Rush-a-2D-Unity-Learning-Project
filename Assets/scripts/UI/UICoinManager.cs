@@ -6,28 +6,27 @@ using UnityEngine;
 
 public class UICoinManager : MonoBehaviour
 {
+    [SerializeField]
+    TextMeshProUGUI coinText;
 
+    [SerializeField]
+    Animator coinImage;
 
-    [SerializeField] TextMeshProUGUI coinText;
-    [SerializeField] Animator coinImage;
     private void OnEnable()
     {
-
-
         PlayerScript.OnPlayerInstantiated += initializeCoins;
         PlayerScript.OnPlayerGetCoin += UpdateCoinText;
     }
+
     private void OnDisable()
     {
-
         PlayerScript.OnPlayerGetCoin -= UpdateCoinText;
         PlayerScript.OnPlayerInstantiated -= initializeCoins;
     }
+
     public void UpdateCoinText(int value)
     {
-
         int currentCoin = GameManager.Instance.getPlayerCoins();
-
 
         // if the coins value is 1 add 1;
         // there could be a coin that value more;
@@ -37,13 +36,14 @@ public class UICoinManager : MonoBehaviour
         GameManager.Instance.setPlayerCoins(newValue);
 
         updateCoinText(oldValue, newValue);
-
     }
+
     void updateCoinText(int oldValue, int newValue)
     {
         // Start the coroutine to update the coin text with animation
         StartCoroutine(updateCoinTextCoroutine(oldValue, newValue));
     }
+
     IEnumerator updateCoinTextCoroutine(int oldValue, int newValue)
     {
         float waitTime = .01f; // Duration of the animation in seconds
@@ -70,6 +70,7 @@ public class UICoinManager : MonoBehaviour
 
         coinText.text = newValue.ToString() + " x";
     }
+
     public void initializeCoins()
     {
         coinImage.gameObject.SetActive(true);
@@ -78,8 +79,8 @@ public class UICoinManager : MonoBehaviour
         // if the coins value is 1 add 1;
         // there could be a coin that value more;
         coinText.text = currentCoin.ToString() + " x";
-
     }
+
     public void initializeCoins(PlayerScript player)
     {
         coinImage.gameObject.SetActive(true);
@@ -88,6 +89,5 @@ public class UICoinManager : MonoBehaviour
         // if the coins value is 1 add 1;
         // there could be a coin that value more;
         coinText.text = currentCoin.ToString() + " x";
-
     }
 }

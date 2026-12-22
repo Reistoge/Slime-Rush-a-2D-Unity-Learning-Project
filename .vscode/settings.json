@@ -56,7 +56,7 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Slime-Rush.sln",
+    "dotnet.defaultSolution": "Slime-Rush-a-2D-Unity-Learning-Project.slnx",
     "files.associations": {
         "cstdint": "cpp"
     }

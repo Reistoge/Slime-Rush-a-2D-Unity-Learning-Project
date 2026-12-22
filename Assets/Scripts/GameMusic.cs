@@ -13,13 +13,16 @@ public class GameMusic : SoundSystem
 
     [Header("Music Tracks")]
     [Tooltip("Audio clips to play during main gameplay")]
-    [SerializeField] private AudioClip[] mainGameClips;
+    [SerializeField]
+    private AudioClip[] mainGameClips;
 
     [Tooltip("Audio clips to play in the main menu")]
-    [SerializeField] private AudioClip[] mainMenuClips;
+    [SerializeField]
+    private AudioClip[] mainMenuClips;
 
     [Tooltip("Audio clips to play in the in-game shop")]
-    [SerializeField] private AudioClip[] inGameShopClips;
+    [SerializeField]
+    private AudioClip[] inGameShopClips;
 
     #endregion
 

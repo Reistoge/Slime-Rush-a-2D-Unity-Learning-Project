@@ -13,6 +13,7 @@ ScriptedImporter:
   assetBundleName: 
   assetBundleVariant: 
   script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
+  importerVersion: 3
   textureImporterSettings:
     alphaSource: 1
     mipMapMode: 0
@@ -47,7 +48,9 @@ ScriptedImporter:
     cubemapConvolution: 0
     seamlessCubemap: 0
     alphaIsTransparency: 1
+    spriteTessellationMethod: 0
     spriteTessellationDetail: -1
+    spriteGeometrySubdivision: 0
     textureType: 8
     textureShape: 1
     singleChannelComponent: 0
@@ -82,11 +85,14 @@ ScriptedImporter:
     defaultPivotSpace: 1
     defaultPivotAlignment: 0
     customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
     spritePadding: 0
     generateModelPrefab: 1
     generateAnimationClips: 1
     addSortingGroup: 1
     addShadowCasters: 0
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
   asepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
@@ -94,20 +100,22 @@ ScriptedImporter:
     defaultPivotSpace: 1
     defaultPivotAlignment: 0
     customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
     spritePadding: 0
     generateModelPrefab: 1
     generateAnimationClips: 1
     addSortingGroup: 1
     addShadowCasters: 0
-  importFileNodeState: 1
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
   platformSettingsDirtyTick: 638877988525957026
-  textureAssetName: 
   singleSpriteImportData:
   - name: 
     originalName: 
     pivot: {x: 0, y: 0}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 0
@@ -129,6 +137,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -149,6 +158,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 60
@@ -169,6 +179,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 116
@@ -189,6 +200,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 172
@@ -209,6 +221,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 228
@@ -229,6 +242,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 284
@@ -249,6 +263,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 340
@@ -269,6 +284,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 396
@@ -289,6 +305,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 452
@@ -309,6 +326,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -329,6 +347,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 60
@@ -349,6 +368,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 116
@@ -369,6 +389,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 172
@@ -389,6 +410,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 228
@@ -409,6 +431,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 284
@@ -429,6 +452,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 340
@@ -449,6 +473,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 396
@@ -469,6 +494,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 452
@@ -489,6 +515,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -509,6 +536,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 60
@@ -529,6 +557,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 116
@@ -549,6 +578,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 172
@@ -569,6 +599,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 228
@@ -589,6 +620,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 284
@@ -609,6 +641,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 340
@@ -629,6 +662,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 396
@@ -649,6 +683,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 452
@@ -669,6 +704,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -689,6 +725,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 60
@@ -709,6 +746,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 116
@@ -729,6 +767,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 172
@@ -749,6 +788,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 228
@@ -769,6 +809,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 284
@@ -789,6 +830,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 340
@@ -809,6 +851,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 396
@@ -829,6 +872,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 452
@@ -849,6 +893,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -869,6 +914,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 60
@@ -889,6 +935,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 116
@@ -909,6 +956,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 172
@@ -929,6 +977,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 228
@@ -949,6 +998,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 284
@@ -969,6 +1019,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 340
@@ -989,6 +1040,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 274
@@ -1009,6 +1061,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 174
@@ -1029,6 +1082,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 293
@@ -1049,6 +1103,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 308
@@ -1069,6 +1124,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 353
@@ -1089,6 +1145,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 451
@@ -1109,6 +1166,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 466
@@ -1129,6 +1187,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 481
@@ -1149,6 +1208,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 496
@@ -1169,6 +1229,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 368
@@ -1189,6 +1250,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 323
@@ -1209,6 +1271,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 338
@@ -1229,6 +1292,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -1249,6 +1313,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 291
@@ -1269,6 +1334,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 308
@@ -1289,6 +1355,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 325
@@ -1309,6 +1376,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 342
@@ -1329,6 +1397,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 359
@@ -1349,6 +1418,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 376
@@ -1369,6 +1439,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 393
@@ -1389,6 +1460,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 410
@@ -1409,6 +1481,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 427
@@ -1429,6 +1502,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 444
@@ -1449,6 +1523,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 461
@@ -1469,6 +1544,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 478
@@ -1489,6 +1565,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 495
@@ -1509,6 +1586,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 51
@@ -1529,6 +1607,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 68
@@ -1549,6 +1628,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 85
@@ -1569,6 +1649,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 102
@@ -1589,6 +1670,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 119
@@ -1609,6 +1691,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 136
@@ -1629,6 +1712,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 153
@@ -1649,6 +1733,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 170
@@ -1669,6 +1754,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 187
@@ -1689,6 +1775,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 204
@@ -1709,6 +1796,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 221
@@ -1729,6 +1817,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 238
@@ -1749,6 +1838,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 255
@@ -1769,6 +1859,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 272
@@ -1789,6 +1880,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 289
@@ -1809,6 +1901,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 306
@@ -1829,6 +1922,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 323
@@ -1849,6 +1943,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -1869,6 +1964,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 238
@@ -1889,6 +1985,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 191
@@ -1909,6 +2006,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 208
@@ -1929,6 +2027,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 259
@@ -1949,6 +2048,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 383
@@ -1969,6 +2069,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 400
@@ -1989,6 +2090,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 417
@@ -2009,6 +2111,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 434
@@ -2029,6 +2132,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 276
@@ -2049,6 +2153,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 225
@@ -2069,6 +2174,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 242
@@ -2089,6 +2195,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 256
@@ -2109,6 +2216,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 22
@@ -2129,6 +2237,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 40
@@ -2149,6 +2258,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 58
@@ -2169,6 +2279,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 76
@@ -2189,6 +2300,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 94
@@ -2209,6 +2321,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 112
@@ -2229,6 +2342,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 130
@@ -2249,6 +2363,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 148
@@ -2269,6 +2384,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 166
@@ -2289,6 +2405,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 184
@@ -2309,6 +2426,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 202
@@ -2329,6 +2447,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 220
@@ -2349,6 +2468,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 238
@@ -2369,6 +2489,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 256
@@ -2389,6 +2510,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 274
@@ -2409,6 +2531,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 292
@@ -2429,6 +2552,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 310
@@ -2449,6 +2573,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 328
@@ -2469,6 +2594,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 346
@@ -2489,6 +2615,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 364
@@ -2509,6 +2636,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 382
@@ -2529,6 +2657,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 400
@@ -2549,6 +2678,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 418
@@ -2569,6 +2699,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 436
@@ -2589,6 +2720,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 454
@@ -2609,6 +2741,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 472
@@ -2629,6 +2762,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 490
@@ -2649,6 +2783,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -2669,6 +2804,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 22
@@ -2689,6 +2825,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 40
@@ -2709,6 +2846,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 396
@@ -2729,6 +2867,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 452
@@ -2749,6 +2888,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -2769,6 +2909,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 60
@@ -2789,6 +2930,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 116
@@ -2809,6 +2951,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 172
@@ -2829,6 +2972,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 228
@@ -2849,6 +2993,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 284
@@ -2869,6 +3014,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 340
@@ -2889,6 +3035,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 396
@@ -2909,6 +3056,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 452
@@ -2929,6 +3077,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -2949,6 +3098,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 60
@@ -2969,6 +3119,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 116
@@ -2989,6 +3140,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 172
@@ -3009,6 +3161,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 228
@@ -3029,6 +3182,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 284
@@ -3049,6 +3203,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 340
@@ -3069,6 +3224,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 396
@@ -3089,6 +3245,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 452
@@ -3109,6 +3266,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 340
@@ -3129,6 +3287,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 357
@@ -3149,6 +3308,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 374
@@ -3169,6 +3329,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 391
@@ -3189,6 +3350,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 408
@@ -3209,6 +3371,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 425
@@ -3229,6 +3392,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 442
@@ -3249,6 +3413,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 459
@@ -3269,6 +3434,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 476
@@ -3289,6 +3455,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 493
@@ -3309,6 +3476,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
@@ -3329,6 +3497,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 21
@@ -3349,6 +3518,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 38
@@ -3369,6 +3539,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 55
@@ -3389,6 +3560,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 72
@@ -3409,6 +3581,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 89
@@ -3429,6 +3602,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 106
@@ -3449,6 +3623,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 123
@@ -3469,6 +3644,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 140
@@ -3489,6 +3665,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 157
@@ -3509,6 +3686,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 58
@@ -3529,6 +3707,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 76
@@ -3549,6 +3728,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 94
@@ -3569,6 +3749,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 112
@@ -3589,6 +3770,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 130
@@ -3609,6 +3791,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 148
@@ -3629,6 +3812,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 166
@@ -3649,6 +3833,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 184
@@ -3669,6 +3854,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 202
@@ -3689,6 +3875,7 @@ ScriptedImporter:
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 220
@@ -3705,9 +3892,15 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 220, y: 368}
   spriteSheetImportData: []
+  tileSetImportData: []
   asepriteLayers:
   - layerIndex: 0
-    guid: -1030214470
+    uuid:
+      value0: 3383613474
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: -911353822
     name: body
     layerFlags: 3
     layerType: 0
@@ -3715,6 +3908,7 @@ ScriptedImporter:
     cells:
     - name: body_Frame_0
       frameIndex: 0
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3723,6 +3917,7 @@ ScriptedImporter:
       spriteId: 8001e60da6428c14dae644209b48541c
     - name: body_Frame_1
       frameIndex: 1
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3731,6 +3926,7 @@ ScriptedImporter:
       spriteId: 0af5ac090e7523844a7f1e8909c20429
     - name: body_Frame_2
       frameIndex: 2
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3739,6 +3935,7 @@ ScriptedImporter:
       spriteId: 757990bfe22eec54985d30064e467dca
     - name: body_Frame_3
       frameIndex: 3
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3747,6 +3944,7 @@ ScriptedImporter:
       spriteId: c9f6e0e9fc0248946b36adfe09815d77
     - name: body_Frame_4
       frameIndex: 4
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3755,6 +3953,7 @@ ScriptedImporter:
       spriteId: aa064735cb419e440ab2e740a881914b
     - name: body_Frame_5
       frameIndex: 5
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3763,6 +3962,7 @@ ScriptedImporter:
       spriteId: 68bb3e7d52a82554f88cd2d232fe8482
     - name: body_Frame_6
       frameIndex: 6
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3771,6 +3971,7 @@ ScriptedImporter:
       spriteId: c58103b8e50fbe248ac3fd0988d8f0c0
     - name: body_Frame_7
       frameIndex: 7
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3779,6 +3980,7 @@ ScriptedImporter:
       spriteId: abbe8725a5dfdce42b95d65493a8fc17
     - name: body_Frame_8
       frameIndex: 8
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3787,6 +3989,7 @@ ScriptedImporter:
       spriteId: b83f2c1a3e2fbc04ca83bd1dab93b826
     - name: body_Frame_9
       frameIndex: 9
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3795,6 +3998,7 @@ ScriptedImporter:
       spriteId: f2a39d25775fb2646ad6699de190fa24
     - name: body_Frame_10
       frameIndex: 10
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3803,6 +4007,7 @@ ScriptedImporter:
       spriteId: 1d9df5f5b3683a34f8fdb6ff9122dbe2
     - name: body_Frame_11
       frameIndex: 11
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3811,6 +4016,7 @@ ScriptedImporter:
       spriteId: 99784c7671dd6f347b07cc7c3800d4eb
     - name: body_Frame_12
       frameIndex: 12
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3819,6 +4025,7 @@ ScriptedImporter:
       spriteId: 50f76c35080e4834e95cdf5072db97c4
     - name: body_Frame_13
       frameIndex: 13
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3827,6 +4034,7 @@ ScriptedImporter:
       spriteId: a1ddd1418dd94aa48aad6c1245f75e39
     - name: body_Frame_14
       frameIndex: 14
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3835,6 +4043,7 @@ ScriptedImporter:
       spriteId: 43d26554e3996a34fb9f3e862455fcf6
     - name: body_Frame_15
       frameIndex: 15
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3843,6 +4052,7 @@ ScriptedImporter:
       spriteId: 2be959efbff8f914a8d420b9938fa5da
     - name: body_Frame_16
       frameIndex: 16
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3851,6 +4061,7 @@ ScriptedImporter:
       spriteId: 1ebaa1b2bcc81ba42bd94c29350e13d1
     - name: body_Frame_17
       frameIndex: 17
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3859,6 +4070,7 @@ ScriptedImporter:
       spriteId: 4e1f89b1150e7ce4992ebec8f5ab1426
     - name: body_Frame_18
       frameIndex: 18
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3867,6 +4079,7 @@ ScriptedImporter:
       spriteId: 8376677e00526be41882468272130bb9
     - name: body_Frame_19
       frameIndex: 19
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3875,6 +4088,7 @@ ScriptedImporter:
       spriteId: 4282c7bfad7c342428aab1f7a532937d
     - name: body_Frame_20
       frameIndex: 20
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3883,6 +4097,7 @@ ScriptedImporter:
       spriteId: e9047879b4a759745bedc20fea782cdb
     - name: body_Frame_21
       frameIndex: 21
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3891,6 +4106,7 @@ ScriptedImporter:
       spriteId: 1f5a04132c33aed44afa0076a7e49f6f
     - name: body_Frame_22
       frameIndex: 22
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3899,6 +4115,7 @@ ScriptedImporter:
       spriteId: f15a814bbd014d845bc50d02575463be
     - name: body_Frame_23
       frameIndex: 23
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3907,6 +4124,7 @@ ScriptedImporter:
       spriteId: 073f2b3c2a1fa704d9de5d065d36bd76
     - name: body_Frame_24
       frameIndex: 24
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3915,6 +4133,7 @@ ScriptedImporter:
       spriteId: d8fb80e1b32880f4abc3be4972c6f017
     - name: body_Frame_25
       frameIndex: 25
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3923,6 +4142,7 @@ ScriptedImporter:
       spriteId: 9015847059eead642903d3851cb7d874
     - name: body_Frame_26
       frameIndex: 26
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3931,6 +4151,7 @@ ScriptedImporter:
       spriteId: 44cb051323296a948b99c42072fd326e
     - name: body_Frame_27
       frameIndex: 27
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3939,6 +4160,7 @@ ScriptedImporter:
       spriteId: 2e06c8575b9db1b449e416c2bb4d988c
     - name: body_Frame_28
       frameIndex: 28
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3947,6 +4169,7 @@ ScriptedImporter:
       spriteId: 9ae28eaa89fde484da19bdcf91db1e26
     - name: body_Frame_29
       frameIndex: 29
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3955,6 +4178,7 @@ ScriptedImporter:
       spriteId: fa2e2acb3a885f94683cc1d4498fc45d
     - name: body_Frame_30
       frameIndex: 30
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3963,6 +4187,7 @@ ScriptedImporter:
       spriteId: 814c0a831a7ebee42894839c14b9ac32
     - name: body_Frame_31
       frameIndex: 31
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3971,6 +4196,7 @@ ScriptedImporter:
       spriteId: a674af5ac94ce2f4bb71f0d4019af288
     - name: body_Frame_32
       frameIndex: 32
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3979,6 +4205,7 @@ ScriptedImporter:
       spriteId: 3afcaeec576b5224087f2ca54401f0bd
     - name: body_Frame_33
       frameIndex: 33
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3987,6 +4214,7 @@ ScriptedImporter:
       spriteId: 86be5139ac58566419ca5639cfe775c9
     - name: body_Frame_34
       frameIndex: 34
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -3995,6 +4223,7 @@ ScriptedImporter:
       spriteId: 543a15111addf80449bd9c5e799f8b4a
     - name: body_Frame_35
       frameIndex: 35
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4003,6 +4232,7 @@ ScriptedImporter:
       spriteId: 1cb1fd60d8d368a4291c0488e548d930
     - name: body_Frame_36
       frameIndex: 36
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4011,6 +4241,7 @@ ScriptedImporter:
       spriteId: 5745cada667719746b1b5589649a4bae
     - name: body_Frame_37
       frameIndex: 37
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4019,6 +4250,7 @@ ScriptedImporter:
       spriteId: cad36ad3e7c4253449b9cfb59a45d166
     - name: body_Frame_38
       frameIndex: 38
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4027,6 +4259,7 @@ ScriptedImporter:
       spriteId: 221f15ba27fc39548a86303f63710623
     - name: body_Frame_39
       frameIndex: 39
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4035,6 +4268,7 @@ ScriptedImporter:
       spriteId: 2cd42ecabb435a04ab7f750c7f10e94d
     - name: body_Frame_40
       frameIndex: 40
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4043,6 +4277,7 @@ ScriptedImporter:
       spriteId: 8fa35f14d06da5d468d2f8a6055cad05
     - name: body_Frame_41
       frameIndex: 41
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4051,6 +4286,7 @@ ScriptedImporter:
       spriteId: def55155368cbdd44a5afa085cb8c465
     - name: body_Frame_42
       frameIndex: 42
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4059,6 +4295,7 @@ ScriptedImporter:
       spriteId: f452b868acf895b4c95e6596cd19630b
     - name: body_Frame_43
       frameIndex: 43
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4067,6 +4304,7 @@ ScriptedImporter:
       spriteId: f54390cee225dc34fb1fd7328082f86b
     - name: body_Frame_44
       frameIndex: 44
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4075,6 +4313,7 @@ ScriptedImporter:
       spriteId: 277bbac92778ad7468f798333042b64c
     - name: body_Frame_45
       frameIndex: 45
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4083,6 +4322,7 @@ ScriptedImporter:
       spriteId: e61f579729a1157439321f8b7220314c
     - name: body_Frame_46
       frameIndex: 46
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4091,6 +4331,7 @@ ScriptedImporter:
       spriteId: c8b086b524534a441acc7c7862dd9e93
     - name: body_Frame_47
       frameIndex: 47
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4099,6 +4340,7 @@ ScriptedImporter:
       spriteId: 6a3e808d405ee284396dbd5a8a730f0a
     - name: body_Frame_48
       frameIndex: 48
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4107,6 +4349,7 @@ ScriptedImporter:
       spriteId: f3dc6358be022454eaf4dfc4bb641a63
     - name: body_Frame_49
       frameIndex: 49
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4115,6 +4358,7 @@ ScriptedImporter:
       spriteId: dd54313c9bda4474bbf8c191a7333d04
     - name: body_Frame_50
       frameIndex: 50
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4123,6 +4367,7 @@ ScriptedImporter:
       spriteId: d27e99ab1b517644ca47e1a604e75dfc
     - name: body_Frame_51
       frameIndex: 51
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4131,6 +4376,7 @@ ScriptedImporter:
       spriteId: dfd033f97bf0326449e5500c6a221d47
     - name: body_Frame_52
       frameIndex: 52
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4139,6 +4385,7 @@ ScriptedImporter:
       spriteId: 457b60f9194a08949b48f1ec42d1f758
     - name: body_Frame_53
       frameIndex: 53
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4147,6 +4394,7 @@ ScriptedImporter:
       spriteId: 21fd6639d76b78e4081b783b46534362
     - name: body_Frame_54
       frameIndex: 54
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4155,6 +4403,7 @@ ScriptedImporter:
       spriteId: 6c5765dff3fb69840bbe66e1d087e769
     - name: body_Frame_55
       frameIndex: 55
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4163,6 +4412,7 @@ ScriptedImporter:
       spriteId: 87c397f6dc74a7d468217ee70f0ab39a
     - name: body_Frame_56
       frameIndex: 56
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4171,6 +4421,7 @@ ScriptedImporter:
       spriteId: 1fcabdc4b662b70428b10772b93166d6
     - name: body_Frame_57
       frameIndex: 57
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4179,6 +4430,7 @@ ScriptedImporter:
       spriteId: 77e13913363f77941903577356d89a89
     - name: body_Frame_58
       frameIndex: 58
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4187,6 +4439,7 @@ ScriptedImporter:
       spriteId: 0eea10092cffaa74aa314991386734fa
     - name: body_Frame_59
       frameIndex: 59
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4195,6 +4448,7 @@ ScriptedImporter:
       spriteId: 8a45b19208c5139469049565a03831e5
     - name: body_Frame_60
       frameIndex: 60
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4203,6 +4457,7 @@ ScriptedImporter:
       spriteId: ce2c77daf67da704e97ff2af4c162892
     - name: body_Frame_61
       frameIndex: 61
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4211,6 +4466,7 @@ ScriptedImporter:
       spriteId: 3a03e031562f369439446eebbb86f292
     - name: body_Frame_62
       frameIndex: 62
+      additiveSortOrder: 0
       cellRect:
         x: 16
         y: 15
@@ -4218,9 +4474,16 @@ ScriptedImporter:
         height: 39
       spriteId: a1ab113deb60e7741b6fd0dd00445d86
     linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
     parentIndex: -1
   - layerIndex: 1
-    guid: -1649091663
+    uuid:
+      value0: 3706611312
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: -588355984
     name: leftEye
     layerFlags: 3
     layerType: 0
@@ -4228,6 +4491,7 @@ ScriptedImporter:
     cells:
     - name: leftEye_Frame_0
       frameIndex: 0
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4236,6 +4500,7 @@ ScriptedImporter:
       spriteId: 02ff8fc1b97f1994aa2b6d4b9432a514
     - name: leftEye_Frame_1
       frameIndex: 1
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4244,6 +4509,7 @@ ScriptedImporter:
       spriteId: d79fe6ba86e29c444a6a1aa6142a5dee
     - name: leftEye_Frame_2
       frameIndex: 2
+      additiveSortOrder: 0
       cellRect:
         x: 22
         y: 20
@@ -4252,6 +4518,7 @@ ScriptedImporter:
       spriteId: a8b049ea2ab0dac469447d3170296b3a
     - name: leftEye_Frame_3
       frameIndex: 3
+      additiveSortOrder: 0
       cellRect:
         x: 22
         y: 20
@@ -4260,6 +4527,7 @@ ScriptedImporter:
       spriteId: be2e69e3e2fa8b944aa81213c77ce525
     - name: leftEye_Frame_4
       frameIndex: 4
+      additiveSortOrder: 0
       cellRect:
         x: 22
         y: 20
@@ -4268,6 +4536,7 @@ ScriptedImporter:
       spriteId: 70f814c6818338a4e8db8d0f2a5d6707
     - name: leftEye_Frame_5
       frameIndex: 5
+      additiveSortOrder: 0
       cellRect:
         x: 22
         y: 21
@@ -4276,6 +4545,7 @@ ScriptedImporter:
       spriteId: ae55e579271527945ab86ba732d63bd1
     - name: leftEye_Frame_6
       frameIndex: 6
+      additiveSortOrder: 0
       cellRect:
         x: 22
         y: 21
@@ -4284,6 +4554,7 @@ ScriptedImporter:
       spriteId: 75ab343b952a0d2428de94d0af3b2c35
     - name: leftEye_Frame_7
       frameIndex: 7
+      additiveSortOrder: 0
       cellRect:
         x: 22
         y: 21
@@ -4292,6 +4563,7 @@ ScriptedImporter:
       spriteId: fb24690d17457ff48b8ec1ad42bdb96e
     - name: leftEye_Frame_8
       frameIndex: 8
+      additiveSortOrder: 0
       cellRect:
         x: 22
         y: 21
@@ -4300,6 +4572,7 @@ ScriptedImporter:
       spriteId: 0d1c647611b416142930b458128be01d
     - name: leftEye_Frame_9
       frameIndex: 9
+      additiveSortOrder: 0
       cellRect:
         x: 22
         y: 20
@@ -4308,6 +4581,7 @@ ScriptedImporter:
       spriteId: c8d344fa81e05694db18bdb6c2e8b7bb
     - name: leftEye_Frame_10
       frameIndex: 10
+      additiveSortOrder: 0
       cellRect:
         x: 22
         y: 20
@@ -4316,6 +4590,7 @@ ScriptedImporter:
       spriteId: 620996c677b45be47acbd1d73e0e1b22
     - name: leftEye_Frame_11
       frameIndex: 11
+      additiveSortOrder: 0
       cellRect:
         x: 22
         y: 20
@@ -4324,6 +4599,7 @@ ScriptedImporter:
       spriteId: a58bf95ce6060d14bbde1c035c4ffb73
     - name: leftEye_Frame_12
       frameIndex: 12
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4332,6 +4608,7 @@ ScriptedImporter:
       spriteId: 35959eca18137d243830087ab1835d9f
     - name: leftEye_Frame_13
       frameIndex: 13
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4340,6 +4617,7 @@ ScriptedImporter:
       spriteId: c99975772620e9a479e3213552582068
     - name: leftEye_Frame_14
       frameIndex: 14
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4348,6 +4626,7 @@ ScriptedImporter:
       spriteId: e951ad2038dc80242ad212a51cbf0a4a
     - name: leftEye_Frame_15
       frameIndex: 15
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4356,6 +4635,7 @@ ScriptedImporter:
       spriteId: 7b5f040bd9220a6438b2582e3114a306
     - name: leftEye_Frame_16
       frameIndex: 16
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4364,6 +4644,7 @@ ScriptedImporter:
       spriteId: f519c5e8bfafaf640b7e702e3e79584c
     - name: leftEye_Frame_17
       frameIndex: 17
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4372,6 +4653,7 @@ ScriptedImporter:
       spriteId: 78b2d37f49842fd44b8bcad94779e6cd
     - name: leftEye_Frame_18
       frameIndex: 18
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4380,6 +4662,7 @@ ScriptedImporter:
       spriteId: 436c13c49507ecf4f95dde8b760effa7
     - name: leftEye_Frame_19
       frameIndex: 19
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4388,6 +4671,7 @@ ScriptedImporter:
       spriteId: 97f9da2b1d4410c458709fb0fa29a56e
     - name: leftEye_Frame_20
       frameIndex: 20
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4396,6 +4680,7 @@ ScriptedImporter:
       spriteId: 780228628c3f94e47868d393199d6898
     - name: leftEye_Frame_21
       frameIndex: 21
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4404,6 +4689,7 @@ ScriptedImporter:
       spriteId: af28cee7cf2d4cd4fa9bbd9c8e3e941d
     - name: leftEye_Frame_22
       frameIndex: 22
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4412,6 +4698,7 @@ ScriptedImporter:
       spriteId: 0e57e521fad341247a29003d04a08058
     - name: leftEye_Frame_23
       frameIndex: 23
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4420,6 +4707,7 @@ ScriptedImporter:
       spriteId: 85873c2b68dfee849aba4ff5432015dd
     - name: leftEye_Frame_24
       frameIndex: 24
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4428,6 +4716,7 @@ ScriptedImporter:
       spriteId: 80a0eeb7bb81b0c4d916b8ea53dccd00
     - name: leftEye_Frame_25
       frameIndex: 25
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4436,6 +4725,7 @@ ScriptedImporter:
       spriteId: 32045c77690c7014da13f478ca7ec656
     - name: leftEye_Frame_26
       frameIndex: 26
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4444,6 +4734,7 @@ ScriptedImporter:
       spriteId: 57a042122d630be40a9eb5459dbea0c1
     - name: leftEye_Frame_27
       frameIndex: 27
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4452,6 +4743,7 @@ ScriptedImporter:
       spriteId: 116e168c40e23b84ea44225a7ff70d40
     - name: leftEye_Frame_28
       frameIndex: 28
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4460,6 +4752,7 @@ ScriptedImporter:
       spriteId: 6a86c4d9d12654c4cb339817ef4848d3
     - name: leftEye_Frame_29
       frameIndex: 29
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4468,6 +4761,7 @@ ScriptedImporter:
       spriteId: ba07f413a84b80d4d991717d6a78313f
     - name: leftEye_Frame_30
       frameIndex: 30
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4476,6 +4770,7 @@ ScriptedImporter:
       spriteId: 7b6cbcbe77bdda549b551951f99a0731
     - name: leftEye_Frame_31
       frameIndex: 31
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4484,6 +4779,7 @@ ScriptedImporter:
       spriteId: 95e8253d0a7684840b148b5a9d42bef7
     - name: leftEye_Frame_32
       frameIndex: 32
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4492,6 +4788,7 @@ ScriptedImporter:
       spriteId: 35747a61f16097b41a9689ea22de90b4
     - name: leftEye_Frame_33
       frameIndex: 33
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4500,6 +4797,7 @@ ScriptedImporter:
       spriteId: 4ca728a1534988740b656d441a19843d
     - name: leftEye_Frame_34
       frameIndex: 34
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4508,6 +4806,7 @@ ScriptedImporter:
       spriteId: 5b2f28d19f46c1e45b6f9fc6e0654509
     - name: leftEye_Frame_35
       frameIndex: 35
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4516,6 +4815,7 @@ ScriptedImporter:
       spriteId: 11d1222863ada7948be19b38ff587981
     - name: leftEye_Frame_36
       frameIndex: 36
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4524,6 +4824,7 @@ ScriptedImporter:
       spriteId: 51351dd9f1fc17a4f98aeef5707d2aca
     - name: leftEye_Frame_37
       frameIndex: 37
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4532,6 +4833,7 @@ ScriptedImporter:
       spriteId: 90fa78b962d398f499815a3c98a6b522
     - name: leftEye_Frame_38
       frameIndex: 38
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4540,6 +4842,7 @@ ScriptedImporter:
       spriteId: 3bfc73ec92338b94ca841a1a51959289
     - name: leftEye_Frame_39
       frameIndex: 39
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4548,6 +4851,7 @@ ScriptedImporter:
       spriteId: dfe76647529d45e4aa0b18551574c038
     - name: leftEye_Frame_40
       frameIndex: 40
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4556,6 +4860,7 @@ ScriptedImporter:
       spriteId: dea6d92601c637540a40f8abdd3f71d2
     - name: leftEye_Frame_41
       frameIndex: 41
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4564,6 +4869,7 @@ ScriptedImporter:
       spriteId: 4363e50c1566cfd43809ea3b3c71fbce
     - name: leftEye_Frame_42
       frameIndex: 42
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4572,6 +4878,7 @@ ScriptedImporter:
       spriteId: 9132a515652f0b84aab3298873b31865
     - name: leftEye_Frame_43
       frameIndex: 43
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4580,6 +4887,7 @@ ScriptedImporter:
       spriteId: a6e34dccbbf77ea498d462dc4fdbad1d
     - name: leftEye_Frame_44
       frameIndex: 44
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4588,6 +4896,7 @@ ScriptedImporter:
       spriteId: baf2451bebb259648b9a57f0b58d809c
     - name: leftEye_Frame_45
       frameIndex: 45
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4596,6 +4905,7 @@ ScriptedImporter:
       spriteId: 6a28f5b69e88dd249b05082c6aa161cc
     - name: leftEye_Frame_46
       frameIndex: 46
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4604,6 +4914,7 @@ ScriptedImporter:
       spriteId: 3e218ad118791e940ba2e5d7399111c2
     - name: leftEye_Frame_47
       frameIndex: 47
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4612,6 +4923,7 @@ ScriptedImporter:
       spriteId: c01d25d3582a24a409641275f0036a00
     - name: leftEye_Frame_48
       frameIndex: 48
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4620,6 +4932,7 @@ ScriptedImporter:
       spriteId: 167dd32cb381bd14196acd24b7d53ae1
     - name: leftEye_Frame_49
       frameIndex: 49
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4628,6 +4941,7 @@ ScriptedImporter:
       spriteId: 9a45c2b6064370a4a80605d648b37e32
     - name: leftEye_Frame_50
       frameIndex: 50
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4636,6 +4950,7 @@ ScriptedImporter:
       spriteId: 89bb5fe93c1a4664083c285317a356f6
     - name: leftEye_Frame_51
       frameIndex: 51
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4644,6 +4959,7 @@ ScriptedImporter:
       spriteId: c0f702354c7d7184f811a2927d4070b4
     - name: leftEye_Frame_52
       frameIndex: 52
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4652,6 +4968,7 @@ ScriptedImporter:
       spriteId: 3a9afd3e7601ceb4b84d65ab136d6eaa
     - name: leftEye_Frame_53
       frameIndex: 53
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4660,6 +4977,7 @@ ScriptedImporter:
       spriteId: d96df4977d8013d42b2dc4919b24bb5d
     - name: leftEye_Frame_54
       frameIndex: 54
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4668,6 +4986,7 @@ ScriptedImporter:
       spriteId: f7c71052accbb2c4a99cdad46aaec388
     - name: leftEye_Frame_55
       frameIndex: 55
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4676,6 +4995,7 @@ ScriptedImporter:
       spriteId: c28363ed90a4b744b9b11c9541b1cc8a
     - name: leftEye_Frame_56
       frameIndex: 56
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4684,6 +5004,7 @@ ScriptedImporter:
       spriteId: 22bd39146b25727479ec7e891aecc849
     - name: leftEye_Frame_57
       frameIndex: 57
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4692,6 +5013,7 @@ ScriptedImporter:
       spriteId: f022d3b48ae1ab64782d91677f10b20e
     - name: leftEye_Frame_58
       frameIndex: 58
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4700,6 +5022,7 @@ ScriptedImporter:
       spriteId: 03c948d3335eb494eb0b5d7cb2ba837d
     - name: leftEye_Frame_59
       frameIndex: 59
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4708,6 +5031,7 @@ ScriptedImporter:
       spriteId: 13c314b7d50b3f042bdb07110f01719a
     - name: leftEye_Frame_60
       frameIndex: 60
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4716,6 +5040,7 @@ ScriptedImporter:
       spriteId: 98ba61dc80d3bc4479bbb2ccecf4110a
     - name: leftEye_Frame_61
       frameIndex: 61
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4724,6 +5049,7 @@ ScriptedImporter:
       spriteId: 06b0967f4c029754d829bf66360eac81
     - name: leftEye_Frame_62
       frameIndex: 62
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 20
@@ -4731,9 +5057,16 @@ ScriptedImporter:
         height: 9
       spriteId: 0b4ce50bba556c3429e577f4035a8d25
     linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
     parentIndex: -1
   - layerIndex: 2
-    guid: 1346846239
+    uuid:
+      value0: 1474716369
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 1474716369
     name: rightEye
     layerFlags: 3
     layerType: 0
@@ -4741,6 +5074,7 @@ ScriptedImporter:
     cells:
     - name: rightEye_Frame_0
       frameIndex: 0
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4749,6 +5083,7 @@ ScriptedImporter:
       spriteId: 4b3ee8ad54580ac4db42e21de4922f21
     - name: rightEye_Frame_1
       frameIndex: 1
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4757,6 +5092,7 @@ ScriptedImporter:
       spriteId: 3d17263bb69111a419890c0cbb0cfe5b
     - name: rightEye_Frame_2
       frameIndex: 2
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4765,6 +5101,7 @@ ScriptedImporter:
       spriteId: a32bfde490a108b4fb27cf7a39e49179
     - name: rightEye_Frame_3
       frameIndex: 3
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4773,6 +5110,7 @@ ScriptedImporter:
       spriteId: b2708ca4e9c769149bd6dc7e7ca7210d
     - name: rightEye_Frame_4
       frameIndex: 4
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4781,6 +5119,7 @@ ScriptedImporter:
       spriteId: aa5cf79011114c2419ae859d2b03e7e4
     - name: rightEye_Frame_5
       frameIndex: 5
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 22
@@ -4789,6 +5128,7 @@ ScriptedImporter:
       spriteId: 24ab960e5ac6bd04ea82035be1a00337
     - name: rightEye_Frame_6
       frameIndex: 6
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 22
@@ -4797,6 +5137,7 @@ ScriptedImporter:
       spriteId: a1261ff43efd52041a39a622aecdd7f0
     - name: rightEye_Frame_7
       frameIndex: 7
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 22
@@ -4805,6 +5146,7 @@ ScriptedImporter:
       spriteId: 124b6d588ea86a6479a022b737d356ba
     - name: rightEye_Frame_8
       frameIndex: 8
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 22
@@ -4813,6 +5155,7 @@ ScriptedImporter:
       spriteId: 6ced36eedac691245bba24a7244f6e63
     - name: rightEye_Frame_9
       frameIndex: 9
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4821,6 +5164,7 @@ ScriptedImporter:
       spriteId: 43143716ef42c4944a9366656b60e4bf
     - name: rightEye_Frame_10
       frameIndex: 10
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4829,6 +5173,7 @@ ScriptedImporter:
       spriteId: 49002446cd313334e94ddd038fe08922
     - name: rightEye_Frame_11
       frameIndex: 11
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4837,6 +5182,7 @@ ScriptedImporter:
       spriteId: a899641d125be3f43aa5595bcaa57630
     - name: rightEye_Frame_12
       frameIndex: 12
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4845,6 +5191,7 @@ ScriptedImporter:
       spriteId: 659c2ff9c3a99034ab7afc35cb0b76ef
     - name: rightEye_Frame_13
       frameIndex: 13
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4853,6 +5200,7 @@ ScriptedImporter:
       spriteId: e9d8c0fb1d683d3458be9d07cbde9315
     - name: rightEye_Frame_14
       frameIndex: 14
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4861,6 +5209,7 @@ ScriptedImporter:
       spriteId: 723cf68517fe3294c979f05e2586ca3d
     - name: rightEye_Frame_15
       frameIndex: 15
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4869,6 +5218,7 @@ ScriptedImporter:
       spriteId: 68c1eb2d19b77af45a80f25e90732222
     - name: rightEye_Frame_16
       frameIndex: 16
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4877,6 +5227,7 @@ ScriptedImporter:
       spriteId: 1758ae1506efebf4985fb76d10266e44
     - name: rightEye_Frame_17
       frameIndex: 17
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4885,6 +5236,7 @@ ScriptedImporter:
       spriteId: 50644f853227da147b3184fb1fd9f442
     - name: rightEye_Frame_18
       frameIndex: 18
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4893,6 +5245,7 @@ ScriptedImporter:
       spriteId: 4be1e3c254a1c3140a9b1578fe3445cb
     - name: rightEye_Frame_19
       frameIndex: 19
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4901,6 +5254,7 @@ ScriptedImporter:
       spriteId: 8481c19e82a95d649bec71c22261cc1e
     - name: rightEye_Frame_20
       frameIndex: 20
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4909,6 +5263,7 @@ ScriptedImporter:
       spriteId: 34fba9a7100f8d341b568bfa5f25bb77
     - name: rightEye_Frame_21
       frameIndex: 21
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4917,6 +5272,7 @@ ScriptedImporter:
       spriteId: a137adde89db0724c990c6b0611f90bc
     - name: rightEye_Frame_22
       frameIndex: 22
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4925,6 +5281,7 @@ ScriptedImporter:
       spriteId: 09bfbf57d58b11a4a8bfc0d20368482b
     - name: rightEye_Frame_23
       frameIndex: 23
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4933,6 +5290,7 @@ ScriptedImporter:
       spriteId: c17a587b35a9d624d8b764ca8da2e46a
     - name: rightEye_Frame_24
       frameIndex: 24
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4941,6 +5299,7 @@ ScriptedImporter:
       spriteId: 49815603e18aed645a829a0f18c58ea6
     - name: rightEye_Frame_25
       frameIndex: 25
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4949,6 +5308,7 @@ ScriptedImporter:
       spriteId: e74bb87f995648348a10a2a2524b03d3
     - name: rightEye_Frame_26
       frameIndex: 26
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4957,6 +5317,7 @@ ScriptedImporter:
       spriteId: 01a5c58f198536448a710a626b8308e5
     - name: rightEye_Frame_27
       frameIndex: 27
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4965,6 +5326,7 @@ ScriptedImporter:
       spriteId: 4b3dbde76006bfc44a45cc486790f930
     - name: rightEye_Frame_28
       frameIndex: 28
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4973,6 +5335,7 @@ ScriptedImporter:
       spriteId: 263ab4a4306dec64fa592f52c78f30ec
     - name: rightEye_Frame_29
       frameIndex: 29
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4981,6 +5344,7 @@ ScriptedImporter:
       spriteId: 748bcb8cd7cb63847b0901325b5514c2
     - name: rightEye_Frame_30
       frameIndex: 30
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4989,6 +5353,7 @@ ScriptedImporter:
       spriteId: d36313638ece7764f90ea90878feffb8
     - name: rightEye_Frame_31
       frameIndex: 31
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -4997,6 +5362,7 @@ ScriptedImporter:
       spriteId: f8770b3f5474008408a696cc0cc10bc5
     - name: rightEye_Frame_32
       frameIndex: 32
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5005,6 +5371,7 @@ ScriptedImporter:
       spriteId: d9a93000b0df15a46a2cfb22e02d2419
     - name: rightEye_Frame_33
       frameIndex: 33
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5013,6 +5380,7 @@ ScriptedImporter:
       spriteId: 81209aa4573fe4544b9154880ee0fb63
     - name: rightEye_Frame_34
       frameIndex: 34
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5021,6 +5389,7 @@ ScriptedImporter:
       spriteId: ba745f89092bf1b45a61416a753e0516
     - name: rightEye_Frame_35
       frameIndex: 35
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5029,6 +5398,7 @@ ScriptedImporter:
       spriteId: fc47b92bd8f9d7e49b181a9bf43fbc23
     - name: rightEye_Frame_36
       frameIndex: 36
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5037,6 +5407,7 @@ ScriptedImporter:
       spriteId: 11da842402a73fa47ae93ccc13b130da
     - name: rightEye_Frame_37
       frameIndex: 37
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5045,6 +5416,7 @@ ScriptedImporter:
       spriteId: 9ff9c5fa403baca44bd7fe3f8a639dfa
     - name: rightEye_Frame_38
       frameIndex: 38
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5053,6 +5425,7 @@ ScriptedImporter:
       spriteId: a2fc3e1fef964414ba52cd3785a1cd79
     - name: rightEye_Frame_39
       frameIndex: 39
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5061,6 +5434,7 @@ ScriptedImporter:
       spriteId: 04ed911e5b04fe747b1e885a309428f4
     - name: rightEye_Frame_40
       frameIndex: 40
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5069,6 +5443,7 @@ ScriptedImporter:
       spriteId: 83e6ad729efb3fa4fa56a99eb1ceb570
     - name: rightEye_Frame_41
       frameIndex: 41
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5077,6 +5452,7 @@ ScriptedImporter:
       spriteId: f45d640a10f2ff44f8671094681f294e
     - name: rightEye_Frame_42
       frameIndex: 42
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5085,6 +5461,7 @@ ScriptedImporter:
       spriteId: 2677b520f20fe0942b4005a50266c430
     - name: rightEye_Frame_43
       frameIndex: 43
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5093,6 +5470,7 @@ ScriptedImporter:
       spriteId: 51666ad7b304aab4fa666961a6c10ffd
     - name: rightEye_Frame_44
       frameIndex: 44
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5101,6 +5479,7 @@ ScriptedImporter:
       spriteId: 8a8b61722ae03ed49b7785951d2c4eeb
     - name: rightEye_Frame_45
       frameIndex: 45
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5109,6 +5488,7 @@ ScriptedImporter:
       spriteId: 6d73389cdf3e60c42a223e309fab6ad3
     - name: rightEye_Frame_46
       frameIndex: 46
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5117,6 +5497,7 @@ ScriptedImporter:
       spriteId: 649623247482a784a8a11886c7b6e9c1
     - name: rightEye_Frame_47
       frameIndex: 47
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5125,6 +5506,7 @@ ScriptedImporter:
       spriteId: 57ba321e66ae7e8429e9fc204012866b
     - name: rightEye_Frame_48
       frameIndex: 48
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5133,6 +5515,7 @@ ScriptedImporter:
       spriteId: f319735d241832b4c86a026cd7746d31
     - name: rightEye_Frame_49
       frameIndex: 49
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5141,6 +5524,7 @@ ScriptedImporter:
       spriteId: 310b74d230451614b8a5039927b65f14
     - name: rightEye_Frame_50
       frameIndex: 50
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5149,6 +5533,7 @@ ScriptedImporter:
       spriteId: 9c53759d725dd3142bac96ce965e5b17
     - name: rightEye_Frame_51
       frameIndex: 51
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
@@ -5157,14 +5542,38 @@ ScriptedImporter:
       spriteId: e0b10577437820a4f8f50bfaeb4cc288
     - name: rightEye_Frame_52
       frameIndex: 52
+      additiveSortOrder: 0
       cellRect:
         x: 50
         y: 20
         width: 10
         height: 10
       spriteId: 41703ab4f1db52745996d51df39a7ddc
-    linkedCells: []
+    linkedCells:
+    - frameIndex: 53
+      linkedToFrame: 52
+    - frameIndex: 54
+      linkedToFrame: 52
+    - frameIndex: 55
+      linkedToFrame: 52
+    - frameIndex: 56
+      linkedToFrame: 52
+    - frameIndex: 57
+      linkedToFrame: 52
+    - frameIndex: 58
+      linkedToFrame: 52
+    - frameIndex: 59
+      linkedToFrame: 52
+    - frameIndex: 60
+      linkedToFrame: 52
+    - frameIndex: 61
+      linkedToFrame: 52
+    - frameIndex: 62
+      linkedToFrame: 52
+    tileCells: []
+    tileSetIndex: 0
     parentIndex: -1
+  tileSets: []
   platformSettings:
   - name: DefaultTexturePlatform
     overridden: 0
@@ -5226,6 +5635,7 @@ ScriptedImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     androidETC2FallbackOverride: 0
+  generatePhysicsShape: 0
   secondarySpriteTextures: []
-  spritePackingTag: 
+  previousTextureSize: {x: 512, y: 512}
   canvasSize: {x: 76, y: 76}

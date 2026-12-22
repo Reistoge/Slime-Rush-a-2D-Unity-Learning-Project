@@ -11,7 +11,8 @@ public class AppearEffect : MonoBehaviour
     #region Serialized Fields
 
     [Tooltip("Animator controlling the smoke effect animations")]
-    [SerializeField] private Animator animator;
+    [SerializeField]
+    private Animator animator;
 
     #endregion
 

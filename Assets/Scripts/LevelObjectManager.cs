@@ -15,21 +15,37 @@ public class LevelObjectManager : MonoBehaviour
 
     [Header("Primary Levels")]
     [Tooltip("Levels used at the start of the game")]
-    [SerializeField] private GameObject[] startLevels;
+    [SerializeField]
+    private GameObject[] startLevels;
+
     [Tooltip("Standard difficulty levels")]
-    [SerializeField] private GameObject[] normalLevels;
+    [SerializeField]
+    private GameObject[] normalLevels;
+
     [Tooltip("High difficulty levels")]
-    [SerializeField] private GameObject[] hardLevels;
+    [SerializeField]
+    private GameObject[] hardLevels;
+
     [Tooltip("Random backgrounds for visual variety")]
-    [SerializeField] private GameObject[] backgrounds;
+    [SerializeField]
+    private GameObject[] backgrounds;
 
     [Header("Danger Zone (Legacy)")]
     [Tooltip("Container for danger zone boundaries")]
-    [SerializeField] private GameObject dangerZoneBoundaries;
-    [SerializeField] private GameObject dangerZonePrefab;
-    [SerializeField] private GameObject Lava;
-    [SerializeField] private GameObject platform;
-    [SerializeField] private GameObject cannon;
+    [SerializeField]
+    private GameObject dangerZoneBoundaries;
+
+    [SerializeField]
+    private GameObject dangerZonePrefab;
+
+    [SerializeField]
+    private GameObject Lava;
+
+    [SerializeField]
+    private GameObject platform;
+
+    [SerializeField]
+    private GameObject cannon;
 
     #endregion
 
@@ -37,7 +53,7 @@ public class LevelObjectManager : MonoBehaviour
 
     /// <summary>Currently active level GameObject</summary>
     private GameObject currentLevel;
-    
+
     /// <summary>Currently active background GameObject</summary>
     private GameObject currentBg;
 
@@ -125,11 +141,10 @@ public class LevelObjectManager : MonoBehaviour
     {
         /// <summary>Platform-based danger zone</summary>
         platforms,
-        
+
         /// <summary>Cannon-based danger zone</summary>
-        cannons
+        cannons,
     }
 
     #endregion
 }
- 

@@ -5,39 +5,80 @@ using UnityEngine.TextCore.Text;
 
 public class ProjectileLauncher : MonoBehaviour
 {
-    [SerializeField] Transform launchPoint;
+    [SerializeField]
+    Transform launchPoint;
 
-    [SerializeField] LineRenderer lineRenderer;
-    [SerializeField] PlayerScript playerReference;
-    [SerializeField] int linePoints = 175;
-    [SerializeField] float timeIntervalInPoints = 0.01f;
-    [SerializeField] Vector2 offset;
-    [SerializeField] float drawTrajectoryWaitTime = 2f;
+    [SerializeField]
+    LineRenderer lineRenderer;
+
+    [SerializeField]
+    PlayerScript playerReference;
+
+    [SerializeField]
+    int linePoints = 175;
+
+    [SerializeField]
+    float timeIntervalInPoints = 0.01f;
+
+    [SerializeField]
+    Vector2 offset;
+
+    [SerializeField]
+    float drawTrajectoryWaitTime = 2f;
     float drawTrajectoryTimer = 0;
-    [SerializeField] float factor;
+
+    [SerializeField]
+    float factor;
 
     Color initialStartColor;
 
-    public PlayerScript PlayerReference { get => playerReference; set => playerReference = value; }
-    public LineRenderer LineRenderer { get => lineRenderer; set => lineRenderer = value; }
-    public float Factor { get => factor; set => factor = value; }
-    public int LinePoints { get => linePoints; set => linePoints = value; }
-    public Transform LaunchPoint { get => launchPoint; set => launchPoint = value; }
-    public Vector2 Offset { get => offset; set => offset = value; }
-    public float TimeIntervalInPoints { get => timeIntervalInPoints; set => timeIntervalInPoints = value; }
+    public PlayerScript PlayerReference
+    {
+        get => playerReference;
+        set => playerReference = value;
+    }
+    public LineRenderer LineRenderer
+    {
+        get => lineRenderer;
+        set => lineRenderer = value;
+    }
+    public float Factor
+    {
+        get => factor;
+        set => factor = value;
+    }
+    public int LinePoints
+    {
+        get => linePoints;
+        set => linePoints = value;
+    }
+    public Transform LaunchPoint
+    {
+        get => launchPoint;
+        set => launchPoint = value;
+    }
+    public Vector2 Offset
+    {
+        get => offset;
+        set => offset = value;
+    }
+    public float TimeIntervalInPoints
+    {
+        get => timeIntervalInPoints;
+        set => timeIntervalInPoints = value;
+    }
 
     void OnEnable()
     {
         // components needed when the player is instantiated (lamda function used).
         PlayerScript.OnPlayerInstantiated += initialize;
     }
+
     void OnDisable()
     {
-
         PlayerScript.OnPlayerInstantiated -= initialize;
-
-
     }
+
     void initialize(PlayerScript player)
     {
         if (LineRenderer != null)
@@ -47,11 +88,11 @@ public class ProjectileLauncher : MonoBehaviour
         this.PlayerReference = player;
         LaunchPoint = player.transform;
     }
+
     void Update()
     {
         if (LineRenderer != null && PlayerReference && PlayerReference.IsGrounded)
         {
-
             if (Input.GetMouseButton(0))
             {
                 drawTrajectoryTimer += Time.deltaTime;
@@ -60,11 +101,12 @@ public class ProjectileLauncher : MonoBehaviour
 
                 if (drawTrajectoryTimer >= drawTrajectoryWaitTime)
                 {
-                    LineRenderer.startColor = Color.Lerp(LineRenderer.startColor, initialStartColor, Time.deltaTime);
-
+                    LineRenderer.startColor = Color.Lerp(
+                        LineRenderer.startColor,
+                        initialStartColor,
+                        Time.deltaTime
+                    );
                 }
-
-
             }
             else
             {
@@ -74,7 +116,6 @@ public class ProjectileLauncher : MonoBehaviour
                 LineRenderer.enabled = false;
             }
         }
-
     }
 
     Vector2 calculateOnSwipeVector(Vector2 startPos, Vector2 endPos)
@@ -82,28 +123,38 @@ public class ProjectileLauncher : MonoBehaviour
         // startPos: first touch hold position .
         // endPos: a position hold in the screen.
         Vector3 originalVector = endPos - startPos; // A vector pointing along the x-axis
-                                                    // Define a quaternion (e.g., a 90-degree rotation around the y-axis)
+        // Define a quaternion (e.g., a 90-degree rotation around the y-axis)
         Quaternion rotation = Quaternion.Euler(0, 0, 180);
 
         // Rotate the vector using the swipe detection (yes, you can rotate a vector multiplying by a quaternion).
         Vector3 rotatedVector = (rotation * originalVector).normalized;
 
-        // clamp the vector axis 
-        float clampX = Mathf.Clamp(originalVector.magnitude / PlayerReference.JumpThreshold.x, PlayerReference.MinJumpForce, PlayerReference.MaxJumpForce);
-        float clampY = Mathf.Clamp(originalVector.magnitude / PlayerReference.JumpThreshold.y, PlayerReference.MinJumpForce, PlayerReference.MaxJumpForce);
+        // clamp the vector axis
+        float clampX = Mathf.Clamp(
+            originalVector.magnitude / PlayerReference.JumpThreshold.x,
+            PlayerReference.MinJumpForce,
+            PlayerReference.MaxJumpForce
+        );
+        float clampY = Mathf.Clamp(
+            originalVector.magnitude / PlayerReference.JumpThreshold.y,
+            PlayerReference.MinJumpForce,
+            PlayerReference.MaxJumpForce
+        );
 
-        Vector2 directionVector = new Vector2(rotatedVector.x * clampX, rotatedVector.y * clampY) * Camera.main.aspect;
+        Vector2 directionVector =
+            new Vector2(rotatedVector.x * clampX, rotatedVector.y * clampY) * Camera.main.aspect;
         return directionVector;
     }
 
     void drawTrajectory()
     {
-
         Vector2 origin = LaunchPoint.position;
         SwipeDetection swipe = InputManager.Instance.GetComponent<SwipeDetection>();
-        if (swipe == null) return;
+        if (swipe == null)
+            return;
         // the swipe vector represents the direct velocity vector apllied to the player.
-        Vector2 startVelocity = calculateOnSwipeVector(swipe.StartPosition, swipe.CurrentPosition) * Factor;
+        Vector2 startVelocity =
+            calculateOnSwipeVector(swipe.StartPosition, swipe.CurrentPosition) * Factor;
         LineRenderer.positionCount = linePoints;
         float time = 0;
         for (int i = 0; i < linePoints; i++)
@@ -117,9 +168,7 @@ public class ProjectileLauncher : MonoBehaviour
             time += TimeIntervalInPoints;
         }
     }
-
 }
-
 
 #if UNITY_EDITOR
 [CustomEditor(typeof(ProjectileLauncher)), CanEditMultipleObjects]
@@ -166,7 +215,10 @@ public class ProjectileLauncherEditor : Editor
         if (isDrawingTrajectory)
         {
             EditorGUILayout.Space();
-            EditorGUILayout.HelpBox("Trajectory is being drawn. Adjust start/end positions and click 'Draw Trajectory' to update.", MessageType.Info);
+            EditorGUILayout.HelpBox(
+                "Trajectory is being drawn. Adjust start/end positions and click 'Draw Trajectory' to update.",
+                MessageType.Info
+            );
 
             Vector2 swipeVector = editorEndPos - editorStartPos;
             EditorGUILayout.LabelField($"Swipe Distance: {swipeVector.magnitude:F2}");
@@ -178,13 +230,21 @@ public class ProjectileLauncherEditor : Editor
     {
         if (launcher.PlayerReference == null)
         {
-            EditorUtility.DisplayDialog("Missing Reference", "Assign a PlayerScript reference to use this feature.", "OK");
+            EditorUtility.DisplayDialog(
+                "Missing Reference",
+                "Assign a PlayerScript reference to use this feature.",
+                "OK"
+            );
             return;
         }
 
         if (launcher.LineRenderer == null)
         {
-            EditorUtility.DisplayDialog("Missing Component", "Assign a LineRenderer reference to use this feature.", "OK");
+            EditorUtility.DisplayDialog(
+                "Missing Component",
+                "Assign a LineRenderer reference to use this feature.",
+                "OK"
+            );
             return;
         }
 
@@ -194,7 +254,10 @@ public class ProjectileLauncherEditor : Editor
 
         // Draw the trajectory
         launcher.LineRenderer.positionCount = launcher.LinePoints;
-        Vector2 origin = launcher.LaunchPoint != null ? launcher.LaunchPoint.position : launcher.transform.position;
+        Vector2 origin =
+            launcher.LaunchPoint != null
+                ? launcher.LaunchPoint.position
+                : launcher.transform.position;
 
         float time = 0;
         for (int i = 0; i < launcher.LinePoints; i++)
@@ -212,17 +275,27 @@ public class ProjectileLauncherEditor : Editor
         EditorUtility.SetDirty(launcher.LineRenderer);
     }
 
-    private Vector2 CalculateEditorVelocity(ProjectileLauncher launcher, Vector2 startPos, Vector2 endPos)
+    private Vector2 CalculateEditorVelocity(
+        ProjectileLauncher launcher,
+        Vector2 startPos,
+        Vector2 endPos
+    )
     {
         // Copy the exact logic from calculateOnSwipeVector
         Vector3 originalVector = endPos - startPos;
         Quaternion rotation = Quaternion.Euler(0, 0, 180);
         Vector3 rotatedVector = (rotation * originalVector).normalized;
 
-        float clampX = Mathf.Clamp(originalVector.magnitude / launcher.PlayerReference.JumpThreshold.x,
-            launcher.PlayerReference.MinJumpForce, launcher.PlayerReference.MaxJumpForce);
-        float clampY = Mathf.Clamp(originalVector.magnitude / launcher.PlayerReference.JumpThreshold.y,
-            launcher.PlayerReference.MinJumpForce, launcher.PlayerReference.MaxJumpForce);
+        float clampX = Mathf.Clamp(
+            originalVector.magnitude / launcher.PlayerReference.JumpThreshold.x,
+            launcher.PlayerReference.MinJumpForce,
+            launcher.PlayerReference.MaxJumpForce
+        );
+        float clampY = Mathf.Clamp(
+            originalVector.magnitude / launcher.PlayerReference.JumpThreshold.y,
+            launcher.PlayerReference.MinJumpForce,
+            launcher.PlayerReference.MaxJumpForce
+        );
 
         Vector2 directionVector = new Vector2(rotatedVector.x * clampX, rotatedVector.y * clampY);
 
@@ -239,6 +312,7 @@ public class ProjectileLauncherEditor : Editor
 
         return directionVector;
     }
+
     private Vector2 CalculateTrajectoryPoint(Vector2 velocity, float time, Vector2 offset)
     {
         // Physics formula: s = ut + (1/2)at²
@@ -292,4 +366,3 @@ public class ProjectileLauncherEditor : Editor
     }
 }
 #endif
-

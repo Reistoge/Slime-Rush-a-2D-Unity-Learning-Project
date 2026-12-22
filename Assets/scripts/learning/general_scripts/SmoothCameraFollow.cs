@@ -20,13 +20,13 @@ public class SmoothCameraFollow : MonoBehaviour
     {
         // Smoothly follow the player
         Vector3 desiredPosition = player.position + offset;
-        
+
         Vector3 smoothedPosition = Vector2.Lerp(transform.position, desiredPosition, smoothSpeed);
-        smoothedPosition.z=-10f;
+        smoothedPosition.z = -10f;
         transform.position = smoothedPosition;
 
         // Zoom in and out based on player's speed
-        float playerSpeed = player.GetComponent<Rigidbody2D>().velocity.magnitude;
+        float playerSpeed = player.GetComponent<Rigidbody2D>().linearVelocity.magnitude;
         float desiredZoom = Mathf.Lerp(maxZoom, minZoom, playerSpeed / zoomSpeed);
         cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, desiredZoom, Time.deltaTime);
     }

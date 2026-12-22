@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
- 
+
 interface ILevelSpawner
 {
     void instantiateEntities(GameObject bound);

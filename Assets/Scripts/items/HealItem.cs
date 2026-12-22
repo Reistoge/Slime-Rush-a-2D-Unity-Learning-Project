@@ -2,19 +2,29 @@ using UnityEngine;
 
 public class HealItem : MonoBehaviour
 {
-    [SerializeField] private int healAmount = 1;
-    [SerializeField] private bool isPermanent = false;
-    [SerializeField] private HealStrategy healStrategy = HealStrategy.Heal;
+    [SerializeField]
+    private int healAmount = 1;
+
+    [SerializeField]
+    private bool isPermanent = false;
+
+    [SerializeField]
+    private HealStrategy healStrategy = HealStrategy.Heal;
     private readonly int spawnHash = Animator.StringToHash("spawn");
     private readonly int idleHash = Animator.StringToHash("idle");
-    [SerializeField] Animator animator;
+
+    [SerializeField]
+    Animator animator;
+
     void OnEnable()
     {
-        animator.Play(spawnHash, -1, 0);        
+        animator.Play(spawnHash, -1, 0);
     }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!collision.CompareTag("Player")) return;
+        if (!collision.CompareTag("Player"))
+            return;
 
         PlayerScript player = collision.GetComponent<PlayerScript>();
         if (player != null)
@@ -43,6 +53,6 @@ public class HealItem : MonoBehaviour
     private enum HealStrategy
     {
         Heal,
-        AddHeart
+        AddHeart,
     }
 }

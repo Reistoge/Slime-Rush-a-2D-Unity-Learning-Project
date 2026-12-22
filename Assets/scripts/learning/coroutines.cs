@@ -9,15 +9,14 @@ public class coroutines : MonoBehaviour
         StartCoroutine("message");
         //StopCoroutine("message");
         //StopAllCoroutines();
-
     }
+
     int bruh(int a, int b)
     {
         int sum = a + b;
         return sum;
-
-
     }
+
     IEnumerator message()
     {
         Debug.Log("This is a coroutine examples");
@@ -30,16 +29,8 @@ public class coroutines : MonoBehaviour
         Debug.Log("The sum of two numbers is " + bruh(2, 4));
         yield return new WaitForSeconds(4);
         Debug.Log("what numbers do you think they are?");
-
-
-
-
     }
-
 
     // Update is called once per frame
-    void Update()
-    {
-
-    }
+    void Update() { }
 }

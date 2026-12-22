@@ -4,13 +4,19 @@ using UnityEngine;
 
 public class Lava : MonoBehaviour, IEnemyBehaviour
 {
-    [SerializeField] KnockbackFeedBack feedBack;
-    [SerializeField] int lavaDamage = 1;
+    [SerializeField]
+    KnockbackFeedBack feedBack;
+
+    [SerializeField]
+    int lavaDamage = 1;
 
     // add different movement.
 
-    public int Damage { get => lavaDamage; set => lavaDamage = value; }
-
+    public int Damage
+    {
+        get => lavaDamage;
+        set => lavaDamage = value;
+    }
 
     void OnTriggerEnter2D(Collider2D collision)
     {
@@ -18,20 +24,22 @@ public class Lava : MonoBehaviour, IEnemyBehaviour
         // pushObject(collision.gameObject);
         dealDamage(collision.gameObject);
     }
+
     void OnTriggerStay2D(Collider2D collision)
     {
         pushObject(collision.gameObject);
-     }
+    }
+
     public void dealDamage(GameObject o)
     {
-        // do this 
+        // do this
         if (o.TryGetComponent<IDamageable>(out IDamageable damageable) && damageable.CanTakeDamage)
         {
             // lava deals damage only when tha player is damaged
             damageable.takeDamage(lavaDamage);
         }
-
     }
+
     public void pushObject(GameObject o)
     {
         if (o.CompareTag("Player"))
@@ -39,6 +47,7 @@ public class Lava : MonoBehaviour, IEnemyBehaviour
             pushPlayer(o);
         }
     }
+
     public void pushPlayer(GameObject o)
     {
         if (o.TryGetComponent<KnockbackFeedBack>(out KnockbackFeedBack knocback))
@@ -52,10 +61,9 @@ public class Lava : MonoBehaviour, IEnemyBehaviour
             // default object push feedback
             knocback.triggerFeedbackWithReference(knockbackSource, shootDirection, feedBack);
 
-            print($"Knockback applied: Direction = {shootDirection}, Source = {knockbackSource}, Object = {knocback.name}");
+            print(
+                $"Knockback applied: Direction = {shootDirection}, Source = {knockbackSource}, Object = {knocback.name}"
+            );
         }
     }
-
-
-
 }

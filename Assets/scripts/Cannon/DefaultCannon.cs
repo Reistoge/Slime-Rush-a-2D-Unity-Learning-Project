@@ -9,8 +9,6 @@ public class DefaultCannon : Cannon
     bool isCharging;
     protected Queue<IEnumerator> coroutineQueue = new Queue<IEnumerator>();
 
-
-
     protected void createQueueRotateAngle(RotationBehaviour[] values)
     {
         IEnumerator coroutine = null;
@@ -20,25 +18,26 @@ public class DefaultCannon : Cannon
             if (!isInterruptible)
             {
                 coroutine = rotateToAngle(v.Angles, v.Velocity, v.dashForce);
-
             }
             else
             {
                 coroutine = rotateToAngleInterruptible(v.Angles, v.Velocity, v.dashForce);
-                
             }
             coroutineQueue.Enqueue(coroutine);
         }
     }
 
-    protected IEnumerator DequeueCoroutines(Queue<IEnumerator> CoroutineQueue, float delay, RotationBehaviour[] values)
+    protected IEnumerator DequeueCoroutines(
+        Queue<IEnumerator> CoroutineQueue,
+        float delay,
+        RotationBehaviour[] values
+    )
     {
         // this is to
         coroutineQueue.Clear();
         createQueueRotateAngle(RotationVariables);
         while (coroutineQueue.Count > 0)
         {
-
             yield return new WaitForSeconds(0.1f + delay);
 
             yield return coroutineQueue.Dequeue();
@@ -47,25 +46,31 @@ public class DefaultCannon : Cannon
             {
                 createQueueRotateAngle(values);
             }
-
-
         }
         showArrow();
-
-
     }
+
     [Serializable]
     public class RotationBehaviour
     {
-        [SerializeField] public float Angles;
-        [SerializeField] public float Velocity;
-        [SerializeField] public float dashForce;
+        [SerializeField]
+        public float Angles;
+
+        [SerializeField]
+        public float Velocity;
+
+        [SerializeField]
+        public float dashForce;
     }
 
+    [SerializeField]
+    protected RotationBehaviour[] rotationVariables;
 
-    [SerializeField] protected RotationBehaviour[] rotationVariables;
-    [SerializeField] protected bool alwaysRotate;
-    [SerializeField] bool isInterruptible=false;
+    [SerializeField]
+    protected bool alwaysRotate;
+
+    [SerializeField]
+    bool isInterruptible = false;
     IEnumerator RotateCannon;
     IEnumerator rotateInit;
 
@@ -76,13 +81,14 @@ public class DefaultCannon : Cannon
         base.Start();
         createQueueRotateAngle(RotationVariables);
         initRot = transform.rotation.eulerAngles.z;
-
     }
+
     new void OnEnable()
     {
         base.OnEnable();
         InputManager.OnTouchCenter += chargeAndShoot;
     }
+
     new void OnDisable()
     {
         base.OnDisable();
@@ -101,26 +107,27 @@ public class DefaultCannon : Cannon
             sprite.flipX = false;
         }
         //
-
-
-
     }
+
     public void switchCharging()
     {
         isCharging = !isCharging;
-
     }
+
     public void chargeAndShoot()
     {
-
-
         if (canShoot && inBarrel)
         {
-
             insideCannonAction();
-            gameObject.GetComponent<Animator>().SetFloat("chargeSpeed", gameObject.GetComponent<Animator>().GetFloat("chargeSpeed") * chargeMultiplier);
+            gameObject
+                .GetComponent<Animator>()
+                .SetFloat(
+                    "chargeSpeed",
+                    gameObject.GetComponent<Animator>().GetFloat("chargeSpeed") * chargeMultiplier
+                );
         }
     }
+
     public void shootListener()
     {
         if (Input.GetKeyUp(KeyCode.Space) && inBarrel)
@@ -128,13 +135,8 @@ public class DefaultCannon : Cannon
             //needed for precise input
             // ActionButton.onPressActionButton = false;
 
-
             chargeAndShoot();
-
-
-
         }
-
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -149,12 +151,8 @@ public class DefaultCannon : Cannon
             RotateCannon = DequeueCoroutines(coroutineQueue, rotDelay, RotationVariables);
             StartCoroutine(RotateCannon);
             enterInsideCannon(collision);
-
-
         }
-
     }
-
 
     private void OnTriggerExit2D(Collider2D collision)
     {
@@ -164,24 +162,18 @@ public class DefaultCannon : Cannon
             if (RotateCannon != null)
             {
                 StopCoroutine(RotateCannon);
-
             }
             createQueueRotateAngle(RotationVariables);
             Invoke("rotateToInitialRotation", 0.5f);
-
         }
         // print("out " + collision.name);
     }
 
     public void rotateToInitialRotation()
     {
-
-
         rotateInit = rotateToAngle(initRot, 360);
 
         StartCoroutine(rotateInit);
-
-
     }
 
     private void OnTriggerStay2D(Collider2D collision)
@@ -193,11 +185,19 @@ public class DefaultCannon : Cannon
             string components = transform.up.ToString();
             // GameManager.instance.TransformUpVectorChars = components;
             collision.gameObject.GetComponent<Transform>().rotation = transform.rotation;
-
         }
 
         // pensar en un sistema automatizado de niveles.
     }
-    public RotationBehaviour[] RotationVariables { get => rotationVariables; set => rotationVariables = value; }
-    public bool AlwaysRotate { get => alwaysRotate; set => alwaysRotate = value; }
+
+    public RotationBehaviour[] RotationVariables
+    {
+        get => rotationVariables;
+        set => rotationVariables = value;
+    }
+    public bool AlwaysRotate
+    {
+        get => alwaysRotate;
+        set => alwaysRotate = value;
+    }
 }

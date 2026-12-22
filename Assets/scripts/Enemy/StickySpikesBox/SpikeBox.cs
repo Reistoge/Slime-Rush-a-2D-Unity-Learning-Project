@@ -41,7 +41,8 @@ public class SpikeBox : MonoBehaviour, IDamageable, IEnemyBehaviour, ILootable
 
     public void takeDamage(int d)
     {
-        if(attackable == false){
+        if (attackable == false)
+        {
             return;
         }
         hp -= d;
@@ -73,34 +74,36 @@ public class SpikeBox : MonoBehaviour, IDamageable, IEnemyBehaviour, ILootable
         animatorHandler.GetComponent<SpikesBoxAnimHandler>().playDieAnimation();
     }
 
-
-    void OnCollisionExit2D(Collision2D col) {
-        if(col.gameObject.CompareTag("Player")){
-            PlayerScript p= col.gameObject.GetComponent<PlayerScript>();
+    void OnCollisionExit2D(Collision2D col)
+    {
+        if (col.gameObject.CompareTag("Player"))
+        {
+            PlayerScript p = col.gameObject.GetComponent<PlayerScript>();
             p.Invoke("resetDashCounter", 0.1f);
-
         }
-
     }
-  
- 
-    public void activateSpikes(){
+
+    public void activateSpikes()
+    {
         // desactivateCollider();
         attackable = false;
-        for (int i = 0; i < spikes.transform.childCount; i++){
-
+        for (int i = 0; i < spikes.transform.childCount; i++)
+        {
             spikes.transform.GetChild(i).GetComponent<Spikes>().unHideSpike();
         }
     }
-    public void desactivateSpikes(){
+
+    public void desactivateSpikes()
+    {
         attackable = true;
-        for (int i = 0; i < spikes.transform.childCount; i++){
+        for (int i = 0; i < spikes.transform.childCount; i++)
+        {
             spikes.transform.GetChild(i).GetComponent<Spikes>().hideSpike();
         }
         // Invoke("activateCollider", 0.6f);
         // activateCollider();
-
     }
+
     private void activateSpike()
     {
         if (spikes.transform.GetChild(closestSpikeIndex).gameObject.activeInHierarchy == false)
@@ -109,9 +112,6 @@ public class SpikeBox : MonoBehaviour, IDamageable, IEnemyBehaviour, ILootable
         }
     }
 
-     
-
- 
     // used in the animation handler
     public void disableBox()
     {
@@ -123,6 +123,7 @@ public class SpikeBox : MonoBehaviour, IDamageable, IEnemyBehaviour, ILootable
     {
         GetComponent<Collider2D>().enabled = false;
     }
+
     public void activateCollider()
     {
         GetComponent<Collider2D>().enabled = true;
@@ -152,7 +153,6 @@ public class SpikeBox : MonoBehaviour, IDamageable, IEnemyBehaviour, ILootable
         // now this object has a core with the item.
         // extra loots ???.
         //// multiple coins
-
 
         if (coreExist())
         {
@@ -192,5 +192,9 @@ public class SpikeBox : MonoBehaviour, IDamageable, IEnemyBehaviour, ILootable
         get => spikes;
         set => spikes = value;
     }
-    public bool CanTakeDamage { get => canTakeDamage; set => canTakeDamage = value; }
+    public bool CanTakeDamage
+    {
+        get => canTakeDamage;
+        set => canTakeDamage = value;
+    }
 }

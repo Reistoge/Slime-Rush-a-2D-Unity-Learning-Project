@@ -7,11 +7,17 @@ using UnityEngine;
 /// </summary>
 public class ChangeScenePortal : MonoBehaviour
 {
-    [SerializeField] private Portal p;
-    [SerializeField] private LoadSceneWithTransitionSO scene;
-    [SerializeField] private float changeScaleDuration;
+    [SerializeField]
+    private Portal p;
+
+    [SerializeField]
+    private LoadSceneWithTransitionSO scene;
+
+    [SerializeField]
+    private float changeScaleDuration;
 
     private Coroutine lerpScaleCoroutine;
+
     private void OnEnable()
     {
         if (p)
@@ -20,11 +26,9 @@ public class ChangeScenePortal : MonoBehaviour
             p.ActionsBeforeCentering.Add(() =>
             {
                 LegacyEvents.GameEvents.Portals.TriggerOnPlayerEnterInGameShopPortal();
-
             });
             p.ActionsBeforeCenteringTarget.Add(startChangeScale);
             p.ActionsAfterCentering.Add(changeScene);
-
         }
     }
 
@@ -71,4 +75,3 @@ public class ChangeScenePortal : MonoBehaviour
         GameManager.Instance.loadSceneWithTransition(this.scene);
     }
 }
-
